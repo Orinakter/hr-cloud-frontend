@@ -2,7 +2,29 @@
   "meta": {
     "title": "HR Cloud",
     "titleTemplate": "%s | HR Cloud",
-    "description": "HR Cloud is a premium multi-tenant HR platform for people operations, attendance, leave, payroll, recruitment, performance, documents and analytics."
+    "description": "HR Cloud is a premium multi-tenant HR platform for people operations, attendance, leave, payroll, recruitment, performance, documents and analytics.",
+    "pages": {
+      "features": {
+        "title": "Features",
+        "description": "Explore HR Cloud modules for people, attendance, leave, payroll, recruitment, performance, documents and reporting."
+      },
+      "pricing": {
+        "title": "Pricing",
+        "description": "Compare live HR Cloud plans, limits and included features. Start free and upgrade when your team is ready."
+      },
+      "faq": {
+        "title": "FAQ",
+        "description": "Answers about HR Cloud plans, billing, security, supported languages and getting started."
+      },
+      "about": {
+        "title": "About",
+        "description": "Learn how HR Cloud makes everyday people operations clearer, safer and easier to run."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Find the right HR Cloud team for sales, product support or general questions."
+      }
+    }
   },
   "common": {
     "appName": "HR Cloud",
@@ -95,7 +117,12 @@
       "network": "We couldn't reach the server. Check your connection and try again.",
       "validation": "Please review the highlighted fields and try again.",
       "conflict": "This change conflicts with existing data. Refresh and try again."
-    }
+    },
+    "exploreFeatures": "Explore features",
+    "viewPricing": "View pricing",
+    "contactSales": "Contact sales",
+    "startFree": "Start free",
+    "learnMore": "Learn more"
   },
   "nav": {
     "workspace": "Workspace",
@@ -137,7 +164,20 @@
       "roles": "Roles & permissions",
       "subscription": "Subscription & billing",
       "platform": "Platform console"
-    }
+    },
+    "home": "Home",
+    "features": "Features",
+    "pricing": "Pricing",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "signIn": "Sign in",
+    "getStarted": "Get started",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Site navigation",
+    "menuDescription": "Browse HR Cloud pages",
+    "primaryNavigation": "Primary navigation"
   },
   "shell": {
     "openSidebar": "Open navigation",
@@ -191,5 +231,350 @@
       "workspace": "Workspace"
     },
     "localeSyncFailed": "Language changed, but we couldn't save the preference to your profile."
+  },
+  "footer": {
+    "tagline": "Multi-tenant people operations for teams that want clarity, control, and calm workflows.",
+    "product": "Product",
+    "company": "Company",
+    "resources": "Resources",
+    "features": "Features",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "rights": "© {year} HR Cloud. All rights reserved.",
+    "languageNote": "Available in English, বাংলা, and हिन्दी.",
+    "account": "Account"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Multi-tenant HR platform",
+      "title": "Run every part of <accent>people operations</accent> in one place",
+      "description": "HR Cloud brings employee records, attendance, leave, payroll, hiring, performance, documents, and reporting into one secure workspace — built for growing teams and the people who keep them running.",
+      "primaryCta": "Create your workspace",
+      "secondaryCta": "Sign in",
+      "exploreCta": "Explore features",
+      "point1": "Free plan available",
+      "point2": "English, বাংলা and हिन्दी",
+      "point3": "Light and dark themes",
+      "imageAlt": "Colleagues collaborating around a laptop in a bright modern office",
+      "chipPeople": "People directory",
+      "chipTime": "Time & attendance",
+      "chipLeave": "Leave workflows",
+      "chipPayroll": "Payroll",
+      "floatingTitle": "Private by design",
+      "floatingSubtitle": "Each organization works in its own secure workspace."
+    },
+    "modules": {
+      "eyebrow": "Everything in one workspace",
+      "title": "One connected platform for the employee lifecycle",
+      "description": "Replace scattered spreadsheets and disconnected tools with a coherent system your whole team can rely on every day.",
+      "cta": "See all features",
+      "people": {
+        "title": "People & organization",
+        "description": "Keep employee profiles, departments, designations, and reporting lines accurate and easy to find."
+      },
+      "time": {
+        "title": "Time & attendance",
+        "description": "Let employees check in and out, and give managers a clear daily view of who is present, late, or away."
+      },
+      "leave": {
+        "title": "Leave & approvals",
+        "description": "Configure leave types, track balances, and move requests through structured approval workflows."
+      },
+      "payroll": {
+        "title": "Payroll & compensation",
+        "description": "Define salary components and allowances, prepare payroll runs, and issue payslips from one place."
+      },
+      "hiring": {
+        "title": "Recruitment",
+        "description": "Publish job openings, track applicants through every hiring stage, and review funnel progress."
+      },
+      "growth": {
+        "title": "Performance & growth",
+        "description": "Run review cycles, set meaningful goals, and capture timely feedback that helps people improve."
+      }
+    },
+    "workflow": {
+      "eyebrow": "Connected workflows",
+      "title": "From first day to next role, nothing gets lost",
+      "description": "Every module shares the same employee and organization context, so handoffs stay visible and approvals do not stall in inboxes.",
+      "imageAlt": "A team discussing a project together at a table",
+      "step1Title": "Bring people in",
+      "step1Description": "Create employee records, assign departments and designations, and keep a complete employment history.",
+      "step2Title": "Keep the day moving",
+      "step2Description": "Attendance, shifts, holidays, and leave requests work together so managers can act quickly.",
+      "step3Title": "Grow with clarity",
+      "step3Description": "Connect payroll, performance, and reporting so decisions are grounded in your live workspace data.",
+      "cta": "Explore all modules"
+    },
+    "insights": {
+      "eyebrow": "Decisions, not guesses",
+      "title": "See what is happening across your workforce",
+      "description": "Role-aware dashboards and reports surface the numbers that matter, drawn directly from your organization's live data.",
+      "imageAlt": "Laptop screen showing charts and analytics on a desk",
+      "captionTitle": "Live workspace data",
+      "captionSubtitle": "Dashboards and reports read from your organization's records — never sample numbers.",
+      "point1Title": "Role-aware dashboards",
+      "point1Description": "Employees see their own summaries while managers and administrators get organization-wide visibility.",
+      "point2Title": "Workforce trends",
+      "point2Description": "Track headcount growth, attendance patterns, leave usage, payroll totals, and recruitment funnels.",
+      "point3Title": "Reports you can export",
+      "point3Description": "Filter headcount, attendance, and leave reports, then export the results for offline analysis."
+    },
+    "security": {
+      "eyebrow": "Built on trust",
+      "title": "Security and control without the friction",
+      "description": "HR Cloud is designed as a multi-tenant platform where every request is scoped to the right organization and permission.",
+      "accessTitle": "Secure sessions",
+      "accessDescription": "Authentication uses secure, HTTP-only cookies with automatic session refresh and clean sign-out across devices.",
+      "rolesTitle": "Role-based access",
+      "rolesDescription": "Permissions are enforced on the server for every module, so people only see and do what their role allows.",
+      "tenantTitle": "Tenant isolation",
+      "tenantDescription": "Organization boundaries are enforced by the backend on every request — never trusted from the browser.",
+      "auditTitle": "Audit visibility",
+      "auditDescription": "Sensitive actions can be traced through audit logs on plans that include the audit log module."
+    },
+    "global": {
+      "eyebrow": "Localized by design",
+      "title": "A workspace that speaks your team's language",
+      "description": "Switch between English, Bengali, and Hindi at any time. Dates, numbers, currencies, and validation messages follow your selected language.",
+      "languageNote": "Native-script typography is paired with Roboto and Manrope for a consistent reading experience.",
+      "point1": "Complete interface translation across every module",
+      "point2": "Locale-aware dates, numbers, and currency formatting",
+      "point3": "Accessible light and dark themes on every screen size"
+    },
+    "cta": {
+      "title": "Ready to bring your people operations together?",
+      "description": "Create your organization's workspace in minutes. Start with the free plan and upgrade when your team needs more.",
+      "primary": "Get started",
+      "secondary": "Contact sales"
+    }
+  },
+  "featuresPage": {
+    "hero": {
+      "eyebrow": "Features",
+      "title": "A complete toolkit for modern HR teams",
+      "description": "Every capability is connected to the same employee and organization records, with clean workflows and clear permissions."
+    },
+    "groups": {
+      "people": {
+        "title": "People & organization",
+        "description": "A reliable foundation for employee data and company structure.",
+        "b1": "Employee profiles with department, designation, employment type, and status",
+        "b2": "Department and designation management with employee counts",
+        "b3": "Job and employment history timeline for every employee"
+      },
+      "time": {
+        "title": "Time & attendance",
+        "description": "Daily attendance that works for both employees and administrators.",
+        "b1": "Employee self-service check-in and check-out",
+        "b2": "Manual attendance marking, corrections, and summaries",
+        "b3": "Shifts, holidays, and attendance trend insights"
+      },
+      "leave": {
+        "title": "Leave & approvals",
+        "description": "Fair, transparent leave management with structured approvals.",
+        "b1": "Configurable leave types and yearly balances",
+        "b2": "Employee applications with balance validation",
+        "b3": "Approval workflows with approve, reject, and cancel actions"
+      },
+      "payroll": {
+        "title": "Payroll & compensation",
+        "description": "Organized salary structures and payroll runs with clear lifecycle states.",
+        "b1": "Earnings and deduction components with flexible calculations",
+        "b2": "Employee salary assignment and payslip history",
+        "b3": "Payroll runs that can be processed, paid, or cancelled"
+      },
+      "hiring": {
+        "title": "Recruitment",
+        "description": "A clear pipeline from job opening to hired candidate.",
+        "b1": "Job openings with department, designation, and salary details",
+        "b2": "Applicant tracking across hiring stages",
+        "b3": "Recruitment funnel analytics for every open role"
+      },
+      "growth": {
+        "title": "Performance & growth",
+        "description": "Structured reviews, goals, and feedback that keep development on track.",
+        "b1": "Review cycles with draft, submitted, and completed states",
+        "b2": "Goals with progress tracking and ownership",
+        "b3": "Continuous feedback between employees and managers"
+      }
+    },
+    "cta": {
+      "title": "See how HR Cloud fits your team",
+      "description": "Start free today, or compare plans to find the features your organization needs.",
+      "primary": "Get started",
+      "secondary": "View pricing"
+    }
+  },
+  "pricingPage": {
+    "hero": {
+      "eyebrow": "Pricing",
+      "title": "Simple plans that grow with your organization",
+      "description": "Start free, then choose the plan that matches your team's size and the modules you need. Prices below come live from HR Cloud."
+    },
+    "billing": {
+      "label": "Billing cycle",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "currencyLabel": "Currency",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "customPricing": "Custom pricing",
+    "startFree": "Start free",
+    "getStarted": "Get started",
+    "contactSales": "Contact sales",
+    "mostPopular": "Most popular",
+    "included": "Included features",
+    "limitsTitle": "Plan limits",
+    "limits": {
+      "employees": "{count} employees",
+      "employeesUnlimited": "Unlimited employees",
+      "storage": "{count} MB storage",
+      "storageUnlimited": "Unlimited storage",
+      "admins": "{count} admin seats",
+      "adminsUnlimited": "Unlimited admin seats"
+    },
+    "features": {
+      "core_hr": "Core HR & employee records",
+      "attendance": "Attendance tracking",
+      "leave": "Leave management",
+      "documents": "Documents & storage",
+      "basic_reports": "Standard dashboard & reports",
+      "payroll": "Payroll processing",
+      "recruitment": "Recruitment & applicants",
+      "performance": "Performance reviews & goals",
+      "workflows": "Approval workflows",
+      "advanced_analytics": "Advanced analytics",
+      "automation": "Workflow automation",
+      "audit_logs": "Audit logs",
+      "integrations": "Integrations",
+      "api_access": "API access",
+      "sso": "Single sign-on (SSO)",
+      "priority_support": "Priority support"
+    },
+    "note": "Plan details are loaded from the live HR Cloud API. Paid subscriptions are handled through secure Stripe checkout after you create your workspace.",
+    "loading": "Loading plans...",
+    "errorTitle": "Couldn't load pricing plans",
+    "errorDescription": "We couldn't retrieve the latest plans from the server. Check your connection and try again.",
+    "emptyTitle": "No plans are available right now",
+    "emptyDescription": "Public pricing plans have not been published yet. Please check back soon.",
+    "retryLabel": "Try again",
+    "cta": {
+      "title": "Not sure which plan fits?",
+      "description": "Create a free workspace to explore the platform, or talk to our team about the modules your organization needs.",
+      "primary": "Get started",
+      "secondary": "Contact sales"
+    }
+  },
+  "faqPage": {
+    "hero": {
+      "eyebrow": "FAQ",
+      "title": "Questions, answered",
+      "description": "Everything you need to know about HR Cloud plans, security, languages, and getting started."
+    },
+    "items": {
+      "q1": {
+        "question": "What is HR Cloud?",
+        "answer": "HR Cloud is a multi-tenant HR management platform that brings employee records, attendance, leave, payroll, recruitment, performance, documents, and reporting into one workspace for your organization."
+      },
+      "q2": {
+        "question": "Is there a free plan?",
+        "answer": "Yes. The free plan covers core HR, attendance, leave, and documents for a single organization, so small teams can get organized before upgrading."
+      },
+      "q3": {
+        "question": "Can we change plans later?",
+        "answer": "Yes. Organization administrators can change plans from the subscription settings inside the app. Upgrades unlock additional modules immediately once the billing change is complete."
+      },
+      "q4": {
+        "question": "How does billing work?",
+        "answer": "Paid plans are billed securely through Stripe. When you choose a paid plan you are redirected to a Stripe-hosted checkout or billing portal; HR Cloud never handles your card details directly."
+      },
+      "q5": {
+        "question": "Which languages are supported?",
+        "answer": "The interface is available in English, Bengali (বাংলা), and Hindi (हिन्दी). You can change your language at any time from the top bar, and dates, numbers, currencies, and validation messages follow your selection."
+      },
+      "q6": {
+        "question": "Can employees access their own information?",
+        "answer": "Yes. Employees have a self-service view for their own profile, attendance check-in and check-out, leave requests and balances, payslips, goals, reviews, and feedback, depending on the modules enabled for your organization."
+      },
+      "q7": {
+        "question": "How is our organization's data isolated?",
+        "answer": "Every request is authenticated and scoped to your organization on the backend. Role permissions are also enforced on the server, so the browser never decides what data or actions are allowed."
+      },
+      "q8": {
+        "question": "What happens if we need help?",
+        "answer": "Visit the contact page to reach our team by email. Include your organization name and the module you are working in so we can help quickly."
+      }
+    },
+    "more": {
+      "title": "Still have a question?",
+      "description": "Our team is happy to help with plans, onboarding, or technical questions.",
+      "primary": "Contact us",
+      "secondary": "View pricing"
+    }
+  },
+  "aboutPage": {
+    "hero": {
+      "eyebrow": "About HR Cloud",
+      "title": "We build calm, reliable tools for people teams",
+      "description": "HR Cloud exists to make everyday people operations clearer — for the administrator preparing payroll, the manager approving leave, and the employee checking in for the day."
+    },
+    "imageAlt": "A diverse team smiling together in a bright office",
+    "missionTitle": "Our mission",
+    "missionDescription": "Great teams deserve software that respects their time. We focus on accurate records, understandable workflows, and clear visibility so HR work feels organized instead of overwhelming.",
+    "valuesTitle": "What guides our work",
+    "valuesDescription": "Three principles shape every screen and every API decision in HR Cloud.",
+    "value1Title": "Clarity over clutter",
+    "value1Description": "Interfaces should explain themselves. We favor readable layouts, plain language, and consistent patterns over decorative complexity.",
+    "value2Title": "Secure by default",
+    "value2Description": "Access control belongs on the server. We verify permissions and organization boundaries on every request, never trusting the browser.",
+    "value3Title": "Built for real teams",
+    "value3Description": "HR work spans languages, time zones, and roles. Our platform adapts to how organizations actually operate.",
+    "approachTitle": "How we approach the product",
+    "approachDescription": "HR Cloud is designed as a connected system rather than a collection of unrelated screens.",
+    "approachPoint1": "Every module shares the same employee and organization context.",
+    "approachPoint2": "Upgrade paths and permissions are always visible and understandable.",
+    "approachPoint3": "Every user-facing string, date, and number is localized for the whole team.",
+    "cta": {
+      "title": "Join us in modernizing people operations",
+      "description": "Create your workspace today and see how a connected HR platform feels.",
+      "primary": "Get started",
+      "secondary": "Contact us"
+    }
+  },
+  "contactPage": {
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Talk to the HR Cloud team",
+      "description": "Questions about plans, setup, or how HR Cloud fits your organization? Reach us through the channel below."
+    },
+    "sales": {
+      "title": "Sales",
+      "description": "Discuss team size, module needs, yearly billing, or enterprise requirements with our sales team.",
+      "action": "Email sales",
+      "address": "sales@hrcloud.example"
+    },
+    "support": {
+      "title": "Product support",
+      "description": "Need help with your workspace? Include your organization name and the module you are using.",
+      "action": "Email support",
+      "address": "support@hrcloud.example"
+    },
+    "general": {
+      "title": "General enquiries",
+      "description": "For partnerships, press, or anything else, send a note and we will route it to the right person.",
+      "action": "Email us",
+      "address": "hello@hrcloud.example"
+    },
+    "noteTitle": "About this page",
+    "noteDescription": "HR Cloud does not currently provide a contact form endpoint, so this page shares direct email channels instead of collecting messages. Email links open your own mail application.",
+    "helpTitle": "Looking for quick answers?",
+    "helpDescription": "Our FAQ covers plans, billing, security, languages, and getting started.",
+    "helpAction": "Read the FAQ"
   }
 }
