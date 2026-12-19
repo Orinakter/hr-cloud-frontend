@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { normalizeLocale, resolveLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/lib/utils/metadata";
 import { MarketingCta } from "@/components/marketing/marketing-cta";
 import { FadeUp, StaggerGroup, StaggerItem } from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
@@ -29,11 +30,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: normalizeLocale(locale), namespace: "meta.pages" });
-  return {
+  const safeLocale = normalizeLocale(locale);
+  const t = await getTranslations({ locale: safeLocale, namespace: "meta.pages" });
+  return buildLocalizedMetadata({
+    locale: safeLocale,
+    path: "/features",
     title: t("features.title"),
     description: t("features.description"),
-  };
+  });
 }
 
 export default async function FeaturesPage({

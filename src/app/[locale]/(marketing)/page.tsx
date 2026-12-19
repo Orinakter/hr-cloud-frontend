@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -15,7 +16,8 @@ import {
   Wallet,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { resolveLocale } from "@/i18n/server";
+import { normalizeLocale, resolveLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/lib/utils/metadata";
 import { Link } from "@/i18n/navigation";
 import { LOCALES, LOCALE_LABELS } from "@/i18n/routing";
 import { MarketingCta } from "@/components/marketing/marketing-cta";
@@ -23,6 +25,22 @@ import { SectionHeading } from "@/components/marketing/section-heading";
 import { FadeUp, StaggerGroup, StaggerItem } from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const safeLocale = normalizeLocale(locale);
+  const t = await getTranslations({ locale: safeLocale, namespace: "meta" });
+  return buildLocalizedMetadata({
+    locale: safeLocale,
+    path: "/",
+    title: t("title"),
+    description: t("description"),
+  });
+}
 
 const MODULE_CARDS = [
   { key: "people", icon: Users, tone: "bg-primary-soft text-primary" },

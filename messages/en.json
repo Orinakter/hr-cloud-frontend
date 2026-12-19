@@ -576,5 +576,19 @@
     "helpTitle": "Looking for quick answers?",
     "helpDescription": "Our FAQ covers plans, billing, security, languages, and getting started.",
     "helpAction": "Read the FAQ"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or may have moved. Check the address or use one of the links below.",
+    "home": "Back to home",
+    "features": "Explore features"
+  },
+  "errorPage": {
+    "eyebrow": "Unexpected error",
+    "title": "Something went wrong",
+    "description": "This page could not be displayed. Please try again, or return to the home page if the problem continues.",
+    "retry": "Try again",
+    "home": "Back to home"
   }
 }

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CheckCircle2, Compass, ShieldCheck, Sparkles } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { normalizeLocale, resolveLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/lib/utils/metadata";
 import { MarketingCta } from "@/components/marketing/marketing-cta";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { FadeUp, StaggerGroup, StaggerItem } from "@/components/shared/motion";
@@ -20,11 +21,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: normalizeLocale(locale), namespace: "meta.pages" });
-  return {
+  const safeLocale = normalizeLocale(locale);
+  const t = await getTranslations({ locale: safeLocale, namespace: "meta.pages" });
+  return buildLocalizedMetadata({
+    locale: safeLocale,
+    path: "/about",
     title: t("about.title"),
     description: t("about.description"),
-  };
+  });
 }
 
 export default async function AboutPage({

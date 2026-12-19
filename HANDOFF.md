@@ -1,7 +1,7 @@
 # HANDOFF.md — HR Cloud Frontend
 
 ## Current task
-- F-011 — Public polish (metadata, sitemap/robots, 404, error boundaries) is next. F-001 through F-010 are implemented and verified.
+- F-012 — Login page (RHF + zod, Google OAuth entry, localized errors) is next. F-001 through F-011 are implemented and verified.
 
 ## Completed work
 - F-001: Inspected frontend repo and read-only backend; authored `AGENT.md`, `ROADMAP.md`, `HANDOFF.md`.
@@ -13,17 +13,20 @@
 - F-008: Application shell — permission/feature-aware nav, navy collapsible sidebar with mobile `Sheet`, topbar (breadcrumbs, search, notifications, theme/locale, org/plan, user menu), guarded `(app)` layout and `/dashboard`.
 - F-009: Public landing page — local optimized imagery in `public/images` (hero, people, analytics), shared marketing header (desktop nav + mobile sheet, auth CTAs), footer, section heading/CTA components, landing sections (hero, modules, workflow, insights, security, localization, CTA), marketing `(marketing)` route group, localized `landing`/`footer` catalogs in `en`/`bn`/`hi`.
 - F-010: Public pages — Features (6 capability groups with bullets), Pricing (live `GET /plans` via TanStack Query, monthly/yearly toggle, currency selector, formatted limits/features, loading/error/empty states, Stripe-safe register/contact CTAs), FAQ (8 localized accordion entries), About (mission, values, approach, team image), Contact (three direct email channels, explicit no-form note, FAQ link), per-page localized metadata; pricing component tests cover loading/live/error/empty/contact-sales states.
+- F-011: Localized metadata helper (`src/lib/utils/metadata.ts`: canonical, hreflang alternates, Open Graph, Twitter) applied to all public pages; `sitemap.ts` (18 URLs with alternates), `robots.ts`; localized `not-found.tsx` via catch-all `[locale]/[...rest]`, localized `[locale]/error.tsx`, root `global-error.tsx`; app layout `noindex`; metadata/robots/sitemap unit tests.
 
-## Verification results (F-009/F-010)
+## Verification results (F-009–F-011)
 - `npm run typecheck`: pass.
 - `npm run lint`: pass.
-- `npm run test`: pass (13 files, 71 tests) including pricing state tests.
-- `npm run build`: pass; `/`, `/features`, `/pricing`, `/faq`, `/about`, `/contact` build for `en`/`bn`/`hi`.
-- Live dev server `http://localhost:3000`: `/en`, `/bn`, `/hi` return 200 with localized hero copy; marketing pages return 200 in all locales; backend `http://localhost:5000/health` healthy; `GET /api/v1/plans` returns 5 public plans (FREE/STARTER/GROWTH/BUSINESS/ENTERPRISE, USD monthly+yearly; Enterprise contact sales).
+- `npm run test`: pass (14 files, 75 tests).
+- `npm run build`: pass; all public pages prerender for `en`/`bn`/`hi`; `/robots.txt` and `/sitemap.xml` generated; `[locale]/[...rest]` dynamic fallback.
+- Live dev server `http://localhost:3000`: `/`, marketing pages 200 in all locales; `/en/nonexistent-page` and `/bn/nonexistent-page` return 404 with localized copy; `/robots.txt` and `/sitemap.xml` return 200; backend `http://localhost:5000/health` healthy; `GET /api/v1/plans` returns 5 public plans.
 
 ## Next tasks
-- F-011: Metadata per locale, sitemap/robots, localized 404 and error boundaries, skip link/focus QA.
-- F-012–F-016: Login, register, Google OAuth, password recovery/verification, onboarding, guards.
+- F-012: Login page (RHF + zod, Google OAuth flow, localized error codes, loading/error states).
+- F-013: Register page creating organization + admin, duplicate-email handling, redirect to onboarding.
+- F-014: Forgot/reset password, verify email, resend verification.
+- F-015–F-016: Onboarding wizard, auth guards/session handling.
 - F-017+: Dashboard and module pages F-017–F-043 per `ROADMAP.md`; keep `messages/{en,bn,hi}.json` key parity.
 - F-044–F-046: Test coverage, accessibility/responsive QA, final verification and report.
 

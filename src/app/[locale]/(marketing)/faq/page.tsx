@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, HelpCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { normalizeLocale, resolveLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/lib/utils/metadata";
 import { Link } from "@/i18n/navigation";
 import { FadeUp } from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
@@ -17,11 +18,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: normalizeLocale(locale), namespace: "meta.pages" });
-  return {
+  const safeLocale = normalizeLocale(locale);
+  const t = await getTranslations({ locale: safeLocale, namespace: "meta.pages" });
+  return buildLocalizedMetadata({
+    locale: safeLocale,
+    path: "/faq",
     title: t("faq.title"),
     description: t("faq.description"),
-  };
+  });
 }
 
 export default async function FaqPage({
