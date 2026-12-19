@@ -41,7 +41,7 @@ src/
       not-found.tsx, error.tsx, [...rest]/page.tsx
     globals.css              Tailwind v4 + HR Cloud design tokens
   proxy.ts                   next-intl locale negotiation/proxy (Next 16 name for middleware)
-  i18n/                      routing.ts, navigation.ts, request.ts (next/root-params)
+  i18n/                      routing.ts, navigation.ts, request.ts, server.ts (locale resolution)
   components/
     ui/                      shadcn-style primitives customized to HR Cloud
     layout/                  sidebar, topbar, mobile nav, user menu, locale/theme switchers, search, notifications

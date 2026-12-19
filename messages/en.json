@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "HR Cloud",
+    "titleTemplate": "%s | HR Cloud",
+    "description": "HR Cloud is a premium multi-tenant HR platform for people operations, attendance, leave, payroll, recruitment, performance, documents and analytics."
+  },
+  "common": {
+    "appName": "HR Cloud",
+    "loading": "Loading...",
+    "skipToContent": "Skip to main content",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "retry": "Try again",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "getStarted": "Get started"
+  }
+}
