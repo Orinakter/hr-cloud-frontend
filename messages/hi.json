@@ -80,6 +80,13 @@
       "columns": "कॉलम",
       "toggleColumns": "कॉलम दिखाएँ/छिपाएँ"
     },
+    "roles": {
+      "platformOwner": "प्लेटफ़ॉर्म स्वामी",
+      "companyAdmin": "कंपनी प्रशासक",
+      "hrManager": "एचआर प्रबंधक",
+      "departmentManager": "विभाग प्रबंधक",
+      "employee": "कर्मचारी"
+    },
     "errors": {
       "forbiddenTitle": "पहुँच अस्वीकृत",
       "forbiddenDescription": "इस पृष्ठ को देखने की आपको अनुमति नहीं है। यदि यह गलती है तो अपने प्रशासक से संपर्क करें।",
@@ -89,5 +96,100 @@
       "validation": "कृपया चिह्नित फ़ील्ड जाँचकर फिर प्रयास करें।",
       "conflict": "यह बदलाव मौजूदा डेटा से टकराता है। रीफ़्रेश करके फिर प्रयास करें।"
     }
+  },
+  "nav": {
+    "workspace": "वर्कस्पेस",
+    "groups": {
+      "overview": "अवलोकन",
+      "people": "लोग",
+      "time": "समय और अवकाश",
+      "talent": "प्रतिभा",
+      "payroll": "वेतन",
+      "workplace": "कार्यस्थल",
+      "administration": "प्रशासन"
+    },
+    "items": {
+      "dashboard": "डैशबोर्ड",
+      "analytics": "विश्लेषण",
+      "reports": "रिपोर्ट",
+      "employees": "कर्मचारी",
+      "organization": "संगठन",
+      "departments": "विभाग",
+      "designations": "पदनाम",
+      "attendance": "उपस्थिति",
+      "shifts": "शिफ्ट",
+      "holidays": "छुट्टियाँ",
+      "leave": "अवकाश",
+      "leaveBalances": "अवकाश शेष",
+      "recruitment": "रिक्त पद",
+      "applicants": "आवेदक",
+      "performance": "प्रदर्शन",
+      "goals": "लक्ष्य",
+      "feedback": "प्रतिक्रिया",
+      "payroll": "वेतन",
+      "payrollRuns": "वेतन रन",
+      "documents": "दस्तावेज़",
+      "workflows": "वर्कफ़्लो",
+      "notifications": "सूचनाएँ",
+      "auditLogs": "ऑडिट लॉग",
+      "settings": "सेटिंग्स",
+      "users": "उपयोगकर्ता",
+      "roles": "भूमिकाएँ और अनुमतियाँ",
+      "subscription": "सदस्यता और बिलिंग",
+      "platform": "प्लेटफ़ॉर्म कंसोल"
+    }
+  },
+  "shell": {
+    "openSidebar": "नेविगेशन खोलें",
+    "closeSidebar": "नेविगेशन बंद करें",
+    "collapseSidebar": "साइडबार संकुचित करें",
+    "expandSidebar": "साइडबार फैलाएँ",
+    "mainNavigation": "मुख्य नेविगेशन",
+    "mobileNavigationDescription": "एचआर क्लाउड मॉड्यूल ब्राउज़ करें",
+    "search": {
+      "trigger": "पेज खोजें...",
+      "title": "त्वरित नेविगेशन",
+      "description": "अपनी भूमिका के लिए उपलब्ध किसी भी पेज पर जाएँ।",
+      "placeholder": "पेज या मॉड्यूल का नाम लिखें...",
+      "noResults": "कोई मिलता-जुलता पेज नहीं",
+      "noResultsHint": "कोई दूसरा कीवर्ड आज़माएँ या साइडबार देखें।",
+      "shortcutHint": "खोजने के लिए Ctrl K दबाएँ"
+    },
+    "notifications": {
+      "label": "सूचनाएँ",
+      "unread": "{count} अपठित",
+      "unreadCount": "{count} अपठित सूचनाएँ",
+      "emptyTitle": "आपने सब पढ़ लिया है",
+      "emptyDescription": "नई सूचनाएँ यहाँ दिखाई देंगी।",
+      "errorTitle": "सूचनाएँ लोड नहीं हो सकीं",
+      "viewAll": "सभी सूचनाएँ देखें",
+      "markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+      "markingAll": "चिह्नित हो रहा है...",
+      "markRead": "पढ़ा हुआ चिह्नित करें",
+      "markedAllRead": "सभी सूचनाएँ पढ़ी हुई चिह्नित की गईं",
+      "markedRead": "सूचना पढ़ी हुई चिह्नित की गई",
+      "markReadFailed": "सूचना को पढ़ा हुआ चिह्नित नहीं किया जा सका"
+    },
+    "account": {
+      "menu": "खाता मेनू",
+      "signedInAs": "इस रूप में साइन इन",
+      "profile": "मेरी प्रोफ़ाइल",
+      "settings": "खाता सेटिंग्स",
+      "billing": "सदस्यता और बिलिंग",
+      "signOut": "साइन आउट",
+      "signingOut": "साइन आउट हो रहा है...",
+      "signOutFailed": "साइन आउट ठीक से पूरा नहीं हुआ। कृपया फिर प्रयास करें।"
+    },
+    "org": {
+      "label": "संगठन",
+      "planLabel": "वर्तमान प्लान",
+      "welcomeUser": "वापसी पर स्वागत है, {name}।",
+      "plan": "{plan} प्लान",
+      "freePlan": "फ़्री प्लान",
+      "loadingPlan": "प्लान लोड हो रहा है...",
+      "upgrade": "प्लान अपग्रेड करें",
+      "workspace": "वर्कस्पेस"
+    },
+    "localeSyncFailed": "भाषा बदल गई, लेकिन प्राथमिकता को प्रोफ़ाइल में सहेजा नहीं जा सका।"
   }
 }

@@ -80,6 +80,13 @@
       "columns": "Columns",
       "toggleColumns": "Toggle columns"
     },
+    "roles": {
+      "platformOwner": "Platform owner",
+      "companyAdmin": "Company admin",
+      "hrManager": "HR manager",
+      "departmentManager": "Department manager",
+      "employee": "Employee"
+    },
     "errors": {
       "forbiddenTitle": "Access denied",
       "forbiddenDescription": "You don't have permission to view this page. Contact your administrator if you believe this is a mistake.",
@@ -89,5 +96,100 @@
       "validation": "Please review the highlighted fields and try again.",
       "conflict": "This change conflicts with existing data. Refresh and try again."
     }
+  },
+  "nav": {
+    "workspace": "Workspace",
+    "groups": {
+      "overview": "Overview",
+      "people": "People",
+      "time": "Time & Leave",
+      "talent": "Talent",
+      "payroll": "Payroll",
+      "workplace": "Workplace",
+      "administration": "Administration"
+    },
+    "items": {
+      "dashboard": "Dashboard",
+      "analytics": "Analytics",
+      "reports": "Reports",
+      "employees": "Employees",
+      "organization": "Organization",
+      "departments": "Departments",
+      "designations": "Designations",
+      "attendance": "Attendance",
+      "shifts": "Shifts",
+      "holidays": "Holidays",
+      "leave": "Leave",
+      "leaveBalances": "Leave balances",
+      "recruitment": "Job openings",
+      "applicants": "Applicants",
+      "performance": "Performance",
+      "goals": "Goals",
+      "feedback": "Feedback",
+      "payroll": "Payroll",
+      "payrollRuns": "Payroll runs",
+      "documents": "Documents",
+      "workflows": "Workflows",
+      "notifications": "Notifications",
+      "auditLogs": "Audit logs",
+      "settings": "Settings",
+      "users": "Users",
+      "roles": "Roles & permissions",
+      "subscription": "Subscription & billing",
+      "platform": "Platform console"
+    }
+  },
+  "shell": {
+    "openSidebar": "Open navigation",
+    "closeSidebar": "Close navigation",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "mainNavigation": "Main navigation",
+    "mobileNavigationDescription": "Browse HR Cloud modules",
+    "search": {
+      "trigger": "Search pages...",
+      "title": "Quick navigation",
+      "description": "Jump to any page available to your role.",
+      "placeholder": "Type a page or module name...",
+      "noResults": "No matching pages",
+      "noResultsHint": "Try a different keyword or browse the sidebar.",
+      "shortcutHint": "Press Ctrl K to search"
+    },
+    "notifications": {
+      "label": "Notifications",
+      "unread": "{count} unread",
+      "unreadCount": "{count} unread notifications",
+      "emptyTitle": "You're all caught up",
+      "emptyDescription": "New notifications will appear here.",
+      "errorTitle": "Couldn't load notifications",
+      "viewAll": "View all notifications",
+      "markAllRead": "Mark all as read",
+      "markingAll": "Marking...",
+      "markRead": "Mark as read",
+      "markedAllRead": "All notifications marked as read",
+      "markedRead": "Notification marked as read",
+      "markReadFailed": "Couldn't mark the notification as read"
+    },
+    "account": {
+      "menu": "Account menu",
+      "signedInAs": "Signed in as",
+      "profile": "My profile",
+      "settings": "Account settings",
+      "billing": "Subscription & billing",
+      "signOut": "Sign out",
+      "signingOut": "Signing out...",
+      "signOutFailed": "Sign out didn't complete cleanly. Please try again."
+    },
+    "org": {
+      "label": "Organization",
+      "planLabel": "Current plan",
+      "welcomeUser": "Welcome back, {name}.",
+      "plan": "{plan} plan",
+      "freePlan": "Free plan",
+      "loadingPlan": "Loading plan...",
+      "upgrade": "Upgrade plan",
+      "workspace": "Workspace"
+    },
+    "localeSyncFailed": "Language changed, but we couldn't save the preference to your profile."
   }
 }
