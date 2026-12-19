@@ -9,10 +9,12 @@
     "loading": "Loading...",
     "skipToContent": "Skip to main content",
     "save": "Save",
+    "saving": "Saving...",
     "cancel": "Cancel",
     "close": "Close",
     "confirm": "Confirm",
     "delete": "Delete",
+    "deleting": "Deleting...",
     "edit": "Edit",
     "create": "Create",
     "search": "Search",
@@ -22,6 +24,61 @@
     "previous": "Previous",
     "signIn": "Sign in",
     "signOut": "Sign out",
-    "getStarted": "Get started"
+    "getStarted": "Get started",
+    "view": "View",
+    "viewDetails": "View details",
+    "actions": "Actions",
+    "download": "Download",
+    "upload": "Upload",
+    "clear": "Clear",
+    "apply": "Apply",
+    "reset": "Reset",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "optional": "Optional",
+    "required": "Required",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "errorTitle": "Something went wrong",
+    "errorDescription": "We couldn't load this information. Please try again.",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The page you are looking for doesn't exist or has been moved.",
+    "goHome": "Back to home",
+    "breadcrumb": "Breadcrumb",
+    "pagination": {
+      "showing": "Showing {from}–{to} of {total}",
+      "pageOf": "Page {page} of {totalPages}",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "goToPage": "Go to page {page}"
+    },
+    "searchBox": {
+      "placeholder": "Search...",
+      "clear": "Clear search"
+    },
+    "theme": {
+      "label": "Theme",
+      "switchTheme": "Change color theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "label": "Language",
+      "switchLanguage": "Change language"
+    },
+    "confirmDialog": {
+      "defaultTitle": "Are you sure?",
+      "defaultDescription": "This action cannot be undone.",
+      "working": "Working..."
+    },
+    "table": {
+      "loading": "Loading records",
+      "emptyTitle": "Nothing here yet",
+      "emptyDescription": "There are no records to display right now.",
+      "columns": "Columns",
+      "toggleColumns": "Toggle columns"
+    }
   }
 }

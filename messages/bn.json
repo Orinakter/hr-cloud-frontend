@@ -9,10 +9,12 @@
     "loading": "লোড হচ্ছে...",
     "skipToContent": "মূল বিষয়বস্তুতে যান",
     "save": "সংরক্ষণ করুন",
+    "saving": "সংরক্ষণ হচ্ছে...",
     "cancel": "বাতিল",
     "close": "বন্ধ করুন",
     "confirm": "নিশ্চিত করুন",
     "delete": "মুছুন",
+    "deleting": "মুছে ফেলা হচ্ছে...",
     "edit": "সম্পাদনা",
     "create": "তৈরি করুন",
     "search": "খুঁজুন",
@@ -22,6 +24,61 @@
     "previous": "পূর্ববর্তী",
     "signIn": "সাইন ইন",
     "signOut": "সাইন আউট",
-    "getStarted": "শুরু করুন"
+    "getStarted": "শুরু করুন",
+    "view": "দেখুন",
+    "viewDetails": "বিস্তারিত দেখুন",
+    "actions": "কার্যক্রম",
+    "download": "ডাউনলোড",
+    "upload": "আপলোড",
+    "clear": "মুছে ফেলুন",
+    "apply": "প্রয়োগ করুন",
+    "reset": "রিসেট",
+    "all": "সব",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "optional": "ঐচ্ছিক",
+    "required": "আবশ্যক",
+    "openMenu": "মেনু খুলুন",
+    "closeMenu": "মেনু বন্ধ করুন",
+    "errorTitle": "কিছু একটা ভুল হয়েছে",
+    "errorDescription": "তথ্যটি লোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "notFoundTitle": "পৃষ্ঠাটি পাওয়া যায়নি",
+    "notFoundDescription": "আপনি যে পৃষ্ঠাটি খুঁজছেন তা নেই অথবা সরিয়ে ফেলা হয়েছে।",
+    "goHome": "হোমে ফিরুন",
+    "breadcrumb": "ব্রেডক্রাম্ব",
+    "pagination": {
+      "showing": "{total}-এর মধ্যে {from}–{to} দেখানো হচ্ছে",
+      "pageOf": "পৃষ্ঠা {page} / {totalPages}",
+      "previousPage": "পূর্ববর্তী পৃষ্ঠা",
+      "nextPage": "পরবর্তী পৃষ্ঠা",
+      "goToPage": "পৃষ্ঠা {page}-এ যান"
+    },
+    "searchBox": {
+      "placeholder": "খুঁজুন...",
+      "clear": "অনুসন্ধান মুছুন"
+    },
+    "theme": {
+      "label": "থিম",
+      "switchTheme": "রঙের থিম পরিবর্তন করুন",
+      "light": "লাইট",
+      "dark": "ডার্ক",
+      "system": "সিস্টেম"
+    },
+    "language": {
+      "label": "ভাষা",
+      "switchLanguage": "ভাষা পরিবর্তন করুন"
+    },
+    "confirmDialog": {
+      "defaultTitle": "আপনি কি নিশ্চিত?",
+      "defaultDescription": "এই কাজটি আর ফিরিয়ে আনা যাবে না।",
+      "working": "প্রক্রিয়া চলছে..."
+    },
+    "table": {
+      "loading": "তথ্য লোড হচ্ছে",
+      "emptyTitle": "এখনও কিছু নেই",
+      "emptyDescription": "এ মুহূর্তে দেখানোর জন্য কোনো তথ্য নেই।",
+      "columns": "কলাম",
+      "toggleColumns": "কলাম দেখান/লুকান"
+    }
   }
 }

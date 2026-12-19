@@ -9,10 +9,12 @@
     "loading": "लोड हो रहा है...",
     "skipToContent": "मुख्य सामग्री पर जाएँ",
     "save": "सहेजें",
+    "saving": "सहेजा जा रहा है...",
     "cancel": "रद्द करें",
     "close": "बंद करें",
     "confirm": "पुष्टि करें",
     "delete": "हटाएँ",
+    "deleting": "हटाया जा रहा है...",
     "edit": "संपादित करें",
     "create": "बनाएँ",
     "search": "खोजें",
@@ -22,6 +24,61 @@
     "previous": "पिछला",
     "signIn": "साइन इन",
     "signOut": "साइन आउट",
-    "getStarted": "शुरू करें"
+    "getStarted": "शुरू करें",
+    "view": "देखें",
+    "viewDetails": "विवरण देखें",
+    "actions": "कार्रवाइयाँ",
+    "download": "डाउनलोड",
+    "upload": "अपलोड",
+    "clear": "साफ़ करें",
+    "apply": "लागू करें",
+    "reset": "रीसेट",
+    "all": "सभी",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "optional": "वैकल्पिक",
+    "required": "आवश्यक",
+    "openMenu": "मेनू खोलें",
+    "closeMenu": "मेनू बंद करें",
+    "errorTitle": "कुछ गलत हो गया",
+    "errorDescription": "हम यह जानकारी लोड नहीं कर सके। कृपया फिर से प्रयास करें।",
+    "notFoundTitle": "पृष्ठ नहीं मिला",
+    "notFoundDescription": "आप जो पृष्ठ खोज रहे हैं वह मौजूद नहीं है या स्थानांतरित कर दिया गया है।",
+    "goHome": "होम पर वापस जाएँ",
+    "breadcrumb": "ब्रेडक्रम्ब",
+    "pagination": {
+      "showing": "{total} में से {from}–{to} दिखाए जा रहे हैं",
+      "pageOf": "पृष्ठ {page} / {totalPages}",
+      "previousPage": "पिछला पृष्ठ",
+      "nextPage": "अगला पृष्ठ",
+      "goToPage": "पृष्ठ {page} पर जाएँ"
+    },
+    "searchBox": {
+      "placeholder": "खोजें...",
+      "clear": "खोज साफ़ करें"
+    },
+    "theme": {
+      "label": "थीम",
+      "switchTheme": "रंग थीम बदलें",
+      "light": "लाइट",
+      "dark": "डार्क",
+      "system": "सिस्टम"
+    },
+    "language": {
+      "label": "भाषा",
+      "switchLanguage": "भाषा बदलें"
+    },
+    "confirmDialog": {
+      "defaultTitle": "क्या आप निश्चित हैं?",
+      "defaultDescription": "यह क्रिया पूर्ववत नहीं की जा सकती।",
+      "working": "काम हो रहा है..."
+    },
+    "table": {
+      "loading": "रिकॉर्ड लोड हो रहे हैं",
+      "emptyTitle": "अभी यहाँ कुछ नहीं है",
+      "emptyDescription": "अभी दिखाने के लिए कोई रिकॉर्ड नहीं है।",
+      "columns": "कॉलम",
+      "toggleColumns": "कॉलम दिखाएँ/छिपाएँ"
+    }
   }
 }
