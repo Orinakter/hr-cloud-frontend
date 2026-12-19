@@ -31,6 +31,18 @@
       "register": {
         "title": "Create account",
         "description": "Create your organization's HR Cloud workspace and admin account in minutes."
+      },
+      "forgotPassword": {
+        "title": "Forgot password",
+        "description": "Request a secure password reset link for your HR Cloud account."
+      },
+      "resetPassword": {
+        "title": "Reset password",
+        "description": "Choose a new password for your HR Cloud account."
+      },
+      "verifyEmail": {
+        "title": "Verify email",
+        "description": "Verify your email address to secure your HR Cloud account."
       }
     }
   },
@@ -653,7 +665,9 @@
       "organizationTooLong": "Organization name must be 120 characters or fewer",
       "passwordTooShort": "Password must be at least 8 characters",
       "passwordMissingLetter": "Password must include at least one letter",
-      "passwordMissingNumber": "Password must include at least one number"
+      "passwordMissingNumber": "Password must include at least one number",
+      "passwordMismatch": "Passwords do not match",
+      "confirmPasswordRequired": "Please confirm your password"
     },
     "errors": {
       "title": "We couldn't sign you in",
@@ -673,7 +687,9 @@
         "GOOGLE_AUTH_FAILED": "Google sign-in failed. Please try again or use your password.",
         "OAUTH_STATE_INVALID": "Your Google sign-in session expired or was invalid. Please try again.",
         "OAUTH_STATE_EXPIRED": "Your Google sign-in session expired. Please try again.",
-        "EMAIL_ALREADY_REGISTERED": "An account with this email already exists. Sign in instead or use a different email."
+        "EMAIL_ALREADY_REGISTERED": "An account with this email already exists. Sign in instead or use a different email.",
+        "PASSWORD_RESET_TOKEN_INVALID": "This password reset link is invalid or has expired. Request a new link.",
+        "EMAIL_VERIFICATION_TOKEN_INVALID": "This verification link is invalid or has expired. Request a new email."
       },
       "generic": "Something went wrong. Please try again.",
       "dismiss": "Dismiss"
@@ -709,6 +725,63 @@
       "fair": "Fair",
       "good": "Good",
       "strong": "Strong"
+    },
+    "backToSignIn": "Back to sign in",
+    "forgotPassword": {
+      "title": "Forgot your password?",
+      "description": "Enter your work email and we'll send you a secure link to reset your password.",
+      "emailLabel": "Work email",
+      "emailPlaceholder": "you@company.com",
+      "submit": "Send reset link",
+      "submitting": "Sending...",
+      "successTitle": "Check your inbox",
+      "successDescription": "If an account exists for that email, we've sent a password reset link. The link expires in 30 minutes.",
+      "tryAgain": "Use a different email",
+      "errorTitle": "We couldn't send the reset link",
+      "rememberPassword": "Remember your password?"
+    },
+    "resetPassword": {
+      "title": "Set a new password",
+      "description": "Choose a strong password for your account. You'll use it to sign in from now on.",
+      "passwordLabel": "New password",
+      "passwordPlaceholder": "Enter a new password",
+      "confirmLabel": "Confirm new password",
+      "confirmPlaceholder": "Repeat your new password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Reset password",
+      "submitting": "Resetting password...",
+      "successTitle": "Password updated",
+      "successDescription": "Your password has been reset. Sign in with your new password.",
+      "errorTitle": "We couldn't reset your password",
+      "invalidTitle": "This reset link is invalid",
+      "invalidDescription": "The link is expired or has already been used. Request a new password reset link to continue.",
+      "requestNew": "Request a new link",
+      "missingTitle": "No reset token found",
+      "missingDescription": "Open the reset link from your email to choose a new password."
+    },
+    "verifyEmail": {
+      "title": "Verify your email",
+      "description": "We're confirming your email address so your account stays secure.",
+      "verifyingTitle": "Verifying your email...",
+      "verifyingDescription": "This only takes a moment.",
+      "successTitle": "Email verified",
+      "successDescription": "Your email address is confirmed. You can now sign in and continue to your workspace.",
+      "errorTitle": "We couldn't verify your email",
+      "invalidTitle": "This verification link is invalid",
+      "invalidDescription": "The link is expired or has already been used. Request a new verification email below.",
+      "missingTitle": "Verification link required",
+      "missingDescription": "Open the verification link from your email, or request a new one below.",
+      "resendTitle": "Resend verification email",
+      "resendDescription": "Enter your work email and we'll send you a fresh verification link.",
+      "resendEmailLabel": "Work email",
+      "resendEmailPlaceholder": "you@company.com",
+      "resendSubmit": "Send verification email",
+      "resendSubmitting": "Sending...",
+      "resendSuccessTitle": "Verification email sent",
+      "resendSuccessDescription": "If your account exists and is unverified, a new verification email is on its way.",
+      "resendErrorTitle": "We couldn't send the verification email",
+      "retry": "Try again"
     }
   }
 }

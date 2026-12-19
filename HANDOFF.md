@@ -1,7 +1,7 @@
 # HANDOFF.md — HR Cloud Frontend
 
 ## Current task
-- F-014 — Password recovery & verification pages (forgot password, reset password with `?token`, verify email with `?token`, resend verification) are next. F-001 through F-013 are implemented and verified.
+- F-015 — Onboarding wizard (organization profile, localization/work settings, plan selection) is next. F-001 through F-014 are implemented and verified.
 
 ## Completed work
 - F-001: Inspected frontend repo and read-only backend; authored `AGENT.md`, `ROADMAP.md`, `HANDOFF.md`.
@@ -16,16 +16,18 @@
 - F-011: Localized metadata helper (`src/lib/utils/metadata.ts`: canonical, hreflang alternates, Open Graph, Twitter) applied to all public pages; `sitemap.ts` (18 URLs with alternates), `robots.ts`; localized `not-found.tsx` via catch-all `[locale]/[...rest]`, localized `[locale]/error.tsx`, root `global-error.tsx`; app layout `noindex`; metadata/robots/sitemap unit tests.
 - F-012: Login page — split-screen `AuthShell` (navy brand panel with product highlights/quote/stats, mobile brand header, theme + locale switchers, secure footer), `(auth)` route group with `AuthProvider`, `LoginForm` (RHF + zod localized validation, password visibility toggle, `useMutation` login via cookies, `reloadSession` then safe `next` redirect, OAuth query error alert, already-authenticated redirect), `GoogleOAuthButton` (backend `GET /auth/google?mode=json` then external redirect), localized auth error code mapping + network/fallback handling, `OAuthErrorNotice` banner in marketing layout for backend OAuth error redirects; `auth` + `meta.pages.login` catalogs in all three locales; unit + component tests (93 tests total).
 - F-013: Register page — `RegisterForm` (name, email, organization name, password with visibility toggle + advisory 4-level `PasswordStrengthMeter`, workspace locale select, localized zod validation matching backend rules), `POST /auth/register` payload normalization (trimmed/lowercased email, trimmed names), `reloadSession` then redirect to `/onboarding` with validated `plan` query from pricing (`?plan=CODE`), localized `EMAIL_ALREADY_REGISTERED` handling with direct sign-in action, Google OAuth start forwarding validated organization name + plan-aware redirect, already-authenticated redirect; `auth.register`/`passwordStrength`/validation/error catalogs + `meta.pages.register` in all three locales; component tests (102 tests total).
+- F-014: Password recovery & verification — `ForgotPasswordForm` (localized email validation, `POST /auth/forgot-password`, non-enumerating success panel, retry with different email), `ResetPasswordClient` (`?token`, missing/malformed/invalid-link states, password + confirm validation, strength meter, `POST /auth/reset-password`, backend `PASSWORD_RESET_TOKEN_INVALID` switches to invalid-link state, success → sign-in link), `VerifyEmailClient` (`?token` auto-verifies once via `POST /auth/verify-email`, verifying/success/invalid/retryable error states) with `ResendVerificationForm` (`POST /auth/resend-verification`, generic success notice, localized errors); `AuthStatusPanel` shared status card; localized catalogs + page metadata in all three locales; component tests (114 tests total).
 
-## Verification results (F-013)
+## Verification results (F-014)
 - `npm run typecheck`: pass.
 - `npm run lint`: pass.
-- `npm run test`: pass (17 files, 102 tests) including `RegisterForm` validation/strength/submit/onboarding plan/duplicate-email/network/OAuth tests and password/plan utils.
-- `npm run build`: pass; `/en/register`, `/bn/register`, `/hi/register` dynamic routes built.
-- Live dev server `http://localhost:3000`: `/en/register`, `/bn/register`, `/hi/register`, `/en/register?plan=GROWTH` return 200 with localized copy and `noindex`.
+- `npm run test`: pass (18 files, 114 tests) including forgot/reset/verify/resend flows, invalid-token transitions, network errors and retry.
+- `npm run build`: pass; forgot-password prerenders per locale; reset-password/verify-email dynamic routes built.
+- Live dev server `http://localhost:3000`: all `/{en,bn,hi}/forgot-password`, `/{en,bn,hi}/reset-password`, `/{en,bn,hi}/verify-email` (incl. token query variants) return 200 with `noindex`.
+- Live backend contract checks (non-mutating): unknown email forgot/resend return 200 `PASSWORD_RESET_EMAIL_SENT`/`EMAIL_VERIFICATION_SENT`; bogus reset/verify tokens return 400 `PASSWORD_RESET_TOKEN_INVALID`/`EMAIL_VERIFICATION_TOKEN_INVALID`.
 
 ## Next tasks
-- F-014: Forgot/reset password, verify email, resend verification.
+- F-015: Onboarding wizard (org profile, settings, plan selection) backed by real endpoints.
 - F-015–F-016: Onboarding wizard, auth guards/session handling.
 - F-017+: Dashboard and module pages F-017–F-043 per `ROADMAP.md`; keep `messages/{en,bn,hi}.json` key parity.
 - F-044–F-046: Test coverage, accessibility/responsive QA, final verification and report.
