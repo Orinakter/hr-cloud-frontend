@@ -79,6 +79,15 @@
       "emptyDescription": "There are no records to display right now.",
       "columns": "Columns",
       "toggleColumns": "Toggle columns"
+    },
+    "errors": {
+      "forbiddenTitle": "Access denied",
+      "forbiddenDescription": "You don't have permission to view this page. Contact your administrator if you believe this is a mistake.",
+      "notFoundTitle": "Not found",
+      "notFoundDescription": "The record you requested could not be found.",
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "validation": "Please review the highlighted fields and try again.",
+      "conflict": "This change conflicts with existing data. Refresh and try again."
     }
   }
 }
