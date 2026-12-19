@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
@@ -7,6 +8,7 @@ interface ErrorStateProps {
   description?: string;
   onRetry?: () => void;
   retryLabel?: string;
+  action?: ReactNode;
   className?: string;
   compact?: boolean;
 }
@@ -16,6 +18,7 @@ export function ErrorState({
   description,
   onRetry,
   retryLabel,
+  action,
   className,
   compact = false,
 }: ErrorStateProps) {
@@ -35,12 +38,15 @@ export function ErrorState({
       {description ? (
         <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted-foreground">{description}</p>
       ) : null}
-      {onRetry ? (
-        <Button variant="outline" size="sm" className="mt-5" onClick={onRetry}>
-          <RotateCcw aria-hidden="true" />
-          {retryLabel ?? "Retry"}
-        </Button>
-      ) : null}
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
+        {onRetry ? (
+          <Button variant="outline" size="sm" onClick={onRetry}>
+            <RotateCcw aria-hidden="true" />
+            {retryLabel ?? "Retry"}
+          </Button>
+        ) : null}
+        {action}
+      </div>
     </div>
   );
 }
