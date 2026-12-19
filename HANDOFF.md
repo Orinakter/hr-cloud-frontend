@@ -1,7 +1,7 @@
 # HANDOFF.md — HR Cloud Frontend
 
 ## Current task
-- F-010 — Public pages (Features, Pricing, FAQ, About, Contact) is next. F-001 through F-009 are implemented and verified.
+- F-011 — Public polish (metadata, sitemap/robots, 404, error boundaries) is next. F-001 through F-010 are implemented and verified.
 
 ## Completed work
 - F-001: Inspected frontend repo and read-only backend; authored `AGENT.md`, `ROADMAP.md`, `HANDOFF.md`.
@@ -12,16 +12,16 @@
 - F-007: Reduced-motion/media-query hooks; locale template transitions; `MotionConfig reducedMotion="user"`; CSS reduced-motion rules.
 - F-008: Application shell — permission/feature-aware nav, navy collapsible sidebar with mobile `Sheet`, topbar (breadcrumbs, search, notifications, theme/locale, org/plan, user menu), guarded `(app)` layout and `/dashboard`.
 - F-009: Public landing page — local optimized imagery in `public/images` (hero, people, analytics), shared marketing header (desktop nav + mobile sheet, auth CTAs), footer, section heading/CTA components, landing sections (hero, modules, workflow, insights, security, localization, CTA), marketing `(marketing)` route group, localized `landing`/`footer` catalogs in `en`/`bn`/`hi`.
+- F-010: Public pages — Features (6 capability groups with bullets), Pricing (live `GET /plans` via TanStack Query, monthly/yearly toggle, currency selector, formatted limits/features, loading/error/empty states, Stripe-safe register/contact CTAs), FAQ (8 localized accordion entries), About (mission, values, approach, team image), Contact (three direct email channels, explicit no-form note, FAQ link), per-page localized metadata; pricing component tests cover loading/live/error/empty/contact-sales states.
 
-## Verification results (F-009)
+## Verification results (F-009/F-010)
 - `npm run typecheck`: pass.
 - `npm run lint`: pass.
-- `npm run test`: pass (13 files, 71 tests) including new pricing state tests.
-- `npm run build`: pass; `/`, `/features`, `/pricing`, `/faq`, `/about`, `/contact` build for `en`/`bn`/`hi` (later pages in F-010).
-- Live dev server `http://localhost:3000`: `/en`, `/bn`, `/hi` return 200 with localized hero copy; backend `http://localhost:5000/health` healthy; `GET /api/v1/plans` returns 5 public plans.
+- `npm run test`: pass (13 files, 71 tests) including pricing state tests.
+- `npm run build`: pass; `/`, `/features`, `/pricing`, `/faq`, `/about`, `/contact` build for `en`/`bn`/`hi`.
+- Live dev server `http://localhost:3000`: `/en`, `/bn`, `/hi` return 200 with localized hero copy; marketing pages return 200 in all locales; backend `http://localhost:5000/health` healthy; `GET /api/v1/plans` returns 5 public plans (FREE/STARTER/GROWTH/BUSINESS/ENTERPRISE, USD monthly+yearly; Enterprise contact sales).
 
 ## Next tasks
-- F-010: Features, Pricing (live `GET /plans`), FAQ, About, Contact pages; pricing client component and tests already drafted.
 - F-011: Metadata per locale, sitemap/robots, localized 404 and error boundaries, skip link/focus QA.
 - F-012–F-016: Login, register, Google OAuth, password recovery/verification, onboarding, guards.
 - F-017+: Dashboard and module pages F-017–F-043 per `ROADMAP.md`; keep `messages/{en,bn,hi}.json` key parity.
