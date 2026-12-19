@@ -21,6 +21,10 @@ export function resolveAuthError(error: unknown, options: AuthErrorTranslatorOpt
   return options.fallbackMessage;
 }
 
+export function isDuplicateEmailError(error: unknown): boolean {
+  return isApiError(error) && error.code === "EMAIL_ALREADY_REGISTERED";
+}
+
 /** Resolves an OAuth redirect `?code=` value into localized copy. */
 export function resolveOAuthCodeMessage(
   code: string | null | undefined,

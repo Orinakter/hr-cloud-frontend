@@ -27,6 +27,10 @@
       "login": {
         "title": "Sign in",
         "description": "Sign in to your HR Cloud workspace to manage people, time, leave, payroll and more."
+      },
+      "register": {
+        "title": "Create account",
+        "description": "Create your organization's HR Cloud workspace and admin account in minutes."
       }
     }
   },
@@ -640,7 +644,16 @@
       "emailInvalid": "Enter a valid email address",
       "emailTooLong": "Email must be 255 characters or fewer",
       "passwordRequired": "Password is required",
-      "passwordTooLong": "Password must be 128 characters or fewer"
+      "passwordTooLong": "Password must be 128 characters or fewer",
+      "nameRequired": "Name is required",
+      "nameTooShort": "Name must be at least 2 characters",
+      "nameTooLong": "Name must be 100 characters or fewer",
+      "organizationRequired": "Organization name is required",
+      "organizationTooShort": "Organization name must be at least 2 characters",
+      "organizationTooLong": "Organization name must be 120 characters or fewer",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "passwordMissingLetter": "Password must include at least one letter",
+      "passwordMissingNumber": "Password must include at least one number"
     },
     "errors": {
       "title": "We couldn't sign you in",
@@ -659,10 +672,43 @@
         "GOOGLE_EMAIL_NOT_VERIFIED": "Your Google account email is not verified. Verify it with Google and try again.",
         "GOOGLE_AUTH_FAILED": "Google sign-in failed. Please try again or use your password.",
         "OAUTH_STATE_INVALID": "Your Google sign-in session expired or was invalid. Please try again.",
-        "OAUTH_STATE_EXPIRED": "Your Google sign-in session expired. Please try again."
+        "OAUTH_STATE_EXPIRED": "Your Google sign-in session expired. Please try again.",
+        "EMAIL_ALREADY_REGISTERED": "An account with this email already exists. Sign in instead or use a different email."
       },
       "generic": "Something went wrong. Please try again.",
       "dismiss": "Dismiss"
+    },
+    "register": {
+      "title": "Create your workspace",
+      "description": "Set up your organization and admin account in a few moments. You can invite your team next.",
+      "nameLabel": "Full name",
+      "namePlaceholder": "Alice Johnson",
+      "emailLabel": "Work email",
+      "emailPlaceholder": "you@company.com",
+      "organizationLabel": "Organization name",
+      "organizationPlaceholder": "Acme Corp",
+      "organizationHint": "This is how your workspace appears to your team.",
+      "languageLabel": "Workspace language",
+      "languageHint": "You can change this later from your settings.",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Create a strong password",
+      "passwordHint": "Use at least 8 characters, including a letter and a number.",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "errorTitle": "We couldn't create your account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "goToSignIn": "Go to sign in",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "orDivider": "or sign up with"
+    },
+    "passwordStrength": {
+      "label": "Password strength",
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
     }
   }
 }

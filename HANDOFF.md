@@ -1,7 +1,7 @@
 # HANDOFF.md — HR Cloud Frontend
 
 ## Current task
-- F-013 — Register page (organization + admin creation, duplicate-email handling, redirect to onboarding) is next. F-001 through F-012 are implemented and verified.
+- F-014 — Password recovery & verification pages (forgot password, reset password with `?token`, verify email with `?token`, resend verification) are next. F-001 through F-013 are implemented and verified.
 
 ## Completed work
 - F-001: Inspected frontend repo and read-only backend; authored `AGENT.md`, `ROADMAP.md`, `HANDOFF.md`.
@@ -15,16 +15,16 @@
 - F-010: Public pages — Features (6 capability groups with bullets), Pricing (live `GET /plans` via TanStack Query, monthly/yearly toggle, currency selector, formatted limits/features, loading/error/empty states, Stripe-safe register/contact CTAs), FAQ (8 localized accordion entries), About (mission, values, approach, team image), Contact (three direct email channels, explicit no-form note, FAQ link), per-page localized metadata; pricing component tests cover loading/live/error/empty/contact-sales states.
 - F-011: Localized metadata helper (`src/lib/utils/metadata.ts`: canonical, hreflang alternates, Open Graph, Twitter) applied to all public pages; `sitemap.ts` (18 URLs with alternates), `robots.ts`; localized `not-found.tsx` via catch-all `[locale]/[...rest]`, localized `[locale]/error.tsx`, root `global-error.tsx`; app layout `noindex`; metadata/robots/sitemap unit tests.
 - F-012: Login page — split-screen `AuthShell` (navy brand panel with product highlights/quote/stats, mobile brand header, theme + locale switchers, secure footer), `(auth)` route group with `AuthProvider`, `LoginForm` (RHF + zod localized validation, password visibility toggle, `useMutation` login via cookies, `reloadSession` then safe `next` redirect, OAuth query error alert, already-authenticated redirect), `GoogleOAuthButton` (backend `GET /auth/google?mode=json` then external redirect), localized auth error code mapping + network/fallback handling, `OAuthErrorNotice` banner in marketing layout for backend OAuth error redirects; `auth` + `meta.pages.login` catalogs in all three locales; unit + component tests (93 tests total).
+- F-013: Register page — `RegisterForm` (name, email, organization name, password with visibility toggle + advisory 4-level `PasswordStrengthMeter`, workspace locale select, localized zod validation matching backend rules), `POST /auth/register` payload normalization (trimmed/lowercased email, trimmed names), `reloadSession` then redirect to `/onboarding` with validated `plan` query from pricing (`?plan=CODE`), localized `EMAIL_ALREADY_REGISTERED` handling with direct sign-in action, Google OAuth start forwarding validated organization name + plan-aware redirect, already-authenticated redirect; `auth.register`/`passwordStrength`/validation/error catalogs + `meta.pages.register` in all three locales; component tests (102 tests total).
 
-## Verification results (F-012)
+## Verification results (F-013)
 - `npm run typecheck`: pass.
 - `npm run lint`: pass.
-- `npm run test`: pass (16 files, 93 tests) including `auth-utils`, `auth-errors` and `LoginForm` validation/visibility/submit/error/OAuth tests.
-- `npm run build`: pass; `/en/login`, `/bn/login`, `/hi/login` dynamic routes built.
-- Live dev server `http://localhost:3000`: `/en/login`, `/bn/login`, `/hi/login` and `/en/login?oauth=error&code=GOOGLE_ACCOUNT_CONFLICT` return 200 with localized copy, `noindex`, and localized OAuth error; backend invalid-credential check returns 401 `AUTH_INVALID_CREDENTIALS`; `GET /api/v1/auth/google?mode=json` returns 200 with authorization URL (earlier verified).
+- `npm run test`: pass (17 files, 102 tests) including `RegisterForm` validation/strength/submit/onboarding plan/duplicate-email/network/OAuth tests and password/plan utils.
+- `npm run build`: pass; `/en/register`, `/bn/register`, `/hi/register` dynamic routes built.
+- Live dev server `http://localhost:3000`: `/en/register`, `/bn/register`, `/hi/register`, `/en/register?plan=GROWTH` return 200 with localized copy and `noindex`.
 
 ## Next tasks
-- F-013: Register page creating organization + admin, duplicate-email handling, redirect to onboarding.
 - F-014: Forgot/reset password, verify email, resend verification.
 - F-015–F-016: Onboarding wizard, auth guards/session handling.
 - F-017+: Dashboard and module pages F-017–F-043 per `ROADMAP.md`; keep `messages/{en,bn,hi}.json` key parity.
@@ -43,7 +43,7 @@
 - next-intl `[locale]` routing (always prefixed), Next 16 `src/proxy.ts`; root layout wraps `NextIntlClientProvider` around `Providers`.
 - shadcn-style primitives built on unified `radix-ui` namespace exports with HR Cloud tokens; deep navy sidebar brand anchor in both themes.
 - TanStack Query for server state; React Hook Form + zod v4 for forms; Recharts for charts; Motion with reduced-motion support.
-- Auth screens live under `[locale]/(auth)` wrapped in their own `AuthProvider` (root `Providers` remains global); login redirects only to sanitized locale-less internal paths (`resolvePostLoginPath`) and Google OAuth receives a locale-prefixed backend redirect target.
+- Auth screens live under `[locale]/(auth)` wrapped in their own `AuthProvider` (root `Providers` remains global); login redirects only to sanitized locale-less internal paths (`resolvePostLoginPath`) and Google OAuth receives a locale-prefixed backend redirect target. Registration forwards only valid `/^[A-Z0-9_]{1,40}$/` plan codes to `/onboarding?plan=CODE`; paid entitlements are never granted client-side.
 - Real API only: feature/permission denials render upgrade/access states; never fabricate metrics, endpoints or success responses.
 - Marketing pages are server components; only interactive islands (header, pricing query, FAQ accordion, motion wrappers) are client components.
 - Public plan prices use `formatCents` with the price's own currency from the API; billing-cycle toggle is UI state only.

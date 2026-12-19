@@ -1,14 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
   buildLocalizedRedirectPath,
+  buildOnboardingPath,
   normalizeEmail,
+  normalizePlanCode,
   resolveOAuthRedirectTarget,
   resolvePostLoginPath,
 } from "@/features/auth/auth-utils";
 import {
+  isDuplicateEmailError,
   resolveAuthError,
   resolveOAuthCodeMessage,
 } from "@/features/auth/auth-errors";
+import { getPasswordStrength } from "@/features/auth/password-strength";
 import { ApiError, NetworkError } from "@/lib/api/errors";
 
 describe("resolvePostLoginPath", () => {
@@ -56,6 +60,16 @@ describe("OAuth redirect helpers", () => {
   it("normalizes emails for the login payload", () => {
     expect(normalizeEmail("  Alice@Example.COM ")).toBe("alice@example.com");
   });
+
+  it("builds onboarding paths only from valid plan codes", () => {
+    expect(normalizePlanCode(" growth ")).toBe("GROWTH");
+    expect(normalizePlanCode("enterprise")).toBe("ENTERPRISE");
+    expect(normalizePlanCode("bad code!")).toBeNull();
+    expect(normalizePlanCode(undefined)).toBeNull();
+    expect(buildOnboardingPath("growth")).toBe("/onboarding?plan=GROWTH");
+    expect(buildOnboardingPath("")).toBe("/onboarding");
+    expect(buildOnboardingPath("<script>")).toBe("/onboarding");
+  });
 });
 
 describe("auth error helpers", () => {
@@ -87,6 +101,27 @@ describe("auth error helpers", () => {
   it("maps network failures and unknown errors", () => {
     expect(resolveAuthError(new NetworkError(), options)).toBe("Localized network");
     expect(resolveAuthError(new Error("boom"), options)).toBe("Localized fallback");
+  });
+
+  it("checks password constraints and classifies duplicates", () => {
+    expect(getPasswordStrength("")).toEqual({ score: 0, level: null });
+    expect(getPasswordStrength("abc")).toEqual({ score: 1, level: "weak" });
+    expect(getPasswordStrength("abcdefg1")).toEqual({ score: 2, level: "fair" });
+    expect(getPasswordStrength("Abcdefg1")).toEqual({ score: 3, level: "good" });
+    expect(getPasswordStrength("Abcdefg1!longer")).toEqual({ score: 4, level: "strong" });
+
+    const duplicate = new ApiError({
+      status: 409,
+      code: "EMAIL_ALREADY_REGISTERED",
+      message: "exists",
+    });
+    expect(isDuplicateEmailError(duplicate)).toBe(true);
+    expect(isDuplicateEmailError(new NetworkError())).toBe(false);
+    expect(
+      isDuplicateEmailError(
+        new ApiError({ status: 400, code: "VALIDATION_ERROR", message: "bad" }),
+      ),
+    ).toBe(false);
   });
 
   it("resolves OAuth codes with a localized fallback", () => {
