@@ -1,7 +1,7 @@
 # HANDOFF.md — HR Cloud Frontend
 
 ## Current task
-- F-012 — Login page (RHF + zod, Google OAuth entry, localized errors) is next. F-001 through F-011 are implemented and verified.
+- F-013 — Register page (organization + admin creation, duplicate-email handling, redirect to onboarding) is next. F-001 through F-012 are implemented and verified.
 
 ## Completed work
 - F-001: Inspected frontend repo and read-only backend; authored `AGENT.md`, `ROADMAP.md`, `HANDOFF.md`.
@@ -14,16 +14,16 @@
 - F-009: Public landing page — local optimized imagery in `public/images` (hero, people, analytics), shared marketing header (desktop nav + mobile sheet, auth CTAs), footer, section heading/CTA components, landing sections (hero, modules, workflow, insights, security, localization, CTA), marketing `(marketing)` route group, localized `landing`/`footer` catalogs in `en`/`bn`/`hi`.
 - F-010: Public pages — Features (6 capability groups with bullets), Pricing (live `GET /plans` via TanStack Query, monthly/yearly toggle, currency selector, formatted limits/features, loading/error/empty states, Stripe-safe register/contact CTAs), FAQ (8 localized accordion entries), About (mission, values, approach, team image), Contact (three direct email channels, explicit no-form note, FAQ link), per-page localized metadata; pricing component tests cover loading/live/error/empty/contact-sales states.
 - F-011: Localized metadata helper (`src/lib/utils/metadata.ts`: canonical, hreflang alternates, Open Graph, Twitter) applied to all public pages; `sitemap.ts` (18 URLs with alternates), `robots.ts`; localized `not-found.tsx` via catch-all `[locale]/[...rest]`, localized `[locale]/error.tsx`, root `global-error.tsx`; app layout `noindex`; metadata/robots/sitemap unit tests.
+- F-012: Login page — split-screen `AuthShell` (navy brand panel with product highlights/quote/stats, mobile brand header, theme + locale switchers, secure footer), `(auth)` route group with `AuthProvider`, `LoginForm` (RHF + zod localized validation, password visibility toggle, `useMutation` login via cookies, `reloadSession` then safe `next` redirect, OAuth query error alert, already-authenticated redirect), `GoogleOAuthButton` (backend `GET /auth/google?mode=json` then external redirect), localized auth error code mapping + network/fallback handling, `OAuthErrorNotice` banner in marketing layout for backend OAuth error redirects; `auth` + `meta.pages.login` catalogs in all three locales; unit + component tests (93 tests total).
 
-## Verification results (F-009–F-011)
+## Verification results (F-012)
 - `npm run typecheck`: pass.
 - `npm run lint`: pass.
-- `npm run test`: pass (14 files, 75 tests).
-- `npm run build`: pass; all public pages prerender for `en`/`bn`/`hi`; `/robots.txt` and `/sitemap.xml` generated; `[locale]/[...rest]` dynamic fallback.
-- Live dev server `http://localhost:3000`: `/`, marketing pages 200 in all locales; `/en/nonexistent-page` and `/bn/nonexistent-page` return 404 with localized copy; `/robots.txt` and `/sitemap.xml` return 200; backend `http://localhost:5000/health` healthy; `GET /api/v1/plans` returns 5 public plans.
+- `npm run test`: pass (16 files, 93 tests) including `auth-utils`, `auth-errors` and `LoginForm` validation/visibility/submit/error/OAuth tests.
+- `npm run build`: pass; `/en/login`, `/bn/login`, `/hi/login` dynamic routes built.
+- Live dev server `http://localhost:3000`: `/en/login`, `/bn/login`, `/hi/login` and `/en/login?oauth=error&code=GOOGLE_ACCOUNT_CONFLICT` return 200 with localized copy, `noindex`, and localized OAuth error; backend invalid-credential check returns 401 `AUTH_INVALID_CREDENTIALS`; `GET /api/v1/auth/google?mode=json` returns 200 with authorization URL (earlier verified).
 
 ## Next tasks
-- F-012: Login page (RHF + zod, Google OAuth flow, localized error codes, loading/error states).
 - F-013: Register page creating organization + admin, duplicate-email handling, redirect to onboarding.
 - F-014: Forgot/reset password, verify email, resend verification.
 - F-015–F-016: Onboarding wizard, auth guards/session handling.
@@ -43,6 +43,7 @@
 - next-intl `[locale]` routing (always prefixed), Next 16 `src/proxy.ts`; root layout wraps `NextIntlClientProvider` around `Providers`.
 - shadcn-style primitives built on unified `radix-ui` namespace exports with HR Cloud tokens; deep navy sidebar brand anchor in both themes.
 - TanStack Query for server state; React Hook Form + zod v4 for forms; Recharts for charts; Motion with reduced-motion support.
+- Auth screens live under `[locale]/(auth)` wrapped in their own `AuthProvider` (root `Providers` remains global); login redirects only to sanitized locale-less internal paths (`resolvePostLoginPath`) and Google OAuth receives a locale-prefixed backend redirect target.
 - Real API only: feature/permission denials render upgrade/access states; never fabricate metrics, endpoints or success responses.
 - Marketing pages are server components; only interactive islands (header, pricing query, FAQ accordion, motion wrappers) are client components.
 - Public plan prices use `formatCents` with the price's own currency from the API; billing-cycle toggle is UI state only.

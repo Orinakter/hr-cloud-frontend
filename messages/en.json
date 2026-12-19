@@ -23,6 +23,10 @@
       "contact": {
         "title": "Contact",
         "description": "Find the right HR Cloud team for sales, product support or general questions."
+      },
+      "login": {
+        "title": "Sign in",
+        "description": "Sign in to your HR Cloud workspace to manage people, time, leave, payroll and more."
       }
     }
   },
@@ -590,5 +594,75 @@
     "description": "This page could not be displayed. Please try again, or return to the home page if the problem continues.",
     "retry": "Try again",
     "home": "Back to home"
+  },
+  "auth": {
+    "shell": {
+      "backHome": "Back to home",
+      "brandEyebrow": "Secure HR operations",
+      "brandTitle": "People operations, calm and in control.",
+      "brandDescription": "One workspace for your team's records, time, leave, payroll, and growth — built for clarity at every step.",
+      "point1": "Role-aware access for every team",
+      "point2": "Real-time attendance, leave, and payroll workflows",
+      "point3": "Localized for English, বাংলা, and हिन्दी",
+      "quote": "HR Cloud gave our managers one clear place to run the employee lifecycle — without spreadsheets or scattered approvals.",
+      "quoteAuthor": "Ayesha Rahman",
+      "quoteRole": "Head of People, Northstar Labs",
+      "stat1Value": "3",
+      "stat1Label": "Languages built in",
+      "stat2Value": "100%",
+      "stat2Label": "Cookie-based sessions",
+      "footer": "© {year} HR Cloud. All rights reserved.",
+      "secureNote": "Secure sign-in with HttpOnly session cookies"
+    },
+    "login": {
+      "title": "Welcome back",
+      "description": "Sign in to your workspace to continue where you left off.",
+      "emailLabel": "Work email",
+      "emailPlaceholder": "you@company.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "noAccount": "New to HR Cloud?",
+      "createAccount": "Create an account",
+      "orDivider": "or continue with",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "google": {
+      "label": "Continue with Google",
+      "loading": "Redirecting to Google...",
+      "errorTitle": "Google sign-in couldn't start"
+    },
+    "validation": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "emailTooLong": "Email must be 255 characters or fewer",
+      "passwordRequired": "Password is required",
+      "passwordTooLong": "Password must be 128 characters or fewer"
+    },
+    "errors": {
+      "title": "We couldn't sign you in",
+      "oauthTitle": "Google sign-in failed",
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "codes": {
+        "AUTH_INVALID_CREDENTIALS": "Incorrect email or password. Please try again.",
+        "AUTH_ACCOUNT_LOCKED": "This account is temporarily locked after too many attempts. Please wait a few minutes and try again.",
+        "AUTH_ACCOUNT_DISABLED": "This account has been deactivated. Contact your administrator for help.",
+        "AUTH_REQUIRED": "Please sign in to continue.",
+        "RATE_LIMITED": "Too many requests. Please wait a moment and try again.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "GOOGLE_OAUTH_NOT_CONFIGURED": "Google sign-in is not available right now. Use email and password instead.",
+        "GOOGLE_OAUTH_DENIED": "Google sign-in was cancelled. You can try again or use your password.",
+        "GOOGLE_ACCOUNT_CONFLICT": "This email is already linked to another Google account. Sign in with your password instead.",
+        "GOOGLE_EMAIL_NOT_VERIFIED": "Your Google account email is not verified. Verify it with Google and try again.",
+        "GOOGLE_AUTH_FAILED": "Google sign-in failed. Please try again or use your password.",
+        "OAUTH_STATE_INVALID": "Your Google sign-in session expired or was invalid. Please try again.",
+        "OAUTH_STATE_EXPIRED": "Your Google sign-in session expired. Please try again."
+      },
+      "generic": "Something went wrong. Please try again.",
+      "dismiss": "Dismiss"
+    }
   }
 }
