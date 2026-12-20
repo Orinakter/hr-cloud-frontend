@@ -43,6 +43,10 @@
       "verifyEmail": {
         "title": "Verify email",
         "description": "Verify your email address to secure your HR Cloud account."
+      },
+      "onboarding": {
+        "title": "Workspace setup",
+        "description": "Set up your organization's HR Cloud workspace: profile, localization, work week and plan."
       }
     }
   },
@@ -782,6 +786,174 @@
       "resendSuccessDescription": "If your account exists and is unverified, a new verification email is on its way.",
       "resendErrorTitle": "We couldn't send the verification email",
       "retry": "Try again"
+    }
+  },
+  "onboarding": {
+    "header": {
+      "eyebrow": "Workspace setup",
+      "title": "Set up your workspace",
+      "description": "A few quick steps to tailor HR Cloud to your organization. You can change any of these settings later."
+    },
+    "loading": "Loading your workspace...",
+    "loadError": {
+      "title": "We couldn't load your workspace",
+      "description": "Your organization details are unavailable right now. Please try again."
+    },
+    "access": {
+      "title": "Administrator access required",
+      "description": "Only organization administrators can complete workspace setup. You can continue to your dashboard.",
+      "action": "Go to dashboard"
+    },
+    "readOnly": {
+      "profile": "You don't have permission to edit the organization profile. Ask a company administrator to update these details.",
+      "settings": "You don't have permission to change organization settings. Ask a company administrator to make changes.",
+      "billing": "Only company administrators can start a subscription. You can review the available plans below."
+    },
+    "progress": {
+      "label": "Setup progress",
+      "stepOf": "Step {current} of {total}",
+      "profile": "Organization profile",
+      "settings": "Localization & work week",
+      "plan": "Plan"
+    },
+    "actions": {
+      "back": "Back",
+      "skip": "Skip for now",
+      "continue": "Continue",
+      "saveAndContinue": "Save and continue",
+      "saving": "Saving...",
+      "retry": "Try again",
+      "continueWithFree": "Continue with Free",
+      "continueWithCurrent": "Continue with current plan",
+      "startCheckout": "Continue to checkout",
+      "startingCheckout": "Opening checkout...",
+      "decideLater": "Decide later",
+      "contactSales": "Contact sales"
+    },
+    "profile": {
+      "title": "Organization profile",
+      "description": "These details appear on documents, reports and invitations sent from your workspace.",
+      "nameLabel": "Organization name",
+      "namePlaceholder": "Acme Corp",
+      "emailLabel": "Contact email",
+      "emailPlaceholder": "people@acme.com",
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "+1 555 0100",
+      "websiteLabel": "Website",
+      "websitePlaceholder": "https://acme.com",
+      "addressLabel": "Address",
+      "addressPlaceholder": "123 Main Street, Springfield",
+      "saved": "Organization profile saved",
+      "errorTitle": "We couldn't save the organization profile"
+    },
+    "settings": {
+      "title": "Localization & work week",
+      "description": "These defaults drive attendance, leave, payroll and reports across your workspace.",
+      "currencyLabel": "Currency",
+      "currencyHint": "Used for payroll, salaries and billing amounts.",
+      "timezoneLabel": "Time zone",
+      "timezoneHint": "Start typing to search. For example: Asia/Dhaka.",
+      "localeLabel": "Organization language",
+      "localeHint": "Default language for organization-wide communication.",
+      "dateFormatLabel": "Date format",
+      "dateFormatHint": "Preview: {sample}",
+      "weekStartLabel": "Week starts on",
+      "fiscalMonthLabel": "Fiscal year starts in",
+      "workingDaysLabel": "Working days",
+      "workingDaysHint": "Select at least one working day.",
+      "workingDaysSelected": "{count} working day(s) selected",
+      "saved": "Work settings saved",
+      "errorTitle": "We couldn't save your work settings"
+    },
+    "plan": {
+      "title": "Choose a plan",
+      "description": "Start on Free or unlock payroll, recruitment and advanced analytics. You can change plans anytime.",
+      "billingLabel": "Billing cycle",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "currencyLabel": "Currency",
+      "customPricing": "Custom pricing",
+      "freePrice": "Free",
+      "unavailableCycle": "Not offered on this cycle",
+      "unavailableCycleHint": "Switch billing cycle or currency to see pricing for this plan.",
+      "currentPlan": "Current plan",
+      "mostPopular": "Most popular",
+      "selectPlan": "Select {plan}",
+      "selectHint": "Select a plan to continue, or decide later to finish setup on your current plan.",
+      "downgradeNote": "Manage plan downgrades from Subscription & billing.",
+      "checkoutNote": "You'll be redirected to our secure Stripe checkout. Your plan activates once payment is confirmed.",
+      "loading": "Loading plans...",
+      "errorTitle": "We couldn't load plans",
+      "errorDescription": "Subscription plans are unavailable right now. Please try again.",
+      "emptyTitle": "No plans are available",
+      "emptyDescription": "No subscription plans have been published yet. Please try again later.",
+      "selectErrorTitle": "We couldn't start checkout"
+    },
+    "complete": {
+      "title": "You're all set",
+      "description": "Your workspace is ready. Invite your team, add employees and start tracking time and leave.",
+      "summaryTitle": "Workspace summary",
+      "organization": "Organization",
+      "settings": "Settings",
+      "settingsUnset": "Not configured yet",
+      "workingDays": "{count} working days",
+      "plan": "Plan",
+      "planFree": "Free (default)",
+      "nextTitle": "Recommended next steps",
+      "next": {
+        "employees": {
+          "title": "Add your employees",
+          "description": "Build your directory and import or create employee records."
+        },
+        "team": {
+          "title": "Invite your team",
+          "description": "Bring in managers and administrators with the right roles."
+        },
+        "organization": {
+          "title": "Review organization settings",
+          "description": "Fine-tune departments, designations and organization profile."
+        },
+        "subscription": {
+          "title": "Manage subscription & billing",
+          "description": "Upgrade your plan, compare usage and review invoices."
+        }
+      },
+      "noNextSteps": "You're ready to explore your workspace.",
+      "restart": "Run setup again",
+      "goToDashboard": "Go to dashboard"
+    },
+    "validation": {
+      "nameRequired": "Organization name is required",
+      "nameTooShort": "Organization name must be at least 2 characters",
+      "nameTooLong": "Organization name must be 120 characters or fewer",
+      "emailInvalid": "Enter a valid email address",
+      "emailTooLong": "Email must be 255 characters or fewer",
+      "phoneTooLong": "Phone must be 40 characters or fewer",
+      "websiteInvalid": "Enter a valid URL starting with http:// or https://",
+      "websiteTooLong": "Website must be 255 characters or fewer",
+      "addressTooLong": "Address must be 500 characters or fewer",
+      "currencyInvalid": "Select a valid 3-letter currency code",
+      "timezoneInvalid": "Enter a valid IANA time zone, such as Asia/Dhaka",
+      "weekStartInvalid": "Select a valid week start day",
+      "fiscalMonthInvalid": "Select a month between 1 and 12",
+      "workingDaysInvalid": "Working days must be valid weekdays",
+      "workingDaysRequired": "Select at least one working day"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "codes": {
+        "PLAN_NOT_FOUND": "The selected plan is no longer available. Refresh the page and choose another plan.",
+        "BILLING_PLAN_NOT_PURCHASABLE": "This plan can't be purchased through checkout. Contact our sales team instead.",
+        "BILLING_PRICE_UNAVAILABLE": "No active price exists for this plan and billing cycle in the selected currency.",
+        "BILLING_PRICE_NOT_SYNCED": "Billing for this plan isn't ready yet. Please try again later or contact support.",
+        "STRIPE_NOT_CONFIGURED": "Online payments aren't configured yet. Please contact support to activate your plan.",
+        "STRIPE_ERROR": "Our payment provider didn't respond as expected. Please try again in a moment.",
+        "SUBSCRIPTION_ALREADY_ACTIVE": "Your organization already has an active subscription. Manage plan changes in Subscription & billing.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "RATE_LIMITED": "Too many requests. Please wait a moment and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action."
+      }
     }
   }
 }

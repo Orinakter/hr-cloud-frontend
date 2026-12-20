@@ -1,4 +1,7 @@
 import { LOCALES } from "@/i18n/routing";
+import { normalizePlanCode } from "@/lib/utils/plans";
+
+export { normalizePlanCode };
 
 const AUTH_ENTRY_SEGMENTS = [
   "/login",
@@ -96,21 +99,10 @@ export function normalizeEmail(value: string): string {
   return value.trim().toLowerCase();
 }
 
-export function normalizePlanCode(value: string | null | undefined): string | null {
-  if (typeof value !== "string") {
-    return null;
-  }
-  const trimmed = value.trim().toUpperCase();
-  return /^[A-Z0-9_]{1,40}$/.test(trimmed) ? trimmed : null;
-}
-
 /** Builds the onboarding target after registration, preserving a validated plan code. */
 export function buildOnboardingPath(planCode?: string | null): string {
   const plan = normalizePlanCode(planCode);
   return plan ? `/onboarding?plan=${encodeURIComponent(plan)}` : "/onboarding";
 }
 
-/** Navigates the browser to a backend-provided external URL (e.g. Google OAuth). */
-export function redirectToExternal(url: string): void {
-  window.location.assign(url);
-}
+export { redirectToExternal } from "@/lib/utils/redirect";

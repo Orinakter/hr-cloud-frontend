@@ -1,7 +1,7 @@
 # HANDOFF.md — HR Cloud Frontend
 
 ## Current task
-- F-015 — Onboarding wizard (organization profile, localization/work settings, plan selection) is next. F-001 through F-014 are implemented and verified.
+- F-015 complete; F-016 — Auth guards & session handling is next. F-001 through F-015 are implemented and verified.
 
 ## Completed work
 - F-001: Inspected frontend repo and read-only backend; authored `AGENT.md`, `ROADMAP.md`, `HANDOFF.md`.
@@ -17,18 +17,18 @@
 - F-012: Login page — split-screen `AuthShell` (navy brand panel with product highlights/quote/stats, mobile brand header, theme + locale switchers, secure footer), `(auth)` route group with `AuthProvider`, `LoginForm` (RHF + zod localized validation, password visibility toggle, `useMutation` login via cookies, `reloadSession` then safe `next` redirect, OAuth query error alert, already-authenticated redirect), `GoogleOAuthButton` (backend `GET /auth/google?mode=json` then external redirect), localized auth error code mapping + network/fallback handling, `OAuthErrorNotice` banner in marketing layout for backend OAuth error redirects; `auth` + `meta.pages.login` catalogs in all three locales; unit + component tests (93 tests total).
 - F-013: Register page — `RegisterForm` (name, email, organization name, password with visibility toggle + advisory 4-level `PasswordStrengthMeter`, workspace locale select, localized zod validation matching backend rules), `POST /auth/register` payload normalization (trimmed/lowercased email, trimmed names), `reloadSession` then redirect to `/onboarding` with validated `plan` query from pricing (`?plan=CODE`), localized `EMAIL_ALREADY_REGISTERED` handling with direct sign-in action, Google OAuth start forwarding validated organization name + plan-aware redirect, already-authenticated redirect; `auth.register`/`passwordStrength`/validation/error catalogs + `meta.pages.register` in all three locales; component tests (102 tests total).
 - F-014: Password recovery & verification — `ForgotPasswordForm` (localized email validation, `POST /auth/forgot-password`, non-enumerating success panel, retry with different email), `ResetPasswordClient` (`?token`, missing/malformed/invalid-link states, password + confirm validation, strength meter, `POST /auth/reset-password`, backend `PASSWORD_RESET_TOKEN_INVALID` switches to invalid-link state, success → sign-in link), `VerifyEmailClient` (`?token` auto-verifies once via `POST /auth/verify-email`, verifying/success/invalid/retryable error states) with `ResendVerificationForm` (`POST /auth/resend-verification`, generic success notice, localized errors); `AuthStatusPanel` shared status card; localized catalogs + page metadata in all three locales; component tests (114 tests total).
+- F-015: Permission-aware onboarding wizard at `/[locale]/onboarding` — 3-step progress (`profile`, `settings`, `plan`) backed by `GET /organization`, `PATCH /organization` (trimmed values, blank optionals sent as `null`), `PATCH /organization/settings` (currency/timezone/locale/date format/week start/fiscal month/working days with IANA timezone validation, date-format preview and working-day toggles), live `GET /plans` with monthly/yearly + currency selectors, contact-sales cards, `?plan=CODE` preselection; FREE/current plan completes directly, paid new plans call `POST /billing/checkout` and redirect via backend `session.url`; completion summary + permission-filtered next-step links + restart. Permission handling covers `org:read` access state, read-only profile/settings, and checkout gating without `billing:manage`. Completion stored per org in `localStorage` (`hrcloud:onboarding:v1:<orgId>`) since no backend onboarding endpoint exists; skipped steps are not persisted. Shared plan helpers consolidated into `src/lib/utils/plans.ts` (pricing, auth-utils and onboarding updated); shared `redirectToExternal` (`src/lib/utils/redirect.ts`) and `resolveApiErrorMessage` (`src/lib/api/errors.ts`) reused. Localized `onboarding` + `meta.pages.onboarding` catalogs in `en`/`bn`/`hi`; component + util tests (136 tests total).
 
-## Verification results (F-014)
+## Verification results (F-015)
 - `npm run typecheck`: pass.
 - `npm run lint`: pass.
-- `npm run test`: pass (18 files, 114 tests) including forgot/reset/verify/resend flows, invalid-token transitions, network errors and retry.
-- `npm run build`: pass; forgot-password prerenders per locale; reset-password/verify-email dynamic routes built.
-- Live dev server `http://localhost:3000`: all `/{en,bn,hi}/forgot-password`, `/{en,bn,hi}/reset-password`, `/{en,bn,hi}/verify-email` (incl. token query variants) return 200 with `noindex`.
-- Live backend contract checks (non-mutating): unknown email forgot/resend return 200 `PASSWORD_RESET_EMAIL_SENT`/`EMAIL_VERIFICATION_SENT`; bogus reset/verify tokens return 400 `PASSWORD_RESET_TOKEN_INVALID`/`EMAIL_VERIFICATION_TOKEN_INVALID`.
+- `npm run test`: pass (20 files, 136 tests) including onboarding loading/access/error/retry states, profile/settings validation and PATCH payloads, plan loading/error/empty states, free/current completion, paid checkout + external redirect, localized checkout error codes, completion persistence/restart, permission-filtered next steps, and shared plan/config/storage helpers.
+- `npm run build`: pass; `/[locale]/onboarding` built as dynamic route for `en`/`bn`/`hi`.
+- Production server (`npm start`, port 3000) route checks: `/en/onboarding`, `/bn/onboarding?plan=GROWTH&step=plan`, `/hi/onboarding?step=bogus` all return 200 with localized metadata, `noindex, nofollow`, and the setup page markup.
+- Live paid Stripe checkout remains BLOCKED locally (Stripe test-mode/webhook not provisioned); contract-level payloads/redirects verified by tests.
 
 ## Next tasks
-- F-015: Onboarding wizard (org profile, settings, plan selection) backed by real endpoints.
-- F-015–F-016: Onboarding wizard, auth guards/session handling.
+- F-016: Auth guards & session handling (protected layout, safe `next` redirects, 401 refresh-failure redirect, logout/cache clear, platform-owner guard).
 - F-017+: Dashboard and module pages F-017–F-043 per `ROADMAP.md`; keep `messages/{en,bn,hi}.json` key parity.
 - F-044–F-046: Test coverage, accessibility/responsive QA, final verification and report.
 
@@ -38,6 +38,8 @@
 - SMTP unset on backend: verify-email/reset links/tokens only appear as dev tokens in non-production responses.
 - Never print `.env` values/secrets. Frontend `.env` holds `NEXT_PUBLIC_API_BASE_URL` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` only.
 - No backend endpoint for contact submissions, notification creation, roles/permissions CRUD, or password change; UI stays informational/uses documented reset flow.
+- No backend endpoint for onboarding completion: F-015 uses a device-local per-org `localStorage` marker (skipped steps not persisted; backend org/settings/subscription remain source of truth). Completion next-step links target planned routes from later tasks (`/employees` F-018, `/organization` F-019, `/settings/users` F-041, `/settings/subscription` F-042).
+- Backend Stripe `success_url`/`cancel_url` currently point to `${FRONTEND_URL}/billing?checkout=...` (no locale prefix and no frontend `/billing` route); F-042 must align return handling or backend env URLs must be updated. Paid checkout live verification needs Stripe test-mode provisioning.
 - No backend endpoint for CMS/public content: marketing copy is static localized content; plan pricing must come from live `/plans`.
 
 ## Important technical decisions
@@ -49,3 +51,5 @@
 - Real API only: feature/permission denials render upgrade/access states; never fabricate metrics, endpoints or success responses.
 - Marketing pages are server components; only interactive islands (header, pricing query, FAQ accordion, motion wrappers) are client components.
 - Public plan prices use `formatCents` with the price's own currency from the API; billing-cycle toggle is UI state only.
+- Shared plan helpers live only in `src/lib/utils/plans.ts` (`normalizePlanCode`, `sortPlans`, `getPlanCurrencies`, `pickPlanCurrency`, `resolvePlanPrice`, `isFreePlan`, `isContactSalesPlan`, `PLAN_FEATURE_LABEL_KEYS`); `src/lib/plans.ts` was removed to prevent drift. Shared `redirectToExternal` lives in `src/lib/utils/redirect.ts`; API/network errors resolve through `resolveApiErrorMessage` (`src/lib/api/errors.ts`) with feature-specific code translators.
+- Onboarding wizard: React Hook Form + zod schemas mirror backend organization/settings constraints (`api.json` + backend validation); free/default-plan completion never calls checkout, paid new plans send `{ planCode, billingCycle, currency }` to `POST /billing/checkout` and navigate to the backend-provided URL; permissions gate edit/checkout UI (`org:read`, `org:update`, `settings:update`, `billing:manage`) with read-only/access states; completion marker is per-org localStorage (`hrcloud:onboarding:v1:<orgId>`) and completion invalidates subscription queries.

@@ -16,38 +16,14 @@ import { getPlans } from "@/lib/api/billing";
 import { queryKeys } from "@/lib/queries/keys";
 import { cn } from "@/lib/utils/cn";
 import { formatCents, formatNumber } from "@/lib/utils/format";
-import type { BillingCycle, FeatureKey, PublicPlan, PublicPlanPrice } from "@/types/api";
-
-const FEATURE_LABEL_KEYS: Record<FeatureKey, string> = {
-  core_hr: "features.core_hr",
-  attendance: "features.attendance",
-  leave: "features.leave",
-  documents: "features.documents",
-  basic_reports: "features.basic_reports",
-  payroll: "features.payroll",
-  recruitment: "features.recruitment",
-  performance: "features.performance",
-  workflows: "features.workflows",
-  advanced_analytics: "features.advanced_analytics",
-  automation: "features.automation",
-  audit_logs: "features.audit_logs",
-  integrations: "features.integrations",
-  api_access: "features.api_access",
-  sso: "features.sso",
-  priority_support: "features.priority_support",
-};
-
-function resolvePrice(
-  plan: PublicPlan,
-  cycle: BillingCycle,
-  currency: string,
-): PublicPlanPrice | null {
-  return (
-    plan.prices.find((price) => price.billingCycle === cycle && price.currency === currency) ??
-    plan.prices.find((price) => price.billingCycle === cycle) ??
-    null
-  );
-}
+import {
+  PLAN_FEATURE_LABEL_KEYS,
+  getPlanCurrencies,
+  isFreePlan,
+  pickPlanCurrency,
+  resolvePlanPrice,
+} from "@/lib/utils/plans";
+import type { BillingCycle, FeatureKey } from "@/types/api";
 
 export function PricingPlans() {
   const t = useTranslations("pricingPage");
@@ -66,25 +42,15 @@ export function PricingPlans() {
     [plansQuery.data],
   );
 
-  const currencies = useMemo(() => {
-    const unique = new Set<string>();
-    for (const plan of plans) {
-      for (const price of plan.prices) {
-        unique.add(price.currency.toUpperCase());
-      }
-    }
-    return [...unique].sort();
-  }, [plans]);
+  const currencies = useMemo(() => getPlanCurrencies(plans), [plans]);
 
-  const selectedCurrency = useMemo(() => {
-    if (currency && currencies.includes(currency)) {
-      return currency;
-    }
-    return currencies.includes("USD") ? "USD" : (currencies[0] ?? "USD");
-  }, [currency, currencies]);
+  const selectedCurrency = useMemo(
+    () => pickPlanCurrency(currencies, currency),
+    [currency, currencies],
+  );
 
   const featureLabel = (feature: FeatureKey) =>
-    t(FEATURE_LABEL_KEYS[feature] as Parameters<typeof t>[0]);
+    t(PLAN_FEATURE_LABEL_KEYS[feature] as Parameters<typeof t>[0]);
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
@@ -180,8 +146,8 @@ export function PricingPlans() {
         <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
           {plans.map((plan) => {
             const highlighted = plan.code === "GROWTH" && !plan.contactSales;
-            const price = resolvePrice(plan, billing, selectedCurrency);
-            const isFree = plan.code === "FREE";
+            const price = resolvePlanPrice(plan, billing, selectedCurrency);
+            const isFree = isFreePlan(plan);
             const custom = plan.contactSales || !price;
             const href = isFree
               ? "/register"

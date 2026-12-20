@@ -118,3 +118,23 @@ export function getErrorMessage(
   }
   return "Something went wrong. Please try again.";
 }
+
+export interface ApiErrorMessageOptions {
+  translateCode?: (code: string) => string | undefined;
+  networkMessage: string;
+  fallbackMessage: string;
+}
+
+/** Resolves an API/network/unknown error into a localized message using supplied fallbacks. */
+export function resolveApiErrorMessage(
+  error: unknown,
+  options: ApiErrorMessageOptions,
+): string {
+  if (isNetworkError(error)) {
+    return options.networkMessage;
+  }
+  if (isApiError(error)) {
+    return getErrorMessage(error, options.translateCode);
+  }
+  return options.fallbackMessage;
+}

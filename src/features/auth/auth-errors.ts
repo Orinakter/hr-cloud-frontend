@@ -1,4 +1,4 @@
-import { getErrorMessage, isApiError, isNetworkError } from "@/lib/api/errors";
+import { isApiError, resolveApiErrorMessage } from "@/lib/api/errors";
 
 export interface AuthErrorTranslatorOptions {
   translateCode: (code: string) => string | undefined;
@@ -12,13 +12,7 @@ export interface AuthErrorTranslatorOptions {
  * API errors fall back to the backend message (authoritative).
  */
 export function resolveAuthError(error: unknown, options: AuthErrorTranslatorOptions): string {
-  if (isNetworkError(error)) {
-    return options.networkMessage;
-  }
-  if (isApiError(error)) {
-    return getErrorMessage(error, options.translateCode);
-  }
-  return options.fallbackMessage;
+  return resolveApiErrorMessage(error, options);
 }
 
 export function isDuplicateEmailError(error: unknown): boolean {
