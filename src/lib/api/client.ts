@@ -187,7 +187,8 @@ export async function apiRequest<T, M = PaginationMeta>(
     const refreshed = await refreshSession();
     if (refreshed) {
       response = await performRequest(normalizedPath, options);
-    } else {
+    }
+    if (!refreshed || response.status === 401) {
       notifyUnauthorized();
     }
   }
@@ -324,7 +325,8 @@ export async function apiUpload<T>(path: string, options: ApiUploadOptions): Pro
     const refreshed = await refreshSession();
     if (refreshed) {
       result = await attempt();
-    } else {
+    }
+    if (!refreshed || result.status === 401) {
       notifyUnauthorized();
     }
   }

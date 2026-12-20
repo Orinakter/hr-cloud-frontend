@@ -165,7 +165,7 @@ describe("API client session refresh", () => {
     expect(firstAttempts).toBe(4);
   });
 
-  it("emits unauthorized event when refresh fails", async () => {
+  it("emits unauthorized when refresh fails", async () => {
     const listener = vi.fn();
     window.addEventListener(AUTH_UNAUTHORIZED_EVENT, listener);
     fetchMock
@@ -173,6 +173,20 @@ describe("API client session refresh", () => {
       .mockResolvedValueOnce(failure(401, "REFRESH_INVALID", "Refresh token invalid"));
 
     await expect(apiGet("/employees")).rejects.toMatchObject({ status: 401 });
+    expect(listener).toHaveBeenCalledTimes(1);
+    window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, listener);
+  });
+
+  it("emits unauthorized and stops retrying when the refreshed request still returns 401", async () => {
+    const listener = vi.fn();
+    window.addEventListener(AUTH_UNAUTHORIZED_EVENT, listener);
+    fetchMock
+      .mockResolvedValueOnce(failure(401, "TOKEN_EXPIRED", "Access token expired"))
+      .mockResolvedValueOnce(success({ refreshed: true }))
+      .mockResolvedValueOnce(failure(401, "AUTH_REQUIRED", "Authentication is required"));
+
+    await expect(apiGet("/employees")).rejects.toMatchObject({ status: 401 });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(listener).toHaveBeenCalledTimes(1);
     window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, listener);
   });

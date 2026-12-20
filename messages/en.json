@@ -955,5 +955,9 @@
         "FORBIDDEN": "You don't have permission to perform this action."
       }
     }
+  },
+  "platform": {
+    "title": "Platform console",
+    "description": "Reserved for platform-level administration of plans, pricing, and organization subscriptions."
   }
 }

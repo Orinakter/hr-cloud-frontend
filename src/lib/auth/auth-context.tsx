@@ -44,6 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const meQuery = useQuery<MeData>({
     queryKey: queryKeys.auth.me,
     queryFn: getMe,
+    enabled: !signedOut,
     retry: false,
     staleTime: 60_000,
     refetchOnWindowFocus: false,
@@ -52,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     function handleUnauthorized() {
       setSignedOut(true);
-      queryClient.cancelQueries();
+      queryClient.clear();
     }
     window.addEventListener(AUTH_UNAUTHORIZED_EVENT, handleUnauthorized);
     return () => window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, handleUnauthorized);

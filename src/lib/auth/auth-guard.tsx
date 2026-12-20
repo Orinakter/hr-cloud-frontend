@@ -14,6 +14,13 @@ interface AuthGuardProps {
   requirePlatformOwner?: boolean;
 }
 
+function buildGuardNextPath(locale: string, pathname: string): string {
+  const suffix = pathname === "/" ? "" : pathname;
+  const search = typeof window === "undefined" ? "" : window.location.search;
+  const hash = typeof window === "undefined" ? "" : window.location.hash;
+  return `/${locale}${suffix}${search}${hash}`;
+}
+
 function FullPageLoader({ label }: { label: string }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">
@@ -34,7 +41,7 @@ export function AuthGuard({ children, requirePlatformOwner = false }: AuthGuardP
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated && !error) {
-      const next = `/${locale}${pathname}`;
+      const next = buildGuardNextPath(locale, pathname);
       router.replace(`/login?next=${encodeURIComponent(next)}`);
     }
   }, [error, isAuthenticated, isLoading, locale, pathname, router]);

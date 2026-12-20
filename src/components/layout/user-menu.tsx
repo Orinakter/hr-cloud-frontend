@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronDown, CreditCard, LogOut, Settings, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ export function UserMenu() {
   const tc = useTranslations("common");
   const { user, isPlatformOwner, logout } = useAuth();
   const [signingOut, setSigningOut] = useState(false);
+  const signingOutRef = useRef(false);
 
   if (!user) {
     return null;
@@ -30,13 +32,17 @@ export function UserMenu() {
   const roleLabel = tc(ROLE_LABEL_KEYS[user.role]);
 
   async function handleSignOut() {
-    if (signingOut) {
+    if (signingOutRef.current) {
       return;
     }
+    signingOutRef.current = true;
     setSigningOut(true);
     try {
       await logout();
+    } catch {
+      toast.error(t("signOutFailed"));
     } finally {
+      signingOutRef.current = false;
       setSigningOut(false);
     }
   }
