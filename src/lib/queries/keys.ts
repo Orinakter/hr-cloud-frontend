@@ -23,6 +23,7 @@ export const queryKeys = {
   },
   departments: {
     all: ["departments"] as const,
+    headcount: ["departments", "headcount"] as const,
     list: (params: unknown) => ["departments", "list", params] as const,
     detail: (id: string) => ["departments", "detail", id] as const,
   },

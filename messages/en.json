@@ -59,6 +59,10 @@
         "detailDescription": "Employee profile, job information and employment history.",
         "selfTitle": "My profile",
         "selfDescription": "Your employee profile and job information."
+      },
+      "organization": {
+        "title": "Organization overview",
+        "description": "Manage your organization profile, work settings and department structure."
       }
     }
   },
@@ -1440,5 +1444,135 @@
       "emptyDescription": "Your account isn't linked to an employee profile yet. Contact your HR administrator.",
       "updateHint": "Need to update your details? Contact your HR administrator to make changes to your employee record."
     }
+  },
+  "organization": {
+    "header": {
+      "eyebrow": "Organization",
+      "title": "Organization overview",
+      "description": "Manage your organization profile, work settings and department structure."
+    },
+    "loading": "Loading organization details",
+    "access": {
+      "title": "Organization access required",
+      "description": "You need organization read permission to view this page.",
+      "action": "Go to dashboard"
+    },
+    "profile": {
+      "title": "Organization profile",
+      "description": "These details appear on documents, reports and invitations sent from your workspace.",
+      "nameLabel": "Organization name",
+      "namePlaceholder": "Acme Corp",
+      "emailLabel": "Contact email",
+      "emailPlaceholder": "people@acme.com",
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "+1 555 0100",
+      "websiteLabel": "Website",
+      "websitePlaceholder": "https://acme.com",
+      "addressLabel": "Address",
+      "addressPlaceholder": "123 Main Street, Springfield",
+      "saved": "Organization profile saved",
+      "errorTitle": "We couldn't save the organization profile",
+      "submit": "Save profile",
+      "saving": "Saving…",
+      "readOnly": "You don't have permission to edit the organization profile. Ask a company administrator to update these details."
+    },
+    "workspace": {
+      "slugLabel": "Workspace slug",
+      "createdLabel": "Created",
+      "planLabel": "Current plan",
+      "noPlan": "No active plan"
+    },
+    "settings": {
+      "title": "Localization & work week",
+      "description": "These defaults drive attendance, leave, payroll and reports across your workspace.",
+      "currencyLabel": "Currency",
+      "currencyHint": "Used for payroll, salaries and billing amounts.",
+      "timezoneLabel": "Time zone",
+      "timezoneHint": "Enter a valid IANA time zone. For example: Asia/Dhaka.",
+      "localeLabel": "Organization language",
+      "localeHint": "Default language for organization-wide communication.",
+      "dateFormatLabel": "Date format",
+      "dateFormatHint": "Preview: {sample}",
+      "weekStartLabel": "Week starts on",
+      "fiscalMonthLabel": "Fiscal year starts in",
+      "workingDaysLabel": "Working days",
+      "workingDaysHint": "Select at least one working day.",
+      "workingDaysSelected": "{count} working day(s) selected",
+      "saved": "Work settings saved",
+      "errorTitle": "We couldn't save your work settings",
+      "submit": "Save settings",
+      "saving": "Saving…",
+      "readOnly": "You don't have permission to change organization settings. Ask a company administrator to make changes.",
+      "loading": "Loading work settings",
+      "errorLoadTitle": "We couldn't load work settings",
+      "noAccessTitle": "Work settings unavailable",
+      "noAccessDescription": "You need permission to view organization settings."
+    },
+    "validation": {
+      "nameRequired": "Organization name is required",
+      "nameTooShort": "Organization name must be at least 2 characters",
+      "nameTooLong": "Organization name must be 120 characters or fewer",
+      "emailInvalid": "Enter a valid email address",
+      "emailTooLong": "Email must be 255 characters or fewer",
+      "phoneTooLong": "Phone must be 40 characters or fewer",
+      "websiteInvalid": "Enter a valid URL starting with http:// or https://",
+      "websiteTooLong": "Website must be 255 characters or fewer",
+      "addressTooLong": "Address must be 500 characters or fewer",
+      "currencyInvalid": "Select a valid 3-letter currency code",
+      "timezoneInvalid": "Enter a valid IANA time zone, such as Asia/Dhaka",
+      "weekStartInvalid": "Select a valid week start day",
+      "fiscalMonthInvalid": "Select a month between 1 and 12",
+      "workingDaysInvalid": "Working days must be valid weekdays",
+      "workingDaysRequired": "Select at least one working day"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "codes": {
+        "ORGANIZATION_NOT_FOUND": "The organization could not be found. Refresh the page and try again.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan."
+      }
+    },
+    "headcount": {
+      "title": "Department headcount",
+      "description": "Employee distribution across departments from live records.",
+      "noAccessTitle": "Department overview unavailable",
+      "noAccessDescription": "You need department read permission to see department headcounts.",
+      "lockedTitle": "Department headcount requires Core HR",
+      "lockedDescription": "Upgrade your plan to unlock Core HR and see live department structure and headcounts.",
+      "lockedAction": "View plans",
+      "loading": "Loading department headcounts",
+      "errorTitle": "We couldn't load department headcounts",
+      "stats": {
+        "departments": "Departments",
+        "departmentsHint": "Active departments in the organization",
+        "assigned": "Employees in departments",
+        "assignedHint": "Total headcount assigned across all departments",
+        "largest": "Largest department",
+        "largestHint": "{count} employees",
+        "largestEmpty": "No data"
+      },
+      "chart": {
+        "title": "Headcount by department",
+        "description": "Share of employees in each department",
+        "totalLabel": "Employees",
+        "summary": "{departments} departments with {employees} assigned employees",
+        "department": "Department",
+        "employees": "Employees",
+        "emptyTitle": "No departments yet",
+        "emptyDescription": "Create departments and assign employees to see headcount distribution."
+      },
+      "list": {
+        "title": "Department structure",
+        "description": "Headcount and manager for each department",
+        "managerLabel": "Manager",
+        "noManager": "No manager assigned",
+        "employees": "{count} employees",
+        "shareLabel": "{percent} of assigned headcount"
+      }
+    },
+    "loadErrorTitle": "We couldn't load the organization"
   }
 }
