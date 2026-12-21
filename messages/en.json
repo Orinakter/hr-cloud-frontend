@@ -71,6 +71,10 @@
       "designations": {
         "title": "Designations",
         "description": "Manage designation titles, levels and assigned employees across your organization."
+      },
+      "attendance": {
+        "title": "Attendance",
+        "description": "Record your daily check-in and check-out and review your attendance history across dates."
       }
     }
   },
@@ -1786,6 +1790,106 @@
         "DESIGNATION_IN_USE": "This designation cannot be deleted while employees are assigned to it.",
         "DESIGNATION_NOT_FOUND": "The designation could not be found. Refresh the page and try again.",
         "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    }
+  },
+  "attendance": {
+    "header": {
+      "eyebrow": "Time & Attendance",
+      "title": "Attendance",
+      "description": "Record your daily check-in and check-out and review your attendance history."
+    },
+    "loading": "Loading attendance",
+    "access": {
+      "title": "Attendance access required",
+      "description": "You need attendance self-service permission to record and view your attendance.",
+      "action": "Go to dashboard",
+      "featureTitle": "Attendance requires the Attendance module",
+      "featureDescription": "Upgrade your plan to include Attendance and record your daily check-in and check-out.",
+      "featureAction": "View plans",
+      "profileTitle": "No employee profile linked",
+      "profileDescription": "Your account isn't linked to an employee profile yet. Ask your HR administrator to link your profile before recording attendance."
+    },
+    "self": {
+      "today": {
+        "title": "Today's attendance",
+        "description": "Your attendance status for {date}.",
+        "statusLabel": "Status",
+        "checkInLabel": "Check in",
+        "checkOutLabel": "Check out",
+        "workedLabel": "Worked",
+        "lateLabel": "Late",
+        "shiftLabel": "Shift",
+        "shiftRange": "{start} – {end}",
+        "notYet": "Not yet",
+        "notCheckedIn": "Not checked in",
+        "onTime": "On time",
+        "dayComplete": "Day complete",
+        "checkInAction": "Check in",
+        "checkOutAction": "Check out",
+        "checkingIn": "Checking in…",
+        "checkingOut": "Checking out…",
+        "checkInSuccess": "Checked in successfully",
+        "checkOutSuccess": "Checked out successfully",
+        "actionErrorTitle": "We couldn't update your attendance",
+        "loadErrorTitle": "We couldn't load today's attendance",
+        "loading": "Loading today's attendance"
+      },
+      "history": {
+        "title": "My attendance history",
+        "description": "Review your daily attendance records and filter them by date.",
+        "filtersLabel": "Attendance date filters",
+        "fromLabel": "From date",
+        "toLabel": "To date",
+        "apply": "Apply filters",
+        "clear": "Clear filters",
+        "caption": "My attendance records",
+        "loading": "Loading attendance records",
+        "errorTitle": "We couldn't load your attendance records",
+        "emptyTitle": "No attendance records yet",
+        "emptyDescription": "Once you check in, your daily attendance records will appear here.",
+        "noMatchesTitle": "No attendance records in this date range",
+        "noMatchesDescription": "Try adjusting or clearing the date filters.",
+        "columns": {
+          "date": "Date",
+          "status": "Status",
+          "checkIn": "Check in",
+          "checkOut": "Check out",
+          "worked": "Worked",
+          "late": "Late"
+        },
+        "notRecorded": "Not recorded",
+        "notAvailable": "—",
+        "shiftTime": "{start} – {end}"
+      }
+    },
+    "status": {
+      "present": "Present",
+      "late": "Late",
+      "absent": "Absent",
+      "halfDay": "Half day",
+      "onLeave": "On leave",
+      "holiday": "Holiday"
+    },
+    "validation": {
+      "invalidDate": "Enter a valid date",
+      "fromAfterTo": "The start date must be on or before the end date"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "codes": {
+        "ATTENDANCE_ALREADY_CHECKED_IN": "You have already checked in today.",
+        "ATTENDANCE_ALREADY_CHECKED_OUT": "You have already checked out today.",
+        "ATTENDANCE_NOT_CHECKED_IN": "You haven't checked in today yet. Check in before checking out.",
+        "ATTENDANCE_NOT_FOUND": "The attendance record could not be found. Refresh the page and try again.",
+        "ATTENDANCE_INVALID_TIME_RANGE": "The check-out time can't be earlier than the check-in time.",
+        "EMPLOYEE_PROFILE_REQUIRED": "Your account isn't linked to an employee profile. Ask your HR administrator to link your profile.",
+        "EMPLOYEE_NOT_FOUND": "Your employee profile couldn't be found. Contact your HR administrator.",
+        "VALIDATION_ERROR": "Please review the entered details and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
         "UNAUTHORIZED": "Your session has expired. Please sign in again."
