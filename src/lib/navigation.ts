@@ -95,6 +95,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         href: "/organization/departments",
         icon: Network,
         permissions: [PERMISSIONS.DEPARTMENT_READ],
+        feature: "core_hr",
       },
       {
         key: "designations",

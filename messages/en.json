@@ -63,6 +63,10 @@
       "organization": {
         "title": "Organization overview",
         "description": "Manage your organization profile, work settings and department structure."
+      },
+      "departments": {
+        "title": "Departments",
+        "description": "Manage departments, reporting managers and assigned employees across your organization."
       }
     }
   },
@@ -1574,5 +1578,112 @@
       }
     },
     "loadErrorTitle": "We couldn't load the organization"
+  },
+  "departments": {
+    "header": {
+      "eyebrow": "Organization",
+      "title": "Departments",
+      "description": "Create and organize departments, assign reporting managers and track headcount across your organization."
+    },
+    "loading": "Loading departments",
+    "access": {
+      "title": "Departments access required",
+      "description": "You need department read permission to view departments in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Departments require Core HR",
+      "featureDescription": "Upgrade your plan to include Core HR and manage departments for your organization.",
+      "featureAction": "View plans"
+    },
+    "directory": {
+      "searchLabel": "Search departments",
+      "searchPlaceholder": "Search by name or description",
+      "filtersLabel": "Department filters",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "name": "Department name",
+        "createdAt": "Created date",
+        "updatedAt": "Last updated"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "clearFilters": "Clear filters",
+      "add": "Add department",
+      "caption": "Departments in this organization",
+      "loading": "Loading departments",
+      "errorTitle": "We couldn't load departments",
+      "emptyTitle": "No departments yet",
+      "emptyDescription": "Create your first department to organize employees and track headcount.",
+      "noMatchesTitle": "No departments match your search",
+      "noMatchesDescription": "Try a different search or clear your filters.",
+      "columns": {
+        "department": "Department",
+        "manager": "Manager",
+        "employees": "Employees",
+        "updated": "Last updated",
+        "actions": "Actions"
+      },
+      "noDescription": "No description provided",
+      "noManager": "No manager assigned",
+      "rowActions": {
+        "edit": "Edit {name}",
+        "delete": "Delete {name}"
+      }
+    },
+    "form": {
+      "createTitle": "Create department",
+      "createDescription": "Add a new department to your organization structure.",
+      "editTitle": "Edit department",
+      "editDescription": "Update details and reporting manager for {name}.",
+      "nameLabel": "Department name",
+      "namePlaceholder": "Engineering",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "What this department is responsible for",
+      "managerLabel": "Department manager",
+      "managerHint": "Optional. Choose an employee to lead this department.",
+      "managerPlaceholder": "Select a manager",
+      "noManagerOption": "No manager assigned",
+      "managersLoading": "Loading employees…",
+      "managersEmpty": "No employees are available to select as manager.",
+      "lookupError": "We couldn't load employees for the manager list. You can still save without changing the manager.",
+      "submitCreate": "Create department",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Department created",
+      "updated": "Department updated",
+      "saveErrorTitle": "We couldn't save the department"
+    },
+    "validation": {
+      "nameRequired": "Department name is required",
+      "nameTooShort": "Department name must be at least 2 characters",
+      "nameTooLong": "Department name must be 100 characters or fewer",
+      "descriptionTooLong": "Description must be 1000 characters or fewer",
+      "managerInvalid": "Select a valid manager"
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "This permanently deletes {name}. Departments with assigned employees cannot be deleted until those employees are reassigned.",
+      "confirm": "Delete department",
+      "working": "Deleting…",
+      "deleted": "Department deleted",
+      "conflictTitle": "We couldn't delete the department"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "departmentInUse": "This department cannot be deleted because {count} employee(s) are still assigned to it. Reassign them first.",
+      "codes": {
+        "DEPARTMENT_NAME_TAKEN": "A department with this name already exists.",
+        "DEPARTMENT_IN_USE": "This department cannot be deleted while employees are assigned to it.",
+        "DEPARTMENT_NOT_FOUND": "The department could not be found. Refresh the page and try again.",
+        "EMPLOYEE_NOT_FOUND": "The selected manager could not be found in this organization.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    }
   }
 }

@@ -69,7 +69,7 @@ describe("navigation path matching", () => {
   it("selects the most specific active navigation item", () => {
     const groups = getVisibleNavGroups({
       permissions: [PERMISSIONS.ORG_READ, PERMISSIONS.DEPARTMENT_READ],
-      features: [],
+      features: ["core_hr"],
     });
     expect(getActiveNavHref("/organization/departments", groups)).toBe(
       "/organization/departments",
@@ -81,7 +81,7 @@ describe("navigation path matching", () => {
   it("builds ordered breadcrumb trails and search entries", () => {
     const groups = getVisibleNavGroups({
       permissions: [PERMISSIONS.ORG_READ, PERMISSIONS.DEPARTMENT_READ],
-      features: [],
+      features: ["core_hr"],
     });
     expect(getBreadcrumbTrail("/organization/departments", groups)).toEqual([
       { key: "organization", href: "/organization" },
