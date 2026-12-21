@@ -67,6 +67,10 @@
       "departments": {
         "title": "Departments",
         "description": "Manage departments, reporting managers and assigned employees across your organization."
+      },
+      "designations": {
+        "title": "Designations",
+        "description": "Manage designation titles, levels and assigned employees across your organization."
       }
     }
   },
@@ -1679,6 +1683,108 @@
         "DEPARTMENT_IN_USE": "This department cannot be deleted while employees are assigned to it.",
         "DEPARTMENT_NOT_FOUND": "The department could not be found. Refresh the page and try again.",
         "EMPLOYEE_NOT_FOUND": "The selected manager could not be found in this organization.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    }
+  },
+  "designations": {
+    "header": {
+      "eyebrow": "Organization",
+      "title": "Designations",
+      "description": "Create and manage job titles and levels assigned to employees across your organization."
+    },
+    "loading": "Loading designations",
+    "access": {
+      "title": "Designations access required",
+      "description": "You need designation read permission to view designations in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Designations require Core HR",
+      "featureDescription": "Upgrade your plan to include Core HR and manage designation titles for your organization.",
+      "featureAction": "View plans"
+    },
+    "directory": {
+      "searchLabel": "Search designations",
+      "searchPlaceholder": "Search by title, level or description",
+      "filtersLabel": "Designation filters",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "title": "Designation title",
+        "createdAt": "Created date",
+        "updatedAt": "Last updated"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "clearFilters": "Clear filters",
+      "add": "Add designation",
+      "caption": "Designations in this organization",
+      "loading": "Loading designations",
+      "errorTitle": "We couldn't load designations",
+      "emptyTitle": "No designations yet",
+      "emptyDescription": "Create your first designation to define job titles and levels for employees.",
+      "noMatchesTitle": "No designations match your search",
+      "noMatchesDescription": "Try a different search or clear your filters.",
+      "columns": {
+        "designation": "Designation",
+        "level": "Level",
+        "employees": "Employees",
+        "updated": "Last updated",
+        "actions": "Actions"
+      },
+      "noDescription": "No description provided",
+      "noLevel": "No level set",
+      "rowActions": {
+        "edit": "Edit {name}",
+        "delete": "Delete {name}"
+      }
+    },
+    "form": {
+      "createTitle": "Create designation",
+      "createDescription": "Add a job title and level to your organization structure.",
+      "editTitle": "Edit designation",
+      "editDescription": "Update the title, level and description for {name}.",
+      "titleLabel": "Designation title",
+      "titlePlaceholder": "Senior Software Engineer",
+      "levelLabel": "Level",
+      "levelPlaceholder": "Senior",
+      "levelHint": "Optional. Use a clear grade label such as Junior, Mid or Senior.",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "What this designation is responsible for",
+      "submitCreate": "Create designation",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Designation created",
+      "updated": "Designation updated",
+      "saveErrorTitle": "We couldn't save the designation"
+    },
+    "validation": {
+      "titleRequired": "Designation title is required",
+      "titleTooShort": "Designation title must be at least 2 characters",
+      "titleTooLong": "Designation title must be 100 characters or fewer",
+      "levelTooLong": "Level must be 60 characters or fewer",
+      "descriptionTooLong": "Description must be 1000 characters or fewer"
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "This permanently deletes {name}. Designations with assigned employees cannot be deleted until those employees are reassigned.",
+      "confirm": "Delete designation",
+      "working": "Deleting…",
+      "deleted": "Designation deleted",
+      "conflictTitle": "We couldn't delete the designation"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "designationInUse": "This designation cannot be deleted because {count} employee(s) are still assigned to it. Reassign them first.",
+      "codes": {
+        "DESIGNATION_TITLE_TAKEN": "A designation with this title already exists.",
+        "DESIGNATION_IN_USE": "This designation cannot be deleted while employees are assigned to it.",
+        "DESIGNATION_NOT_FOUND": "The designation could not be found. Refresh the page and try again.",
         "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",

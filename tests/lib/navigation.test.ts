@@ -23,6 +23,20 @@ describe("navigation visibility", () => {
     expect(keys).not.toContain("platform");
   });
 
+  it("gates designations navigation on designation:read and core_hr", () => {
+    const withoutFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.DESIGNATION_READ],
+      features: [],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withoutFeature).not.toContain("designations");
+
+    const withFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.DESIGNATION_READ],
+      features: ["core_hr"],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withFeature).toContain("designations");
+  });
+
   it("reveals feature-gated items when the plan includes the feature", () => {
     const visible = getVisibleNavGroups({
       permissions: [PERMISSIONS.PAYROLL_READ],

@@ -1,7 +1,7 @@
 # HANDOFF.md — HR Cloud Frontend
 
 ## Current task
-- F-020 complete; F-021 is next. F-001 through F-020 are implemented and verified.
+- F-021 complete; F-022 is next. F-001 through F-021 are implemented and verified.
 
 ## Completed work
 - F-001: Inspected frontend repo and read-only backend; authored `AGENT.md`, `ROADMAP.md`, `HANDOFF.md`.
@@ -25,16 +25,18 @@
 
 - F-020: Departments CRUD — `/organization/departments` route (`src/app/[locale]/(app)/organization/departments/page.tsx`, `src/features/departments/*`) with localized metadata and `departments` namespace in `en`/`bn`/`hi`. Directory gates on `department:read` and `core_hr` (access EmptyState / `FeatureLockedCard` `/settings/subscription`, plus `FEATURE_NOT_AVAILABLE`/403 mapping), debounced server search (300ms), sort (`name`/`createdAt`/`updatedAt`, asc/desc) and pagination; rows show description fallback, manager name/code, formatted employee count, updated date; create/edit/delete hidden without `department:manage`. Create/edit sheet: RHF + zod schema matching backend constraints (name 2–100, description ≤1000, optional nullable managerId), manager select from `getEmployees` lookup (`DEPARTMENT_MANAGER_OPTIONS_QUERY`, gated on `employee:read` + `core_hr`, preserves current manager when outside first page), blank→null serialization, API conflict codes localized inline (including `DEPARTMENT_IN_USE` `{employeeCount}` interpolation via `resolveDepartmentError`), invalidates `departments.all`, `employees.all`, `analytics.dashboard` + localized toasts. Delete confirm keeps the dialog open on conflict and surfaces the localized alert/toast. `departments` nav item gated on `core_hr`; jsdom polyfills for Radix Select in `src/test/setup.ts`. Tests: `tests/lib/departments.test.ts` (config/schema/serialization/error resolution) and `tests/components/departments.test.tsx` (fetch/search/sort/pagination/CRUD/conflicts/gates/error/bn/hi), plus navigation feature-gate coverage.
 
-## Verification results (F-020)
+- F-021: Designations CRUD — `/organization/designations` route (`src/app/[locale]/(app)/organization/designations/page.tsx`, `src/features/designations/*`) with localized metadata and `designations` namespace in `en`/`bn`/`hi`. Directory gates on `designation:read` and `core_hr` (access EmptyState / `FeatureLockedCard` `/settings/subscription`, plus `FEATURE_NOT_AVAILABLE`/403/`FORBIDDEN` mapping), debounced server search (300ms; backend searches title/level/description), sort (`title`/`createdAt`/`updatedAt`, asc/desc) and pagination; rows show title/description fallback, level badge or no-level fallback, formatted employee count, updated date; create/edit/delete hidden without `designation:manage`. Create/edit sheet: RHF + zod schema matching backend constraints (title 2–100, level ≤60, description ≤1000, blank optionals → `null`), trims values, localized API conflicts inline (incl. `DESIGNATION_IN_USE` `{employeeCount}` interpolation via `resolveDesignationError`), invalidates `designations.all` + `employees.all` with localized toasts. Delete confirm keeps dialog open on conflict with localized alert/toast. `designations` nav item gated on `core_hr`. Tests: `tests/lib/designations.test.ts` (config/schema/serialization/error resolution) and `tests/components/designations.test.tsx` (fetch/search/sort/pagination/CRUD/conflicts/gates/error/bn/hi), plus navigation feature-gate coverage.
+
+## Verification results (F-021)
 - `npm run typecheck`: pass.
 - `npm run lint`: pass.
-- `npm run test`: pass (33 files, 271 tests), including new department unit/component tests (+27) and catalog parity across `en`/`bn`/`hi`.
-- `npm run build`: pass; `/[locale]/organization/departments` built for `en`/`bn`/`hi` under the guarded app layout.
-- Live checks: backend `GET http://localhost:5000/health` returned 200; frontend `GET http://localhost:3000/{en,bn,hi}/organization/departments` returned 200 with matching `lang` attributes (unauthenticated server shell; authenticated CRUD flows verified via jsdom tests against mocked API modules; paid-plan live data remains blocked).
+- `npm run test`: pass (35 files, 299 tests), including new designation unit/component tests (+28) and catalog parity across `en`/`bn`/`hi`.
+- `npm run build`: pass; `/[locale]/organization/designations` built for `en`/`bn`/`hi` under the guarded app layout.
+- Live checks: backend `GET http://localhost:5000/health` returned 200; frontend `GET http://localhost:3000/{en,bn,hi}/organization/designations` returned 200 with matching `lang` attributes (unauthenticated server shell; authenticated CRUD flows verified via jsdom tests against mocked API modules; paid-plan live data remains blocked).
 
 ## Next tasks
-- F-021: Designations CRUD — list/search/sort/paginate, create/edit/delete with title/level/description.
-- F-021–F-043 per `ROADMAP.md`; keep `messages/{en,bn,hi}.json` key parity.
+- F-022: Attendance self-service — check-in/check-out with today state, my attendance table with date filters + pagination.
+- F-022–F-043 per `ROADMAP.md`; keep `messages/{en,bn,hi}.json` key parity.
 - F-044–F-046: Test coverage, accessibility/responsive QA, final verification and report.
 
 ## Blockers / constraints

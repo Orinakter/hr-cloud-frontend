@@ -102,6 +102,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         href: "/organization/designations",
         icon: BadgeCheck,
         permissions: [PERMISSIONS.DESIGNATION_READ],
+        feature: "core_hr",
       },
     ],
   },
