@@ -51,6 +51,14 @@
       "dashboard": {
         "title": "Dashboard",
         "description": "Your role-aware HR Cloud workspace overview with live people, attendance, leave and analytics."
+      },
+      "employees": {
+        "title": "Employees",
+        "description": "Search, filter and manage employee records, job assignments and employment history.",
+        "detailTitle": "Employee profile",
+        "detailDescription": "Employee profile, job information and employment history.",
+        "selfTitle": "My profile",
+        "selfDescription": "Your employee profile and job information."
       }
     }
   },
@@ -191,7 +199,8 @@
       "users": "Users",
       "roles": "Roles & permissions",
       "subscription": "Subscription & billing",
-      "platform": "Platform console"
+      "platform": "Platform console",
+      "myProfile": "My profile"
     },
     "home": "Home",
     "features": "Features",
@@ -1177,6 +1186,259 @@
       "lockedAction": "View plans",
       "errorTitle": "Couldn't load this section",
       "loading": "Loading..."
+    }
+  },
+  "employees": {
+    "statuses": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "terminated": "Terminated",
+      "onLeave": "On leave"
+    },
+    "types": {
+      "fullTime": "Full time",
+      "partTime": "Part time",
+      "contract": "Contract",
+      "intern": "Intern"
+    },
+    "genders": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other",
+      "preferNotToSay": "Prefer not to say"
+    },
+    "historyEventTypes": {
+      "hired": "Hired",
+      "promoted": "Promoted",
+      "transferred": "Transferred",
+      "designationChange": "Designation change",
+      "departmentChange": "Department change",
+      "managerChange": "Manager change",
+      "salaryChange": "Salary change",
+      "statusChange": "Status change",
+      "terminated": "Terminated",
+      "rehired": "Rehired",
+      "other": "Other"
+    },
+    "placeholders": {
+      "notProvided": "Not provided",
+      "notSet": "Not set"
+    },
+    "fields": {
+      "employeeCode": "Employee code",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phone": "Phone",
+      "dateOfBirth": "Date of birth",
+      "gender": "Gender",
+      "dateOfJoining": "Joining date",
+      "dateOfLeaving": "Leaving date",
+      "employmentStatus": "Employment status",
+      "employmentType": "Employment type",
+      "effectiveDate": "Effective date",
+      "department": "Department",
+      "designation": "Designation",
+      "manager": "Reporting manager",
+      "shift": "Shift",
+      "linkedUser": "Linked user account",
+      "address": "Address",
+      "city": "City",
+      "state": "State / province",
+      "country": "Country",
+      "postalCode": "Postal code",
+      "emergencyContactName": "Emergency contact name",
+      "emergencyContactPhone": "Emergency contact phone"
+    },
+    "validation": {
+      "textTooLong": "{field} must be at most {max} characters.",
+      "dateInvalid": "Enter a valid date for {field} in YYYY-MM-DD format.",
+      "dateRequired": "{field} is required.",
+      "employeeCodeRequired": "Employee code is required.",
+      "employeeCodeTooLong": "Employee code must be at most 40 characters.",
+      "firstNameRequired": "First name is required.",
+      "firstNameTooLong": "First name must be at most 80 characters.",
+      "lastNameRequired": "Last name is required.",
+      "lastNameTooLong": "Last name must be at most 80 characters.",
+      "emailTooLong": "Email must be at most 255 characters.",
+      "emailInvalid": "Enter a valid email address.",
+      "selectInvalid": "Select a valid option.",
+      "effectiveDateInvalid": "Enter a valid effective date in YYYY-MM-DD format.",
+      "dateOfLeavingOrder": "Leaving date cannot be before the joining date.",
+      "dateOfBirthOrder": "Date of birth cannot be after the joining date.",
+      "historyTitleRequired": "Event title is required.",
+      "historyTitleTooShort": "Event title must be at least 2 characters.",
+      "historyTitleTooLong": "Event title must be at most 120 characters.",
+      "descriptionTooLong": "Description must be at most 1000 characters."
+    },
+    "errors": {
+      "network": "Couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "planLimit": "Your current plan allows up to {limit} employees ({current} in use). Upgrade your plan to add more.",
+      "codes": {
+        "EMPLOYEE_CODE_TAKEN": "An employee with this code already exists.",
+        "EMPLOYEE_INVALID_MANAGER": "The selected manager is invalid or would create a reporting cycle.",
+        "EMPLOYEE_INVALID_DATE_RANGE": "The dates are inconsistent. Check date of birth, joining and leaving dates.",
+        "EMPLOYEE_USER_TAKEN": "This user account is already linked to another employee.",
+        "EMPLOYEE_NOT_FOUND": "Employee not found.",
+        "DEPARTMENT_NOT_FOUND": "The selected department no longer exists.",
+        "DESIGNATION_NOT_FOUND": "The selected designation no longer exists.",
+        "SHIFT_NOT_FOUND": "The selected shift no longer exists.",
+        "USER_NOT_FOUND": "The selected user account no longer exists.",
+        "PLAN_LIMIT_REACHED": "Your current plan's employee limit has been reached. Upgrade to add more employees.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't included in your current plan.",
+        "VALIDATION_ERROR": "Check the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    },
+    "access": {
+      "title": "Employee directory unavailable",
+      "description": "Your role doesn't include access to employee records.",
+      "selfAction": "View my profile",
+      "featureTitle": "Employee management requires the Core HR module",
+      "featureDescription": "Employee records require the Core HR feature on your current plan. Upgrade to manage your team.",
+      "featureAction": "View plans"
+    },
+    "directory": {
+      "title": "Employees",
+      "description": "Search, filter and manage your organization's employee records.",
+      "eyebrow": "People",
+      "add": "Add employee",
+      "loading": "Loading employees",
+      "caption": "Employee directory",
+      "searchLabel": "Search employees",
+      "searchPlaceholder": "Search by name, code or email...",
+      "filtersLabel": "Employee filters",
+      "departmentLabel": "Department",
+      "allDepartments": "All departments",
+      "statusLabel": "Status",
+      "allStatuses": "All statuses",
+      "typeLabel": "Employment type",
+      "allTypes": "All types",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Order",
+      "sort": {
+        "firstName": "First name",
+        "lastName": "Last name",
+        "employeeCode": "Employee code",
+        "dateOfJoining": "Joining date",
+        "employmentStatus": "Employment status",
+        "createdAt": "Recently created",
+        "updatedAt": "Recently updated"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "columns": {
+        "employee": "Employee",
+        "code": "Code",
+        "department": "Department",
+        "designation": "Designation",
+        "status": "Status",
+        "type": "Type",
+        "joiningDate": "Joined",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {name}",
+        "edit": "Edit {name}",
+        "delete": "Delete {name}"
+      },
+      "clearFilters": "Clear filters",
+      "emptyTitle": "No employees yet",
+      "emptyDescription": "Add your first employee to start building your directory.",
+      "noMatchesTitle": "No matching employees",
+      "noMatchesDescription": "Adjust your search or filters to find the employee you're looking for.",
+      "errorTitle": "Couldn't load employees"
+    },
+    "form": {
+      "createTitle": "Add employee",
+      "createDescription": "Create a new employee record for your organization.",
+      "editTitle": "Edit employee",
+      "editDescription": "Update details for {name}.",
+      "created": "Employee created.",
+      "updated": "Employee updated.",
+      "saveErrorTitle": "Couldn't save employee",
+      "lookupError": "Some reference lists couldn't be loaded. You can still enter details manually.",
+      "saving": "Saving...",
+      "submitCreate": "Create employee",
+      "submitEdit": "Save changes",
+      "sections": {
+        "identity": "Personal & identity",
+        "employment": "Employment",
+        "assignment": "Assignment & links",
+        "address": "Address",
+        "emergency": "Emergency contact"
+      },
+      "hints": {
+        "dateOfLeaving": "Leave blank for active employees.",
+        "effectiveDate": "Defaults to today. Used for the history record when changes take effect.",
+        "linkedUser": "Link a login account so the employee can access self-service."
+      }
+    },
+    "detail": {
+      "eyebrow": "Employee record",
+      "description": "Employee code {code}",
+      "loading": "Loading employee",
+      "back": "Back to employees",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTitle": "Delete {name}?",
+      "deleteDescription": "This will remove {name} from the employee directory. Existing history and records are retained for audit purposes.",
+      "deleteWorking": "Deleting...",
+      "deleted": "{name} was deleted.",
+      "errorTitle": "Couldn't load employee",
+      "labels": {
+        "notLeft": "Still employed"
+      },
+      "sections": {
+        "profile": "Personal details",
+        "profileDescription": "Contact and personal information on file.",
+        "job": "Job information",
+        "jobDescription": "Role, reporting line and employment dates."
+      },
+      "tabs": {
+        "profile": "Profile",
+        "history": "History"
+      }
+    },
+    "history": {
+      "title": "Employment history",
+      "description": "Timeline of role, status and assignment changes.",
+      "add": "Add record",
+      "loading": "Loading history",
+      "emptyTitle": "No history records yet",
+      "emptyDescription": "Employment events will appear here as they are recorded.",
+      "errorTitle": "Couldn't load history",
+      "timelineLabel": "Employment history timeline",
+      "effectiveDate": "Effective",
+      "oldValue": "Previous values",
+      "newValue": "New values",
+      "recordedBy": "Recorded by",
+      "form": {
+        "title": "Add history record",
+        "description": "Record a manual employment event for this employee.",
+        "created": "History record added.",
+        "saveErrorTitle": "Couldn't add history record",
+        "eventType": "Event type",
+        "eventTitle": "Event title",
+        "effectiveDate": "Effective date",
+        "descriptionLabel": "Description",
+        "saving": "Saving...",
+        "submit": "Add record"
+      }
+    },
+    "self": {
+      "eyebrow": "My profile",
+      "title": "My profile",
+      "description": "Your employee details on file.",
+      "loading": "Loading your profile",
+      "errorTitle": "Couldn't load your profile",
+      "emptyTitle": "No employee profile linked",
+      "emptyDescription": "Your account isn't linked to an employee profile yet. Contact your HR administrator.",
+      "updateHint": "Need to update your details? Contact your HR administrator to make changes to your employee record."
     }
   }
 }

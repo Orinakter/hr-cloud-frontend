@@ -23,6 +23,7 @@ import {
   Target,
   UserCog,
   UserPlus,
+  UserRound,
   Users,
   Wallet,
   type LucideIcon,
@@ -74,6 +75,14 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         href: "/employees",
         icon: Users,
         permissions: [PERMISSIONS.EMPLOYEE_READ],
+        feature: "core_hr",
+      },
+      {
+        key: "myProfile",
+        href: "/employees/me",
+        icon: UserRound,
+        permissions: [PERMISSIONS.EMPLOYEE_SELF],
+        feature: "core_hr",
       },
       {
         key: "organization",

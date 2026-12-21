@@ -36,6 +36,7 @@ export const queryKeys = {
     list: (params: unknown) => ["employees", "list", params] as const,
     detail: (id: string) => ["employees", "detail", id] as const,
     history: (id: string, params: unknown) => ["employees", id, "history", params] as const,
+    historyAll: (id: string) => ["employees", id, "history"] as const,
     me: ["employees", "me"] as const,
   },
   shifts: {
