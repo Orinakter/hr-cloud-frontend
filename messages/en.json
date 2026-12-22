@@ -83,6 +83,10 @@
       "holidays": {
         "title": "Holidays",
         "description": "Plan and track public and optional holidays for your organization."
+      },
+      "leaveTypes": {
+        "title": "Leave types",
+        "description": "Configure leave types, default annual entitlements, paid status, approval requirements and active policies for your organization."
       }
     }
   },
@@ -224,7 +228,8 @@
       "roles": "Roles & permissions",
       "subscription": "Subscription & billing",
       "platform": "Platform console",
-      "myProfile": "My profile"
+      "myProfile": "My profile",
+      "leaveTypes": "Leave types"
     },
     "home": "Home",
     "features": "Features",
@@ -2310,6 +2315,137 @@
       "codes": {
         "HOLIDAY_EXISTS": "A holiday with this name already exists on this date.",
         "HOLIDAY_NOT_FOUND": "The holiday could not be found. Refresh the page and try again.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    }
+  },
+  "leaveTypes": {
+    "header": {
+      "eyebrow": "Time & Leave",
+      "title": "Leave types",
+      "description": "Configure leave types, default annual entitlements, paid status, approval requirements and active policies for your organization."
+    },
+    "loading": "Loading leave types",
+    "access": {
+      "title": "Leave types access required",
+      "description": "You need leave type read permission to view leave types in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Leave types require the Leave module",
+      "featureDescription": "Upgrade your plan to include leave management and configure leave types for your organization.",
+      "featureAction": "View plans"
+    },
+    "directory": {
+      "searchLabel": "Search leave types",
+      "searchPlaceholder": "Search leave types by name or code",
+      "filtersLabel": "Leave type filters",
+      "statusLabel": "Active status",
+      "statusAll": "All leave types",
+      "statusActive": "Active",
+      "statusInactive": "Inactive",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "name": "Leave type name",
+        "code": "Code",
+        "createdAt": "Created date"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "clearFilters": "Clear filters",
+      "add": "Add leave type",
+      "caption": "Leave types in this organization",
+      "errorTitle": "We couldn't load leave types",
+      "emptyTitle": "No leave types yet",
+      "emptyDescription": "Create your first leave type so employees can request time off.",
+      "noMatchesTitle": "No leave types match your filters",
+      "noMatchesDescription": "Try a different search or clear your filters.",
+      "noDescription": "No description",
+      "daysValue": "{days} days",
+      "columns": {
+        "leaveType": "Leave type",
+        "code": "Code",
+        "defaultDays": "Default days",
+        "policies": "Policies",
+        "status": "Status",
+        "updated": "Last updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "edit": "Edit {name}",
+        "delete": "Delete {name}"
+      }
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "approvalRequired": "Approval required",
+      "noApproval": "No approval"
+    },
+    "form": {
+      "createTitle": "Create leave type",
+      "createDescription": "Define a leave type and its entitlement rules for your organization.",
+      "editTitle": "Edit leave type",
+      "editDescription": "Update the entitlement and policies for {name}.",
+      "nameLabel": "Leave type name",
+      "namePlaceholder": "e.g. Annual Leave",
+      "codeLabel": "Code",
+      "codePlaceholder": "e.g. ANNUAL",
+      "codeHint": "2–30 letters, numbers, underscores or hyphens. Saved in uppercase.",
+      "defaultAnnualDaysLabel": "Default annual days",
+      "defaultAnnualDaysPlaceholder": "e.g. 12",
+      "defaultAnnualDaysHint": "Default yearly entitlement between 0 and {max} days, with up to 2 decimal places.",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Optional notes or eligibility rules",
+      "descriptionHint": "Optional details shown with the leave type (up to {max} characters).",
+      "isPaidLabel": "Paid leave",
+      "isPaidHint": "Paid leave continues to pay employees while they are on leave.",
+      "requiresApprovalLabel": "Requires approval",
+      "requiresApprovalHint": "Requests for this leave type must be approved before they are granted.",
+      "isActiveLabel": "Active leave type",
+      "isActiveHint": "Inactive leave types stay in the list but are hidden when employees apply for leave.",
+      "submitCreate": "Create leave type",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Leave type created",
+      "updated": "Leave type updated",
+      "saveErrorTitle": "We couldn't save the leave type"
+    },
+    "validation": {
+      "nameRequired": "Leave type name is required",
+      "nameTooShort": "Leave type name must be at least 2 characters",
+      "nameTooLong": "Leave type name must be 100 characters or fewer",
+      "codeRequired": "Code is required",
+      "codeTooShort": "Code must be at least 2 characters",
+      "codeTooLong": "Code must be 30 characters or fewer",
+      "codeInvalid": "Code may contain only letters, numbers, underscores and hyphens",
+      "defaultDaysRequired": "Default annual days is required",
+      "defaultDaysInvalid": "Default annual days must be between {min} and {max}",
+      "descriptionTooLong": "Description must be 500 characters or fewer"
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "This permanently deletes the leave type {name}. Leave types referenced by leave requests cannot be deleted.",
+      "confirm": "Delete leave type",
+      "working": "Deleting…",
+      "deleted": "Leave type deleted",
+      "conflictTitle": "We couldn't delete the leave type"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "leaveTypeInUse": "This leave type cannot be deleted because {count} leave request(s) still reference it.",
+      "codes": {
+        "LEAVE_TYPE_CODE_TAKEN": "A leave type with this code already exists.",
+        "LEAVE_TYPE_NAME_TAKEN": "A leave type with this name already exists.",
+        "LEAVE_TYPE_IN_USE": "This leave type cannot be deleted while leave requests reference it.",
+        "LEAVE_TYPE_NOT_FOUND": "The leave type could not be found. Refresh the page and try again.",
         "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",

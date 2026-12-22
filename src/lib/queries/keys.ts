@@ -56,6 +56,7 @@ export const queryKeys = {
     summary: (params: unknown) => ["attendance", "summary", params] as const,
   },
   leave: {
+    typesAll: ["leave", "types"] as const,
     types: (params: unknown) => ["leave", "types", params] as const,
     requests: (params: unknown) => ["leave", "requests", params] as const,
     myRequests: (params: unknown) => ["leave", "requests", "me", params] as const,

@@ -13,6 +13,7 @@ import {
   GitBranch,
   LayoutDashboard,
   LineChart,
+  ListChecks,
   MessageSquare,
   Network,
   Receipt,
@@ -134,6 +135,13 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         href: "/leave",
         icon: CalendarDays,
         permissions: [PERMISSIONS.LEAVE_READ, PERMISSIONS.LEAVE_SELF, PERMISSIONS.LEAVE_APPLY],
+      },
+      {
+        key: "leaveTypes",
+        href: "/leave/types",
+        icon: ListChecks,
+        permissions: [PERMISSIONS.LEAVE_TYPE_READ],
+        feature: "leave",
       },
       {
         key: "leaveBalances",

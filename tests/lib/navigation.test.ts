@@ -65,6 +65,20 @@ describe("navigation visibility", () => {
     expect(withFeature).toContain("holidays");
   });
 
+  it("gates leave type navigation on leave-type:read and the leave feature", () => {
+    const withoutFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.LEAVE_TYPE_READ],
+      features: [],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withoutFeature).not.toContain("leaveTypes");
+
+    const withFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.LEAVE_TYPE_READ],
+      features: ["leave"],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withFeature).toContain("leaveTypes");
+  });
+
   it("reveals feature-gated items when the plan includes the feature", () => {
     const visible = getVisibleNavGroups({
       permissions: [PERMISSIONS.PAYROLL_READ],
