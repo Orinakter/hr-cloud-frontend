@@ -75,6 +75,10 @@
       "attendance": {
         "title": "Attendance",
         "description": "Review and manage daily attendance records, track check-ins and analyze attendance trends across dates."
+      },
+      "shifts": {
+        "title": "Shifts",
+        "description": "Configure working hours, breaks, grace periods and working days for your organization's shifts."
       }
     }
   },
@@ -2065,6 +2069,129 @@
       "heatmapCellLabel": "{date}: {rate} attendance rate",
       "heatmapEmptyTitle": "No daily attendance data",
       "heatmapEmptyDescription": "Choose a different date range or department to see the daily heatmap."
+    }
+  },
+  "shifts": {
+    "header": {
+      "eyebrow": "Time & Attendance",
+      "title": "Shifts",
+      "description": "Create working schedules with start and end times, breaks, grace periods and working days for your organization."
+    },
+    "loading": "Loading shifts",
+    "access": {
+      "title": "Shifts access required",
+      "description": "You need shift read permission to view shifts in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Shifts require the Attendance module",
+      "featureDescription": "Upgrade your plan to include attendance management and configure shifts for your organization.",
+      "featureAction": "View plans"
+    },
+    "directory": {
+      "searchLabel": "Search shifts",
+      "searchPlaceholder": "Search shifts by name",
+      "filtersLabel": "Shift filters",
+      "statusLabel": "Active status",
+      "statusAll": "All shifts",
+      "statusActive": "Active",
+      "statusInactive": "Inactive",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "name": "Shift name",
+        "createdAt": "Created date",
+        "updatedAt": "Last updated"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "clearFilters": "Clear filters",
+      "add": "Add shift",
+      "caption": "Shifts in this organization",
+      "errorTitle": "We couldn't load shifts",
+      "emptyTitle": "No shifts yet",
+      "emptyDescription": "Create your first shift to define working hours and attendance schedules.",
+      "noMatchesTitle": "No shifts match your filters",
+      "noMatchesDescription": "Try a different search or clear your filters.",
+      "columns": {
+        "shift": "Shift",
+        "schedule": "Schedule",
+        "workingDays": "Working days",
+        "employees": "Employees",
+        "status": "Status",
+        "updated": "Last updated",
+        "actions": "Actions"
+      },
+      "breakSummary": "Break {minutes}",
+      "graceSummary": "Grace {minutes}",
+      "rowActions": {
+        "edit": "Edit {name}",
+        "delete": "Delete {name}"
+      }
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "form": {
+      "createTitle": "Create shift",
+      "createDescription": "Define a working schedule for your organization.",
+      "editTitle": "Edit shift",
+      "editDescription": "Update the schedule and settings for {name}.",
+      "nameLabel": "Shift name",
+      "namePlaceholder": "Day Shift",
+      "startTimeLabel": "Start time",
+      "endTimeLabel": "End time",
+      "timeHint": "Use 24-hour time (HH:mm).",
+      "breakMinutesLabel": "Break minutes",
+      "breakMinutesHint": "Scheduled break in minutes (0–{max}).",
+      "graceMinutesLabel": "Grace minutes",
+      "graceMinutesHint": "Allowed late arrival in minutes before marking late (0–{max}).",
+      "workingDaysLabel": "Working days",
+      "workingDaysHint": "Select at least one working day for this shift.",
+      "workingDaysSelected": "{count} working day(s) selected",
+      "isActiveLabel": "Active shift",
+      "isActiveHint": "Inactive shifts stay in the list but are hidden when assigning employees or marking attendance.",
+      "submitCreate": "Create shift",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Shift created",
+      "updated": "Shift updated",
+      "saveErrorTitle": "We couldn't save the shift"
+    },
+    "validation": {
+      "nameRequired": "Shift name is required",
+      "nameTooShort": "Shift name must be at least 2 characters",
+      "nameTooLong": "Shift name must be 100 characters or fewer",
+      "startTimeRequired": "Start time is required",
+      "endTimeRequired": "End time is required",
+      "startTimeInvalid": "Enter start time in HH:mm 24-hour format",
+      "endTimeInvalid": "Enter end time in HH:mm 24-hour format",
+      "breakMinutesInvalid": "Break minutes must be a whole number between {min} and {max}",
+      "graceMinutesInvalid": "Grace minutes must be a whole number between {min} and {max}",
+      "workingDaysRequired": "Select at least one working day"
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "This permanently deletes {name}. Shifts with assigned employees cannot be deleted until those employees are reassigned.",
+      "confirm": "Delete shift",
+      "working": "Deleting…",
+      "deleted": "Shift deleted",
+      "conflictTitle": "We couldn't delete the shift"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "shiftInUse": "This shift cannot be deleted because {count} employee(s) are still assigned to it. Reassign them first.",
+      "codes": {
+        "SHIFT_NAME_TAKEN": "A shift with this name already exists.",
+        "SHIFT_IN_USE": "This shift cannot be deleted while employees are assigned to it.",
+        "SHIFT_NOT_FOUND": "The shift could not be found. Refresh the page and try again.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
     }
   }
 }

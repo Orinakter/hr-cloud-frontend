@@ -120,6 +120,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         href: "/shifts",
         icon: CalendarClock,
         permissions: [PERMISSIONS.SHIFT_READ],
+        feature: "attendance",
       },
       {
         key: "holidays",

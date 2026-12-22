@@ -37,6 +37,20 @@ describe("navigation visibility", () => {
     expect(withFeature).toContain("designations");
   });
 
+  it("gates shifts navigation on shift:read and the attendance feature", () => {
+    const withoutFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.SHIFT_READ],
+      features: [],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withoutFeature).not.toContain("shifts");
+
+    const withFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.SHIFT_READ],
+      features: ["attendance"],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withFeature).toContain("shifts");
+  });
+
   it("reveals feature-gated items when the plan includes the feature", () => {
     const visible = getVisibleNavGroups({
       permissions: [PERMISSIONS.PAYROLL_READ],
