@@ -100,6 +100,7 @@ export const queryKeys = {
   analytics: {
     dashboard: ["analytics", "dashboard"] as const,
     headcountGrowth: (params: unknown) => ["analytics", "advanced", "headcount-growth", params] as const,
+    attendanceAll: ["analytics", "advanced", "attendance"] as const,
     attendance: (params: unknown) => ["analytics", "advanced", "attendance", params] as const,
     leave: (params: unknown) => ["analytics", "advanced", "leave", params] as const,
     payroll: (params: unknown) => ["analytics", "advanced", "payroll", params] as const,

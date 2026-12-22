@@ -96,6 +96,7 @@ export interface AdvancedAnalyticsRange {
   from?: string;
   to?: string;
   year?: number;
+  departmentId?: string;
 }
 
 export function getAttendanceAnalytics(

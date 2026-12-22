@@ -14,6 +14,7 @@ export default defineConfig({
     include: ["tests/**/*.test.{ts,tsx}", "src/**/*.test.{ts,tsx}"],
     testTimeout: 15000,
     hookTimeout: 15000,
+    maxWorkers: 4,
     css: false,
     restoreMocks: true,
   },

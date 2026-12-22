@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { normalizeLocale } from "@/i18n/server";
-import { SelfAttendance } from "@/features/attendance/self-attendance";
+import { AttendancePage } from "@/features/attendance/attendance-page";
 
 export async function generateMetadata({
   params,
@@ -20,6 +20,6 @@ export async function generateMetadata({
   };
 }
 
-export default function AttendancePage() {
-  return <SelfAttendance />;
+export default function AttendanceRoutePage() {
+  return <AttendancePage />;
 }

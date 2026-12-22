@@ -74,7 +74,7 @@
       },
       "attendance": {
         "title": "Attendance",
-        "description": "Record your daily check-in and check-out and review your attendance history across dates."
+        "description": "Review and manage daily attendance records, track check-ins and analyze attendance trends across dates."
       }
     }
   },
@@ -1811,7 +1811,9 @@
       "featureDescription": "Upgrade your plan to include Attendance and record your daily check-in and check-out.",
       "featureAction": "View plans",
       "profileTitle": "No employee profile linked",
-      "profileDescription": "Your account isn't linked to an employee profile yet. Ask your HR administrator to link your profile before recording attendance."
+      "profileDescription": "Your account isn't linked to an employee profile yet. Ask your HR administrator to link your profile before recording attendance.",
+      "adminTitle": "Attendance access required",
+      "adminDescription": "You need attendance read permission to review and manage attendance records."
     },
     "self": {
       "today": {
@@ -1876,7 +1878,15 @@
     },
     "validation": {
       "invalidDate": "Enter a valid date",
-      "fromAfterTo": "The start date must be on or before the end date"
+      "fromAfterTo": "The start date must be on or before the end date",
+      "dateRequired": "Select a date",
+      "filterInvalid": "Select a valid option",
+      "employeeRequired": "Select an employee to continue",
+      "invalidTime": "Enter a valid time",
+      "checkOutRequiresCheckIn": "Enter a check-in time before adding a check-out time",
+      "checkOutBeforeCheckIn": "The check-out time can't be earlier than the check-in time",
+      "notesTooLong": "Notes must be 500 characters or fewer",
+      "rangeTooLong": "Select a date range of {days} days or fewer"
     },
     "errors": {
       "network": "We couldn't reach the server. Check your connection and try again.",
@@ -1892,8 +1902,169 @@
         "VALIDATION_ERROR": "Please review the entered details and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
-        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+        "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+        "ATTENDANCE_INVALID_DATE_RANGE": "Select a valid date range of up to 366 days with the start date on or before the end date.",
+        "SHIFT_NOT_FOUND": "The selected shift could not be found. Refresh the page and try again."
       }
+    },
+    "admin": {
+      "loading": "Loading attendance administration",
+      "header": {
+        "eyebrow": "Time & Attendance",
+        "title": "Attendance",
+        "description": "Monitor daily attendance, manage records and analyze attendance trends."
+      }
+    },
+    "summary": {
+      "title": "Attendance summary",
+      "description": "Key attendance metrics from {from} to {to}.",
+      "filtersLabel": "Attendance summary filters",
+      "fromLabel": "From date",
+      "toLabel": "To date",
+      "departmentLabel": "Department",
+      "allDepartments": "All departments",
+      "apply": "Apply filters",
+      "clear": "Clear filters",
+      "loading": "Loading attendance summary",
+      "errorTitle": "We couldn't load the attendance summary",
+      "emptyTitle": "No attendance records in this period",
+      "emptyDescription": "No attendance records match the selected date range and department.",
+      "cards": {
+        "records": "Records",
+        "employees": "Employees",
+        "present": "Present",
+        "absent": "Absent",
+        "late": "Late",
+        "halfDay": "Half day",
+        "onLeave": "On leave",
+        "holiday": "Holiday",
+        "worked": "Worked time",
+        "lateTime": "Late time"
+      }
+    },
+    "directory": {
+      "title": "Attendance records",
+      "description": "Filter and manage daily attendance records for your team.",
+      "filtersLabel": "Attendance record filters",
+      "dateModeLabel": "Date filter",
+      "dateMode": {
+        "all": "All dates",
+        "date": "Specific date",
+        "range": "Date range"
+      },
+      "dateLabel": "Date",
+      "fromLabel": "From date",
+      "toLabel": "To date",
+      "statusLabel": "Status",
+      "allStatuses": "All statuses",
+      "departmentLabel": "Department",
+      "allDepartments": "All departments",
+      "employeeLabel": "Employee",
+      "allEmployees": "All employees",
+      "sortOrderLabel": "Sort order",
+      "order": {
+        "ascending": "Oldest first",
+        "descending": "Newest first"
+      },
+      "apply": "Apply filters",
+      "clearFilters": "Clear filters",
+      "add": "Mark attendance",
+      "caption": "Attendance records",
+      "loading": "Loading attendance records",
+      "errorTitle": "We couldn't load attendance records",
+      "emptyTitle": "No attendance records yet",
+      "emptyDescription": "Mark attendance manually or wait for employees to check in.",
+      "noMatchesTitle": "No attendance records match your filters",
+      "noMatchesDescription": "Try adjusting or clearing the filters.",
+      "columns": {
+        "employee": "Employee",
+        "date": "Date",
+        "status": "Status",
+        "checkIn": "Check in",
+        "checkOut": "Check out",
+        "worked": "Worked",
+        "late": "Late",
+        "actions": "Actions"
+      },
+      "notRecorded": "Not recorded",
+      "notAvailable": "—",
+      "onTime": "On time",
+      "departmentFallback": "No department",
+      "optionsError": "We couldn't load filter options. Refresh the page to try again.",
+      "rowActions": {
+        "edit": "Edit attendance for {name} on {date}",
+        "delete": "Delete attendance for {name} on {date}"
+      }
+    },
+    "form": {
+      "createTitle": "Mark attendance",
+      "createDescription": "Manually record attendance for an employee.",
+      "editTitle": "Edit attendance",
+      "editDescription": "Update the attendance record for {name} on {date}.",
+      "saveErrorTitle": "We couldn't save the attendance record",
+      "employeeLabel": "Employee",
+      "employeePlaceholder": "Select an employee",
+      "employeesLoading": "Loading employees…",
+      "employeesEmpty": "No employees are available to select.",
+      "dateLabel": "Date",
+      "statusLabel": "Status",
+      "shiftLabel": "Shift",
+      "shiftPlaceholder": "Select a shift",
+      "noShiftOption": "No shift",
+      "shiftsLoading": "Loading shifts…",
+      "shiftsEmpty": "No active shifts are available.",
+      "shiftHint": "Optional. Used to calculate worked and late time.",
+      "shiftUnavailable": "You don't have permission to view shifts.",
+      "checkInLabel": "Check-in time",
+      "checkOutLabel": "Check-out time",
+      "timeHint": "Optional. Leave blank if the employee hasn't checked in or out.",
+      "nonWorkingHint": "Check-in and check-out times are cleared for this status.",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "Add an optional note about this record",
+      "saving": "Saving…",
+      "submitCreate": "Save attendance",
+      "submitEdit": "Update attendance",
+      "created": "Attendance marked successfully",
+      "updated": "Attendance updated successfully"
+    },
+    "delete": {
+      "title": "Delete attendance record?",
+      "description": "This permanently deletes the attendance record for {name} on {date}.",
+      "confirm": "Delete record",
+      "working": "Deleting…",
+      "deleted": "Attendance record deleted",
+      "conflictTitle": "We couldn't delete the attendance record"
+    },
+    "insights": {
+      "title": "Attendance insights",
+      "description": "Daily attendance trends and a heatmap for the selected period.",
+      "lockedTitle": "Advanced attendance analytics",
+      "lockedDescription": "Upgrade to a plan with advanced analytics to view attendance trends and daily heatmaps.",
+      "lockedAction": "View plans",
+      "loading": "Loading attendance insights",
+      "errorTitle": "We couldn't load attendance insights",
+      "trendTitle": "Attendance trend",
+      "trendDescription": "Daily present, late and absent counts with attendance rate between {from} and {to}.",
+      "trendSummary": "Attendance rate was {rate} with {present} present, {late} late and {absent} absent records.",
+      "seriesPresent": "Present",
+      "seriesLate": "Late",
+      "seriesAbsent": "Absent",
+      "seriesAttendanceRate": "Attendance rate",
+      "columnDate": "Date",
+      "columnPresent": "Present",
+      "columnLate": "Late",
+      "columnAbsent": "Absent",
+      "columnAttendanceRate": "Attendance rate",
+      "emptyTitle": "No attendance data for this period",
+      "emptyDescription": "Choose a different date range or department to see attendance insights.",
+      "heatmapTitle": "Daily attendance heatmap",
+      "heatmapDescription": "Attendance rate by day between {from} and {to}.",
+      "heatmapSummary": "Daily attendance heatmap from {from} to {to} with an average attendance rate of {rate}.",
+      "heatmapLegendLess": "Lower",
+      "heatmapLegendMore": "Higher",
+      "heatmapCellLabel": "{date}: {rate} attendance rate",
+      "heatmapEmptyTitle": "No daily attendance data",
+      "heatmapEmptyDescription": "Choose a different date range or department to see the daily heatmap."
     }
   }
 }
