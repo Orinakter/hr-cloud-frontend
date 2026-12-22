@@ -127,6 +127,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         href: "/holidays",
         icon: CalendarOff,
         permissions: [PERMISSIONS.HOLIDAY_READ],
+        feature: "attendance",
       },
       {
         key: "leave",

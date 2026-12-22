@@ -51,6 +51,20 @@ describe("navigation visibility", () => {
     expect(withFeature).toContain("shifts");
   });
 
+  it("gates holidays navigation on holiday:read and the attendance feature", () => {
+    const withoutFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.HOLIDAY_READ],
+      features: [],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withoutFeature).not.toContain("holidays");
+
+    const withFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.HOLIDAY_READ],
+      features: ["attendance"],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withFeature).toContain("holidays");
+  });
+
   it("reveals feature-gated items when the plan includes the feature", () => {
     const visible = getVisibleNavGroups({
       permissions: [PERMISSIONS.PAYROLL_READ],

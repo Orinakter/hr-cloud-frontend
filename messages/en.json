@@ -79,6 +79,10 @@
       "shifts": {
         "title": "Shifts",
         "description": "Configure working hours, breaks, grace periods and working days for your organization's shifts."
+      },
+      "holidays": {
+        "title": "Holidays",
+        "description": "Plan and track public and optional holidays for your organization."
       }
     }
   },
@@ -2187,6 +2191,125 @@
         "SHIFT_NAME_TAKEN": "A shift with this name already exists.",
         "SHIFT_IN_USE": "This shift cannot be deleted while employees are assigned to it.",
         "SHIFT_NOT_FOUND": "The shift could not be found. Refresh the page and try again.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    }
+  },
+  "holidays": {
+    "header": {
+      "eyebrow": "Time & Attendance",
+      "title": "Holidays",
+      "description": "Plan public and optional holidays, filter by year or date range, and browse them in a monthly calendar."
+    },
+    "loading": "Loading holidays",
+    "access": {
+      "title": "Holidays access required",
+      "description": "You need holiday read permission to view holidays in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Holidays require the Attendance module",
+      "featureDescription": "Upgrade your plan to include attendance management and plan holidays for your organization.",
+      "featureAction": "View plans"
+    },
+    "directory": {
+      "searchLabel": "Search holidays",
+      "searchPlaceholder": "Search holidays by name",
+      "filtersLabel": "Holiday filters",
+      "yearLabel": "Year",
+      "yearPlaceholder": "e.g. 2026",
+      "fromLabel": "Start date",
+      "toLabel": "End date",
+      "sortOrderLabel": "Sort order",
+      "applyFilters": "Apply filters",
+      "clearFilters": "Clear filters",
+      "add": "Add holiday",
+      "caption": "Holidays in this organization",
+      "errorTitle": "We couldn't load holidays",
+      "emptyTitle": "No holidays yet",
+      "emptyDescription": "Add your first holiday so employees can plan ahead.",
+      "noMatchesTitle": "No holidays match your filters",
+      "noMatchesDescription": "Try a different search or clear your filters.",
+      "noDescription": "No description",
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "type": {
+        "public": "Public holiday",
+        "optional": "Optional holiday"
+      },
+      "columns": {
+        "date": "Date",
+        "holiday": "Holiday",
+        "type": "Type",
+        "updated": "Last updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "edit": "Edit {name}",
+        "delete": "Delete {name}"
+      }
+    },
+    "calendar": {
+      "title": "Holiday calendar",
+      "description": "Browse holidays by month.",
+      "controlsLabel": "Calendar navigation",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "today": "Today",
+      "loading": "Loading holiday calendar",
+      "errorTitle": "We couldn't load the holiday calendar",
+      "gridLabel": "Holiday calendar for {month}",
+      "emptyMonth": "No holidays fall in this month.",
+      "mobileListLabel": "Holidays in {month}"
+    },
+    "form": {
+      "createTitle": "Add holiday",
+      "createDescription": "Set a holiday date for your organization.",
+      "editTitle": "Edit holiday",
+      "editDescription": "Update the holiday details for {name}.",
+      "nameLabel": "Holiday name",
+      "namePlaceholder": "e.g. Independence Day",
+      "dateLabel": "Date",
+      "dateHint": "Choose a date in YYYY-MM-DD format.",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Optional notes or guidelines",
+      "descriptionHint": "Optional details shown with the holiday (up to {max} characters).",
+      "isOptionalLabel": "Optional holiday",
+      "isOptionalHint": "Optional holidays are available but not automatically observed for every team.",
+      "submitCreate": "Add holiday",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Holiday added",
+      "updated": "Holiday updated",
+      "saveErrorTitle": "We couldn't save the holiday"
+    },
+    "validation": {
+      "nameRequired": "Holiday name is required",
+      "nameTooShort": "Holiday name must be at least 2 characters",
+      "nameTooLong": "Holiday name must be 100 characters or fewer",
+      "dateRequired": "Date is required",
+      "dateInvalid": "Enter a valid date in YYYY-MM-DD format",
+      "descriptionTooLong": "Description must be 500 characters or fewer",
+      "yearInvalid": "Enter a year between {min} and {max}",
+      "fromAfterTo": "End date must be on or after the start date"
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "This permanently deletes the holiday {name} from your organization.",
+      "confirm": "Delete holiday",
+      "working": "Deleting…",
+      "deleted": "Holiday deleted",
+      "errorTitle": "We couldn't delete the holiday"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "codes": {
+        "HOLIDAY_EXISTS": "A holiday with this name already exists on this date.",
+        "HOLIDAY_NOT_FOUND": "The holiday could not be found. Refresh the page and try again.",
         "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",

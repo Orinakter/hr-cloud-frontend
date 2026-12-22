@@ -47,6 +47,7 @@ export const queryKeys = {
   holidays: {
     all: ["holidays"] as const,
     list: (params: unknown) => ["holidays", "list", params] as const,
+    calendar: (params: unknown) => ["holidays", "calendar", params] as const,
   },
   attendance: {
     all: ["attendance"] as const,
