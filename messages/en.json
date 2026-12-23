@@ -125,6 +125,10 @@
       "feedback": {
         "title": "Feedback",
         "description": "Share and review performance praise, constructive feedback and general notes."
+      },
+      "documents": {
+        "title": "Documents",
+        "description": "Manage employee documents, applicant files and organization records with secure uploads and signed downloads."
       }
     }
   },
@@ -4299,6 +4303,290 @@
       "deleteWorking": "Deleting…",
       "deleted": "Feedback deleted",
       "deleteErrorTitle": "We couldn't delete the feedback"
+    }
+  },
+  "documents": {
+    "header": {
+      "eyebrow": "Documents",
+      "title": "Documents & files",
+      "description": "Manage employee documents, applicant files and organization records with private or public access."
+    },
+    "loading": "Loading documents",
+    "storage": {
+      "title": "Storage usage",
+      "description": "Track your organization's document storage against your plan limit.",
+      "used": "{used} of {limit} used",
+      "usedOnly": "{used} used",
+      "unlimited": "Unlimited",
+      "noLimit": "Your current plan has no storage limit.",
+      "remaining": "{remaining} remaining",
+      "nearLimit": "You are close to your plan's storage limit.",
+      "limitReached": "Storage limit reached. Upgrade your plan or remove files to free space."
+    },
+    "access": {
+      "title": "Documents access required",
+      "description": "You need document permissions to manage documents in this organization.",
+      "action": "Back to dashboard",
+      "featureTitle": "Documents aren't included in your plan",
+      "featureDescription": "Upgrade your plan to manage employee documents, applicant files and profile photos.",
+      "featureAction": "View plans",
+      "directoryRestrictedTitle": "Document library access required",
+      "directoryRestrictedDescription": "You can update your profile photo, but viewing the document library requires document read permission."
+    },
+    "avatar": {
+      "title": "Profile photo",
+      "description": "Upload a clear profile photo to help teammates recognize you.",
+      "current": "Current profile photo",
+      "choose": "Choose image",
+      "chooseHint": "JPG, PNG, GIF or WebP. Maximum {max}.",
+      "selected": "{name} ({size})",
+      "remove": "Remove selected image",
+      "upload": "Upload photo",
+      "uploading": "Uploading {percent}%",
+      "cancel": "Cancel upload",
+      "cancelled": "Photo upload cancelled.",
+      "success": "Profile photo updated",
+      "errorTitle": "We couldn't update your profile photo",
+      "validation": {
+        "required": "Choose an image to upload.",
+        "emptyFile": "The selected file is empty.",
+        "fileTooLarge": "Image must be {max} or smaller.",
+        "invalidFileType": "Choose a JPG, PNG, GIF or WebP image.",
+        "imageOnly": "This file must be a JPG, PNG, GIF or WebP image."
+      }
+    },
+    "directory": {
+      "sectionTitle": "Document library",
+      "sectionDescription": "Search, filter and manage files available in your scope.",
+      "loading": "Loading documents",
+      "caption": "Documents available in your scope",
+      "errorTitle": "We couldn't load documents",
+      "emptyTitle": "No documents yet",
+      "emptyDescription": "Upload the first document to keep employee and organization files organized.",
+      "noMatchesTitle": "No documents match your filters",
+      "noMatchesDescription": "Try a different search term or clear your filters.",
+      "clearFilters": "Clear filters",
+      "searchLabel": "Search documents",
+      "searchPlaceholder": "Search by document name or file name",
+      "filtersLabel": "Document filters",
+      "categoryLabel": "Category",
+      "allCategories": "All categories",
+      "visibilityLabel": "Visibility",
+      "allVisibilities": "All visibility",
+      "employeeLabel": "Employee",
+      "allEmployees": "All employees",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "sort": {
+        "createdAt": "Created date",
+        "name": "Document name",
+        "sizeBytes": "File size"
+      },
+      "upload": "Upload document",
+      "columns": {
+        "document": "Document",
+        "category": "Category",
+        "target": "Attached to",
+        "visibility": "Visibility",
+        "size": "Size",
+        "uploadedBy": "Uploaded by",
+        "created": "Uploaded",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View {name}",
+        "download": "Download {name}",
+        "edit": "Edit {name}",
+        "replace": "Replace file for {name}",
+        "delete": "Delete {name}"
+      },
+      "downloadReady": "Download link opened",
+      "previewReady": "Preview link opened",
+      "invalidLinkTitle": "We couldn't open the file",
+      "invalidLink": "The server returned a download link that couldn't be opened safely.",
+      "linkErrorTitle": "We couldn't prepare the file",
+      "deleteTitle": "Delete {name}?",
+      "deleteDescription": "This permanently deletes the document and its stored file. This action cannot be undone.",
+      "deleteConfirm": "Delete document",
+      "deleteWorking": "Deleting…",
+      "deleted": "Document deleted",
+      "deleteErrorTitle": "We couldn't delete the document"
+    },
+    "categories": {
+      "employeeDocument": "Employee document",
+      "profileImage": "Profile image",
+      "applicantResume": "Applicant resume",
+      "organizationDocument": "Organization document",
+      "other": "Other"
+    },
+    "visibilities": {
+      "private": "Private",
+      "public": "Public",
+      "privateHint": "Private files are accessed only through short-lived signed links.",
+      "publicHint": "Public files can be previewed with their secure URL."
+    },
+    "targets": {
+      "organization": "Organization",
+      "employee": "Employee",
+      "applicant": "Applicant",
+      "employeeWithCode": "{name} ({code})",
+      "applicantWithEmail": "{name} ({email})",
+      "unattached": "Organization",
+      "self": "{name} (you)"
+    },
+    "form": {
+      "createTitle": "Upload document",
+      "createDescription": "Add a document to the organization, an employee or an applicant.",
+      "sectionFile": "File",
+      "fileLabel": "Document file",
+      "fileHint": "Allowed: JPG, PNG, GIF, WebP, PDF, DOC or DOCX. Maximum {max}. Profile images must be image files.",
+      "selectedFile": "{name} ({size})",
+      "removeFile": "Remove file",
+      "sectionDetails": "Document details",
+      "nameLabel": "Display name",
+      "nameHint": "Optional. Leave blank to use the file name.",
+      "namePlaceholder": "e.g. Employment contract",
+      "categoryLabel": "Category",
+      "categoryAuto": "Automatic (based on attachment)",
+      "categoryAutoHint": "Defaults to employee document, applicant resume or other based on the selected attachment.",
+      "visibilityLabel": "Visibility",
+      "sectionTarget": "Attachment",
+      "targetLabel": "Attach to",
+      "targetHint": "Attach to the organization, one employee or one applicant — not both.",
+      "targetOrganization": "Organization (no employee or applicant)",
+      "targetEmployee": "Employee",
+      "targetApplicant": "Applicant",
+      "employeeLabel": "Employee",
+      "employeePlaceholder": "Select an employee",
+      "applicantLabel": "Applicant",
+      "applicantPlaceholder": "Select an applicant",
+      "applicantUnavailable": "Applicant selection requires recruitment access and a plan that includes recruitment.",
+      "employeeUnavailable": "No employees are available in your scope.",
+      "employeeLookupError": "Employees could not be loaded. Retry later or check your permissions.",
+      "applicantLookupError": "Applicants could not be loaded. Retry later or check your permissions.",
+      "applicantsEmpty": "No applicants are available in your scope.",
+      "uploadProgress": "Uploading {percent}%",
+      "submit": "Upload document",
+      "uploading": "Uploading…",
+      "cancelUpload": "Cancel upload",
+      "cancelled": "Upload cancelled.",
+      "created": "Document uploaded",
+      "errorTitle": "We couldn't upload the document",
+      "validation": {
+        "fileRequired": "Choose a document to upload.",
+        "emptyFile": "The selected file is empty.",
+        "fileTooLarge": "File must be {max} or smaller.",
+        "invalidFileType": "Choose a JPG, PNG, GIF, WebP, PDF, DOC or DOCX file.",
+        "imageOnly": "Profile images must be JPG, PNG, GIF or WebP files.",
+        "nameTooLong": "Display name must be {max} characters or fewer.",
+        "categoryInvalid": "Choose a valid category.",
+        "visibilityInvalid": "Choose a valid visibility.",
+        "employeeRequired": "Select an employee to attach this document to.",
+        "applicantRequired": "Select an applicant to attach this document to."
+      }
+    },
+    "edit": {
+      "title": "Edit document details",
+      "description": "Update the display name and category for {name}.",
+      "nameLabel": "Display name",
+      "namePlaceholder": "e.g. Employment contract",
+      "categoryLabel": "Category",
+      "categoryHint": "Profile images can only be assigned to image files.",
+      "submit": "Save changes",
+      "saving": "Saving…",
+      "updated": "Document details updated",
+      "errorTitle": "We couldn't update the document",
+      "validation": {
+        "nameRequired": "Display name is required.",
+        "nameTooLong": "Display name must be {max} characters or fewer.",
+        "categoryInvalid": "Choose a valid category."
+      }
+    },
+    "replace": {
+      "title": "Replace document file",
+      "description": "Upload a new file for {name}. The document's name, category and visibility stay the same.",
+      "currentFile": "Current file: {name} ({size})",
+      "fileLabel": "Replacement file",
+      "fileHint": "Allowed: JPG, PNG, GIF, WebP, PDF, DOC or DOCX. Maximum {max}.",
+      "profileImageHint": "This document is a profile image, so the replacement must be a JPG, PNG, GIF or WebP image.",
+      "progress": "Uploading {percent}%",
+      "submit": "Replace file",
+      "saving": "Replacing…",
+      "cancelUpload": "Cancel upload",
+      "cancelled": "File replacement cancelled.",
+      "replaced": "Document file replaced",
+      "errorTitle": "We couldn't replace the file",
+      "validation": {
+        "fileRequired": "Choose a replacement file.",
+        "emptyFile": "The selected file is empty.",
+        "fileTooLarge": "File must be {max} or smaller.",
+        "invalidFileType": "Choose a JPG, PNG, GIF, WebP, PDF, DOC or DOCX file.",
+        "imageOnly": "Profile images must be JPG, PNG, GIF or WebP files."
+      }
+    },
+    "detail": {
+      "title": "Document details",
+      "description": "File information, access and management actions.",
+      "loading": "Loading document details",
+      "notFoundTitle": "Document not found",
+      "notFoundDescription": "This document may have been removed or is outside your access scope.",
+      "errorTitle": "We couldn't load document details",
+      "detailsTitle": "Document information",
+      "fileTitle": "File preview",
+      "publicPreviewAlt": "Preview of {name}",
+      "privateNotice": "This document is private. Use preview or download to generate a short-lived signed link.",
+      "publicNotice": "This document is public. Preview and download still use a short-lived signed link.",
+      "actions": {
+        "preview": "Preview",
+        "download": "Download",
+        "replace": "Replace file",
+        "edit": "Edit details",
+        "delete": "Delete"
+      },
+      "fields": {
+        "name": "Display name",
+        "originalName": "Original file name",
+        "category": "Category",
+        "visibility": "Visibility",
+        "size": "File size",
+        "mimeType": "File type",
+        "target": "Attached to",
+        "uploadedBy": "Uploaded by",
+        "createdAt": "Uploaded",
+        "updatedAt": "Updated",
+        "dimensions": "Dimensions"
+      },
+      "dimensionsValue": "{width} × {height} px"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "codes": {
+        "DOCUMENT_NOT_FOUND": "The document could not be found. Refresh the page and try again.",
+        "DOCUMENT_SCOPE_FORBIDDEN": "You can only manage documents for employees or applicants within your scope.",
+        "EMPLOYEE_NOT_FOUND": "The selected employee could not be found.",
+        "APPLICANT_NOT_FOUND": "The selected applicant could not be found.",
+        "FILE_REQUIRED": "Choose a file before uploading.",
+        "INVALID_FILE_TYPE": "This file type isn't allowed. Check the allowed formats and try again.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "PLAN_LIMIT_REACHED": "Your plan's storage limit has been reached. Upgrade your plan or remove files to free space.",
+        "CLOUDINARY_NOT_CONFIGURED": "File storage isn't configured on the server yet. Contact your administrator.",
+        "CLOUDINARY_ERROR": "The file storage provider couldn't complete the request. Please try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+        "AUTH_REQUIRED": "Your session has expired. Please sign in again.",
+        "FILE_TOO_LARGE": "This file is too large. Choose a smaller file and try again.",
+        "UPLOAD_ERROR": "The file upload failed. Please try again.",
+        "EMPLOYEE_PROFILE_REQUIRED": "Your account needs an employee profile before you can perform this action."
+      }
+    },
+    "placeholders": {
+      "notSet": "Not set"
     }
   }
 }

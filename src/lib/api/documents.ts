@@ -20,7 +20,7 @@ export interface DocumentListQuery {
   applicantId?: string;
   uploadedByUserId?: string;
   search?: string;
-  sortBy?: "name" | "sizeBytes" | "createdAt" | "updatedAt";
+  sortBy?: "name" | "sizeBytes" | "createdAt";
   sortOrder?: SortOrder;
 }
 

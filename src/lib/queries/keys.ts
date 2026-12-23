@@ -112,7 +112,9 @@ export const queryKeys = {
     myFeedback: (params: unknown) => ["performance", "feedback", "me", params] as const,
   },
   documents: {
+    all: ["documents"] as const,
     list: (params: unknown) => ["documents", "list", params] as const,
+    detail: (id: string) => ["documents", "detail", id] as const,
   },
   notifications: {
     list: (params: unknown) => ["notifications", "list", params] as const,
