@@ -26,7 +26,7 @@ export interface ReviewListQuery {
   cycleName?: string;
   status?: ReviewStatus;
   year?: number;
-  sortBy?: "cycleName" | "periodStart" | "overallRating" | "status" | "createdAt";
+  sortBy?: "cycleName" | "periodEnd" | "overallRating" | "status" | "createdAt";
   sortOrder?: SortOrder;
 }
 

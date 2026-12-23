@@ -95,8 +95,11 @@ export const queryKeys = {
     applicant: (id: string) => ["recruitment", "applicants", "detail", id] as const,
   },
   performance: {
-    reviews: (params: unknown) => ["performance", "reviews", params] as const,
-    myReviews: (params: unknown) => ["performance", "reviews", "me", params] as const,
+    reviewsAll: ["performance", "reviews"] as const,
+    reviews: (params: unknown) => ["performance", "reviews", "list", params] as const,
+    review: (id: string) => ["performance", "reviews", "detail", id] as const,
+    myReviewsAll: ["performance", "reviews", "me"] as const,
+    myReviews: (params: unknown) => ["performance", "reviews", "me", "list", params] as const,
     goals: (params: unknown) => ["performance", "goals", params] as const,
     myGoals: (params: unknown) => ["performance", "goals", "me", params] as const,
     feedback: (params: unknown) => ["performance", "feedback", params] as const,
@@ -122,6 +125,7 @@ export const queryKeys = {
     payroll: (params: unknown) => ["analytics", "advanced", "payroll", params] as const,
     recruitmentAll: ["analytics", "advanced", "recruitment"] as const,
     recruitment: (params: unknown) => ["analytics", "advanced", "recruitment", params] as const,
+    performanceAll: ["analytics", "advanced", "performance"] as const,
     performance: (params: unknown) => ["analytics", "advanced", "performance", params] as const,
   },
   reports: {

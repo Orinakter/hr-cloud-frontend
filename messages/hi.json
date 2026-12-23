@@ -113,6 +113,10 @@
       "applicants": {
         "title": "आवेदक",
         "description": "रिक्त पदों के लिए उम्मीदवार आवेदन ट्रैक करें, भर्ती चरण प्रबंधित करें और भर्ती पाइपलाइन देखें।"
+      },
+      "performance": {
+        "title": "प्रदर्शन",
+        "description": "प्रदर्शन चक्रों की समीक्षा करें, ड्राफ़्ट समीक्षाएँ प्रबंधित करें और कर्मचारी प्रगति ट्रैक करें।"
       }
     }
   },
@@ -3686,6 +3690,256 @@
       "working": "हटाया जा रहा है…",
       "deleted": "आवेदक हटा दिया गया",
       "conflictTitle": "आवेदक हटाया नहीं जा सका"
+    }
+  },
+  "performance": {
+    "header": {
+      "eyebrow": "प्रदर्शन",
+      "title": "प्रदर्शन समीक्षाएँ",
+      "description": "समीक्षा चक्र चलाएँ, ड्राफ़्ट से पूर्णता तक प्रगति ट्रैक करें और कर्मचारियों को उनके प्रदर्शन की जानकारी दें।"
+    },
+    "loading": "प्रदर्शन समीक्षाएँ लोड हो रही हैं",
+    "tabs": {
+      "label": "प्रदर्शन अनुभाग",
+      "reviews": "समीक्षाएँ",
+      "my": "मेरी समीक्षाएँ"
+    },
+    "access": {
+      "title": "प्रदर्शन पहुँच आवश्यक है",
+      "description": "इस संगठन में समीक्षाएँ देखने के लिए आपको प्रदर्शन अनुमति चाहिए।",
+      "action": "डैशबोर्ड पर जाएँ",
+      "featureTitle": "प्रदर्शन के लिए प्रदर्शन मॉड्यूल आवश्यक है",
+      "featureDescription": "अपने संगठन के लिए प्रदर्शन समीक्षाएँ, लक्ष्य और प्रतिक्रिया शामिल करने हेतु अपना प्लान अपग्रेड करें।",
+      "featureAction": "प्लान देखें"
+    },
+    "placeholders": {
+      "notSet": "सेट नहीं",
+      "notSpecified": "निर्दिष्ट नहीं"
+    },
+    "statuses": {
+      "draft": "ड्राफ़्ट",
+      "submitted": "सबमिट किया गया",
+      "completed": "पूर्ण"
+    },
+    "reviewsHeader": {
+      "eyebrow": "प्रदर्शन",
+      "title": "समीक्षाएँ",
+      "description": "अपने संगठन की प्रदर्शन समीक्षाएँ ब्राउज़, फ़िल्टर और प्रबंधित करें।"
+    },
+    "myReviewsHeader": {
+      "eyebrow": "प्रदर्शन",
+      "title": "मेरी समीक्षाएँ",
+      "description": "अपनी सबमिट की गई और पूर्ण प्रदर्शन समीक्षाएँ देखें।"
+    },
+    "reviews": {
+      "loading": "समीक्षाएँ लोड हो रही हैं",
+      "caption": "इस संगठन में प्रदर्शन समीक्षाएँ",
+      "errorTitle": "हम समीक्षाएँ लोड नहीं कर सके",
+      "emptyTitle": "अभी तक कोई प्रदर्शन समीक्षा नहीं",
+      "emptyDescription": "कर्मचारी के लिए प्रदर्शन चक्र शुरू करने हेतु एक ड्राफ़्ट समीक्षा बनाएँ।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई समीक्षा मेल नहीं खाती",
+      "noMatchesDescription": "कोई दूसरा चक्र नाम आज़माएँ या फ़िल्टर साफ़ करें।",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "searchLabel": "चक्र नाम से खोजें",
+      "searchPlaceholder": "जैसे 2026 H1 समीक्षा",
+      "filtersLabel": "समीक्षा फ़िल्टर",
+      "employeeLabel": "कर्मचारी",
+      "allEmployees": "सभी कर्मचारी",
+      "departmentLabel": "विभाग",
+      "allDepartments": "सभी विभाग",
+      "statusLabel": "स्थिति",
+      "allStatuses": "सभी स्थितियाँ",
+      "yearLabel": "वर्ष",
+      "allYears": "सभी वर्ष",
+      "sortByLabel": "इसके अनुसार क्रमबद्ध करें",
+      "sortOrderLabel": "क्रम दिशा",
+      "order": {
+        "ascending": "आरोही",
+        "descending": "अवरोही"
+      },
+      "sort": {
+        "createdAt": "निर्माण तिथि",
+        "cycleName": "चक्र नाम",
+        "periodEnd": "अवधि समाप्ति",
+        "overallRating": "रेटिंग",
+        "status": "स्थिति"
+      },
+      "add": "नई समीक्षा",
+      "columns": {
+        "employee": "कर्मचारी",
+        "cycle": "चक्र",
+        "period": "अवधि",
+        "rating": "रेटिंग",
+        "status": "स्थिति",
+        "feedback": "प्रतिक्रिया",
+        "updated": "अद्यतन",
+        "actions": "क्रियाएँ"
+      },
+      "rowActions": {
+        "view": "{name} की समीक्षा देखें",
+        "edit": "{name} की समीक्षा संपादित करें",
+        "delete": "{name} की समीक्षा हटाएँ",
+        "submit": "{name} की समीक्षा सबमिट करें",
+        "complete": "{name} की समीक्षा पूर्ण करें"
+      },
+      "ratingValue": "{max} में से {rating}",
+      "ratingUnrated": "रेटिंग नहीं दी गई",
+      "periodRange": "{start} – {end}",
+      "feedbackCountValue": "{count}"
+    },
+    "myReviews": {
+      "loading": "मेरी समीक्षाएँ लोड हो रही हैं",
+      "caption": "मेरी प्रदर्शन समीक्षाएँ",
+      "errorTitle": "हम आपकी समीक्षाएँ लोड नहीं कर सके",
+      "emptyTitle": "अभी तक कोई समीक्षा नहीं",
+      "emptyDescription": "आपके प्रबंधक द्वारा साझा किए जाने पर सबमिट और पूर्ण समीक्षाएँ यहाँ दिखेंगी।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई समीक्षा मेल नहीं खाती",
+      "noMatchesDescription": "कोई दूसरा चक्र नाम आज़माएँ या फ़िल्टर साफ़ करें।",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "cycleLabel": "चक्र नाम",
+      "cyclePlaceholder": "जैसे 2026 H1 समीक्षा",
+      "statusLabel": "स्थिति",
+      "allStatuses": "सभी स्थितियाँ",
+      "yearLabel": "वर्ष",
+      "allYears": "सभी वर्ष",
+      "filtersLabel": "मेरी समीक्षा फ़िल्टर",
+      "profileRequiredTitle": "कर्मचारी प्रोफ़ाइल आवश्यक है",
+      "profileRequiredDescription": "आपका खाता अभी किसी कर्मचारी प्रोफ़ाइल से जुड़ा नहीं है, इसलिए दिखाने के लिए कोई समीक्षा नहीं है।",
+      "columns": {
+        "cycle": "चक्र",
+        "period": "अवधि",
+        "rating": "रेटिंग",
+        "status": "स्थिति",
+        "feedback": "प्रतिक्रिया",
+        "updated": "अद्यतन",
+        "actions": "क्रियाएँ"
+      },
+      "rowActions": {
+        "view": "{cycle} समीक्षा देखें"
+      }
+    },
+    "reviewDetail": {
+      "title": "समीक्षा विवरण",
+      "description": "समीक्षा विवरण, रेटिंग और जीवनचक्र क्रियाएँ देखें।",
+      "loading": "समीक्षा विवरण लोड हो रहा है",
+      "notFoundTitle": "समीक्षा नहीं मिली",
+      "notFoundDescription": "यह समीक्षा हटाई गई हो सकती है या आपके लिए उपलब्ध नहीं है।",
+      "errorTitle": "हम समीक्षा विवरण लोड नहीं कर सके",
+      "detailsTitle": "समीक्षा जानकारी",
+      "notesTitle": "लिखित प्रतिक्रिया",
+      "fields": {
+        "employee": "कर्मचारी",
+        "employeeCode": "कर्मचारी कोड",
+        "department": "विभाग",
+        "reviewer": "समीक्षक",
+        "cycleName": "चक्र नाम",
+        "period": "समीक्षा अवधि",
+        "rating": "समग्र रेटिंग",
+        "status": "स्थिति",
+        "feedbackCount": "प्रतिक्रिया प्रविष्टियाँ",
+        "submittedAt": "सबमिट किया गया",
+        "completedAt": "पूर्ण हुआ",
+        "createdAt": "बनाया गया",
+        "updatedAt": "अद्यतन किया गया",
+        "strengths": "ताकत",
+        "areasForImprovement": "सुधार के क्षेत्र",
+        "comments": "टिप्पणियाँ"
+      },
+      "actions": {
+        "edit": "संपादित करें",
+        "submit": "सबमिट करें",
+        "complete": "पूर्ण करें",
+        "delete": "हटाएँ"
+      }
+    },
+    "reviewForm": {
+      "createTitle": "नई प्रदर्शन समीक्षा",
+      "createDescription": "कर्मचारी के लिए ड्राफ़्ट समीक्षा बनाएँ। सबमिट होने तक ड्राफ़्ट निजी रहते हैं।",
+      "editTitle": "प्रदर्शन समीक्षा संपादित करें",
+      "editDescription": "{name} की ड्राफ़्ट समीक्षा अद्यतन करें।",
+      "sectionEmployee": "कर्मचारी और चक्र",
+      "sectionPeriod": "समीक्षा अवधि",
+      "sectionRating": "रेटिंग",
+      "sectionFeedback": "लिखित प्रतिक्रिया",
+      "employeeLabel": "कर्मचारी",
+      "employeePlaceholder": "एक कर्मचारी चुनें",
+      "employeeHint": "आपकी समीक्षा सीमा में आने वाले कर्मचारी ही स्वीकार किए जाएँगे।",
+      "employeeLockedHint": "समीक्षा बनने के बाद कर्मचारी बदला नहीं जा सकता।",
+      "employeeSelfOption": "{name} (आप)",
+      "employeeLookupRestricted": "कर्मचारी लोड करने के लिए कर्मचारी निर्देशिका पहुँच आवश्यक है। आप अपने लिए समीक्षा बना सकते हैं।",
+      "employeeLookupEmpty": "चुनने के लिए कोई कर्मचारी उपलब्ध नहीं है।",
+      "cycleNameLabel": "चक्र नाम",
+      "cycleNamePlaceholder": "जैसे 2026 H1 समीक्षा",
+      "periodStartLabel": "अवधि प्रारंभ",
+      "periodEndLabel": "अवधि समाप्ति",
+      "periodHint": "YYYY-MM-DD प्रारूप में तिथियाँ उपयोग करें। समाप्ति तिथि प्रारंभ तिथि से पहले नहीं हो सकती।",
+      "ratingLabel": "समग्र रेटिंग",
+      "ratingUnset": "रेटिंग नहीं दी गई",
+      "ratingOption": "{max} में से {rating}",
+      "strengthsLabel": "ताकत",
+      "strengthsPlaceholder": "कर्मचारी की प्रमुख ताकतों को उजागर करें।",
+      "areasForImprovementLabel": "सुधार के क्षेत्र",
+      "areasForImprovementPlaceholder": "विकास के अवसर और आवश्यक सहायता का वर्णन करें।",
+      "commentsLabel": "टिप्पणियाँ",
+      "commentsPlaceholder": "इस समीक्षा के लिए समापन टिप्पणियाँ जोड़ें।",
+      "submitCreate": "ड्राफ़्ट बनाएँ",
+      "submitEdit": "परिवर्तन सहेजें",
+      "saving": "सहेजा जा रहा है…",
+      "created": "ड्राफ़्ट समीक्षा बन गई",
+      "updated": "समीक्षा अद्यतन हुई",
+      "saveErrorTitle": "हम समीक्षा सहेज नहीं सके",
+      "lookupError": "कर्मचारी सूची लोड नहीं हो सकी। बाद में पुनः प्रयास करें या अपनी अनुमतियाँ जाँचें।"
+    },
+    "reviewValidation": {
+      "employeeRequired": "एक कर्मचारी चुनें",
+      "cycleNameRequired": "चक्र नाम आवश्यक है",
+      "cycleNameTooShort": "चक्र नाम कम से कम {min} अक्षरों का होना चाहिए",
+      "cycleNameTooLong": "चक्र नाम {max} अक्षरों या कम का होना चाहिए",
+      "periodStartRequired": "अवधि प्रारंभ आवश्यक है",
+      "periodStartInvalid": "मान्य अवधि प्रारंभ तिथि दर्ज करें",
+      "periodEndRequired": "अवधि समाप्ति आवश्यक है",
+      "periodEndInvalid": "मान्य अवधि समाप्ति तिथि दर्ज करें",
+      "periodEndBeforeStart": "अवधि समाप्ति प्रारंभ से पहले नहीं हो सकती",
+      "ratingInvalid": "{min} और {max} के बीच रेटिंग चुनें",
+      "strengthsTooLong": "ताकत {max} अक्षरों या कम की होनी चाहिए",
+      "areasImprovementTooLong": "सुधार के क्षेत्र {max} अक्षरों या कम के होने चाहिए",
+      "commentsTooLong": "टिप्पणियाँ {max} अक्षरों या कम की होनी चाहिए"
+    },
+    "reviewLifecycle": {
+      "submitTitle": "{name} की समीक्षा सबमिट करें?",
+      "submitDescription": "सबमिट होने पर समीक्षा सबमिट स्थिति में जाएगी और उसे संपादित या हटाया नहीं जा सकेगा।",
+      "submitConfirm": "समीक्षा सबमिट करें",
+      "submitWorking": "सबमिट हो रही है…",
+      "submitted": "समीक्षा सबमिट हुई",
+      "submitErrorTitle": "हम समीक्षा सबमिट नहीं कर सके",
+      "completeTitle": "{name} की समीक्षा पूर्ण करें?",
+      "completeDescription": "समीक्षा पूर्ण करने पर चक्र समाप्त चिह्नित होगा और कर्मचारी के साथ साझा होगा।",
+      "completeConfirm": "समीक्षा पूर्ण करें",
+      "completeWorking": "पूर्ण हो रही है…",
+      "completed": "समीक्षा पूर्ण हुई",
+      "completeErrorTitle": "हम समीक्षा पूर्ण नहीं कर सके",
+      "deleteTitle": "{name} का ड्राफ़्ट हटाएँ?",
+      "deleteDescription": "यह ड्राफ़्ट समीक्षा को स्थायी रूप से हटा देगा। केवल ड्राफ़्ट समीक्षाएँ हटाई जा सकती हैं।",
+      "deleteConfirm": "समीक्षा हटाएँ",
+      "deleteWorking": "हटाई जा रही है…",
+      "deleted": "ड्राफ़्ट समीक्षा हट गई",
+      "deleteErrorTitle": "हम समीक्षा हटा नहीं सके"
+    },
+    "errors": {
+      "network": "हम सर्वर तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर प्रयास करें।",
+      "generic": "कुछ गलत हो गया। कृपया फिर प्रयास करें।",
+      "invalidState": "यह समीक्षा वर्तमान में {status} स्थिति में है और इस तरह बदली नहीं जा सकती।",
+      "codes": {
+        "PERFORMANCE_REVIEW_NOT_FOUND": "प्रदर्शन समीक्षा नहीं मिली। पृष्ठ रीफ़्रेश करके फिर प्रयास करें।",
+        "PERFORMANCE_REVIEW_INVALID_STATE": "केवल ड्राफ़्ट समीक्षाएँ संपादित या हटाई जा सकती हैं, और केवल सबमिट समीक्षाएँ पूर्ण की जा सकती हैं।",
+        "PERFORMANCE_SCOPE_FORBIDDEN": "आप केवल अपनी सीमा के कर्मचारियों की समीक्षाएँ प्रबंधित कर सकते हैं।",
+        "EMPLOYEE_NOT_FOUND": "चुना गया कर्मचारी नहीं मिला।",
+        "EMPLOYEE_PROFILE_REQUIRED": "आपका खाता किसी कर्मचारी प्रोफ़ाइल से जुड़ा नहीं है।",
+        "VALIDATION_ERROR": "कृपया चिह्नित फ़ील्ड की समीक्षा करें और फिर प्रयास करें।",
+        "FORBIDDEN": "आपको यह क्रिया करने की अनुमति नहीं है।",
+        "FEATURE_NOT_AVAILABLE": "यह सुविधा आपके वर्तमान प्लान में उपलब्ध नहीं है।",
+        "UNAUTHORIZED": "आपका सत्र समाप्त हो गया है। कृपया फिर साइन इन करें।"
+      }
     }
   }
 }

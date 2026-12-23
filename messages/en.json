@@ -113,6 +113,10 @@
       "applicants": {
         "title": "Applicants",
         "description": "Track candidate applications for job openings, manage hiring stages and review the recruitment pipeline."
+      },
+      "performance": {
+        "title": "Performance",
+        "description": "Review performance cycles, manage draft reviews and track employee progress."
       }
     }
   },
@@ -3686,6 +3690,256 @@
       "working": "Deleting…",
       "deleted": "Applicant deleted",
       "conflictTitle": "We couldn't delete the applicant"
+    }
+  },
+  "performance": {
+    "header": {
+      "eyebrow": "Performance",
+      "title": "Performance reviews",
+      "description": "Run review cycles, track progress from draft to completion and keep employees informed about their performance."
+    },
+    "loading": "Loading performance reviews",
+    "tabs": {
+      "label": "Performance sections",
+      "reviews": "Reviews",
+      "my": "My reviews"
+    },
+    "access": {
+      "title": "Performance access required",
+      "description": "You need performance permission to view reviews in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Performance requires the Performance module",
+      "featureDescription": "Upgrade your plan to include performance reviews, goals and feedback for your organization.",
+      "featureAction": "View plans"
+    },
+    "placeholders": {
+      "notSet": "Not set",
+      "notSpecified": "Not specified"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "submitted": "Submitted",
+      "completed": "Completed"
+    },
+    "reviewsHeader": {
+      "eyebrow": "Performance",
+      "title": "Reviews",
+      "description": "Browse, filter and manage performance reviews across your organization."
+    },
+    "myReviewsHeader": {
+      "eyebrow": "Performance",
+      "title": "My reviews",
+      "description": "View your submitted and completed performance reviews."
+    },
+    "reviews": {
+      "loading": "Loading reviews",
+      "caption": "Performance reviews in this organization",
+      "errorTitle": "We couldn't load reviews",
+      "emptyTitle": "No performance reviews yet",
+      "emptyDescription": "Create a draft review to start a performance cycle for an employee.",
+      "noMatchesTitle": "No reviews match your filters",
+      "noMatchesDescription": "Try a different cycle name or clear your filters.",
+      "clearFilters": "Clear filters",
+      "searchLabel": "Search by cycle name",
+      "searchPlaceholder": "e.g. 2026 H1 Review",
+      "filtersLabel": "Review filters",
+      "employeeLabel": "Employee",
+      "allEmployees": "All employees",
+      "departmentLabel": "Department",
+      "allDepartments": "All departments",
+      "statusLabel": "Status",
+      "allStatuses": "All statuses",
+      "yearLabel": "Year",
+      "allYears": "All years",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "sort": {
+        "createdAt": "Created date",
+        "cycleName": "Cycle name",
+        "periodEnd": "Period end",
+        "overallRating": "Rating",
+        "status": "Status"
+      },
+      "add": "New review",
+      "columns": {
+        "employee": "Employee",
+        "cycle": "Cycle",
+        "period": "Period",
+        "rating": "Rating",
+        "status": "Status",
+        "feedback": "Feedback",
+        "updated": "Updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View review for {name}",
+        "edit": "Edit review for {name}",
+        "delete": "Delete review for {name}",
+        "submit": "Submit review for {name}",
+        "complete": "Complete review for {name}"
+      },
+      "ratingValue": "{rating} out of {max}",
+      "ratingUnrated": "Not rated",
+      "periodRange": "{start} – {end}",
+      "feedbackCountValue": "{count}"
+    },
+    "myReviews": {
+      "loading": "Loading my reviews",
+      "caption": "My performance reviews",
+      "errorTitle": "We couldn't load your reviews",
+      "emptyTitle": "No reviews yet",
+      "emptyDescription": "Submitted and completed reviews will appear here once your manager shares them.",
+      "noMatchesTitle": "No reviews match your filters",
+      "noMatchesDescription": "Try a different cycle name or clear your filters.",
+      "clearFilters": "Clear filters",
+      "cycleLabel": "Cycle name",
+      "cyclePlaceholder": "e.g. 2026 H1 Review",
+      "statusLabel": "Status",
+      "allStatuses": "All statuses",
+      "yearLabel": "Year",
+      "allYears": "All years",
+      "filtersLabel": "My review filters",
+      "profileRequiredTitle": "Employee profile required",
+      "profileRequiredDescription": "Your account isn't linked to an employee profile yet, so there are no reviews to show.",
+      "columns": {
+        "cycle": "Cycle",
+        "period": "Period",
+        "rating": "Rating",
+        "status": "Status",
+        "feedback": "Feedback",
+        "updated": "Updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View review {cycle}"
+      }
+    },
+    "reviewDetail": {
+      "title": "Review details",
+      "description": "Review details, ratings and lifecycle actions.",
+      "loading": "Loading review details",
+      "notFoundTitle": "Review not found",
+      "notFoundDescription": "This review may have been removed or is not available to you.",
+      "errorTitle": "We couldn't load review details",
+      "detailsTitle": "Review information",
+      "notesTitle": "Written feedback",
+      "fields": {
+        "employee": "Employee",
+        "employeeCode": "Employee code",
+        "department": "Department",
+        "reviewer": "Reviewer",
+        "cycleName": "Cycle name",
+        "period": "Review period",
+        "rating": "Overall rating",
+        "status": "Status",
+        "feedbackCount": "Feedback entries",
+        "submittedAt": "Submitted",
+        "completedAt": "Completed",
+        "createdAt": "Created",
+        "updatedAt": "Updated",
+        "strengths": "Strengths",
+        "areasForImprovement": "Areas for improvement",
+        "comments": "Comments"
+      },
+      "actions": {
+        "edit": "Edit",
+        "submit": "Submit",
+        "complete": "Complete",
+        "delete": "Delete"
+      }
+    },
+    "reviewForm": {
+      "createTitle": "New performance review",
+      "createDescription": "Create a draft review for an employee. Drafts stay private until submitted.",
+      "editTitle": "Edit performance review",
+      "editDescription": "Update the draft review for {name}.",
+      "sectionEmployee": "Employee & cycle",
+      "sectionPeriod": "Review period",
+      "sectionRating": "Rating",
+      "sectionFeedback": "Written feedback",
+      "employeeLabel": "Employee",
+      "employeePlaceholder": "Select an employee",
+      "employeeHint": "Only employees within your review scope are accepted.",
+      "employeeLockedHint": "The employee cannot be changed after the review is created.",
+      "employeeSelfOption": "{name} (you)",
+      "employeeLookupRestricted": "Employee directory access is required to load employees. You can still create a review for yourself.",
+      "employeeLookupEmpty": "No employees are available to select.",
+      "cycleNameLabel": "Cycle name",
+      "cycleNamePlaceholder": "e.g. 2026 H1 Review",
+      "periodStartLabel": "Period start",
+      "periodEndLabel": "Period end",
+      "periodHint": "Use dates in YYYY-MM-DD format. The end date cannot be before the start date.",
+      "ratingLabel": "Overall rating",
+      "ratingUnset": "Not rated",
+      "ratingOption": "{rating} out of {max}",
+      "strengthsLabel": "Strengths",
+      "strengthsPlaceholder": "Highlight the employee's key strengths.",
+      "areasForImprovementLabel": "Areas for improvement",
+      "areasForImprovementPlaceholder": "Describe growth opportunities and support needed.",
+      "commentsLabel": "Comments",
+      "commentsPlaceholder": "Add any closing comments for this review.",
+      "submitCreate": "Create draft",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Draft review created",
+      "updated": "Review updated",
+      "saveErrorTitle": "We couldn't save the review",
+      "lookupError": "The employee list could not be loaded. Retry later or check your permissions."
+    },
+    "reviewValidation": {
+      "employeeRequired": "Select an employee",
+      "cycleNameRequired": "Cycle name is required",
+      "cycleNameTooShort": "Cycle name must be at least {min} characters",
+      "cycleNameTooLong": "Cycle name must be {max} characters or fewer",
+      "periodStartRequired": "Period start is required",
+      "periodStartInvalid": "Enter a valid period start date",
+      "periodEndRequired": "Period end is required",
+      "periodEndInvalid": "Enter a valid period end date",
+      "periodEndBeforeStart": "Period end cannot be before period start",
+      "ratingInvalid": "Select a rating between {min} and {max}",
+      "strengthsTooLong": "Strengths must be {max} characters or fewer",
+      "areasImprovementTooLong": "Areas for improvement must be {max} characters or fewer",
+      "commentsTooLong": "Comments must be {max} characters or fewer"
+    },
+    "reviewLifecycle": {
+      "submitTitle": "Submit review for {name}?",
+      "submitDescription": "Once submitted, the review moves to Submitted and can no longer be edited or deleted.",
+      "submitConfirm": "Submit review",
+      "submitWorking": "Submitting…",
+      "submitted": "Review submitted",
+      "submitErrorTitle": "We couldn't submit the review",
+      "completeTitle": "Complete review for {name}?",
+      "completeDescription": "Completing the review marks the cycle as finished and shares it with the employee.",
+      "completeConfirm": "Complete review",
+      "completeWorking": "Completing…",
+      "completed": "Review completed",
+      "completeErrorTitle": "We couldn't complete the review",
+      "deleteTitle": "Delete draft for {name}?",
+      "deleteDescription": "This permanently deletes the draft review. Only draft reviews can be deleted.",
+      "deleteConfirm": "Delete review",
+      "deleteWorking": "Deleting…",
+      "deleted": "Draft review deleted",
+      "deleteErrorTitle": "We couldn't delete the review"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "invalidState": "This review is currently {status} and can't be changed that way.",
+      "codes": {
+        "PERFORMANCE_REVIEW_NOT_FOUND": "The performance review could not be found. Refresh the page and try again.",
+        "PERFORMANCE_REVIEW_INVALID_STATE": "Only draft reviews can be edited or deleted, and only submitted reviews can be completed.",
+        "PERFORMANCE_SCOPE_FORBIDDEN": "You can only manage reviews for employees within your scope.",
+        "EMPLOYEE_NOT_FOUND": "The selected employee could not be found.",
+        "EMPLOYEE_PROFILE_REQUIRED": "Your account isn't linked to an employee profile.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
     }
   }
 }
