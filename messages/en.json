@@ -91,6 +91,10 @@
       "leave": {
         "title": "Leave",
         "description": "Apply for leave, track requests and balances, and review team leave requests."
+      },
+      "leaveBalances": {
+        "title": "Leave balances",
+        "description": "Review and manage employee leave entitlements, used days and remaining balances for each leave year."
       }
     }
   },
@@ -2668,6 +2672,119 @@
         "LEAVE_REQUEST_NOT_FOUND": "The leave request could not be found. Refresh the page and try again.",
         "LEAVE_STEP_NOT_AUTHORIZED": "You aren't authorized to review this workflow step.",
         "EMPLOYEE_PROFILE_REQUIRED": "An employee profile is required before you can apply for leave.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    }
+  },
+  "leaveBalances": {
+    "header": {
+      "eyebrow": "Time & Leave",
+      "title": "Leave balances",
+      "description": "Review and manage employee leave entitlements, used days and remaining balances for each leave year."
+    },
+    "loading": "Loading leave balances",
+    "access": {
+      "title": "Leave balances access required",
+      "description": "You need leave balance management permission to view and update employee leave balances.",
+      "action": "Go to dashboard",
+      "featureTitle": "Leave balances require the Leave module",
+      "featureDescription": "Upgrade your plan to include leave management and administer employee leave balances for your organization.",
+      "featureAction": "View plans"
+    },
+    "directory": {
+      "add": "Add or update balance",
+      "initialize": "Initialize balances",
+      "filtersLabel": "Leave balance filters",
+      "yearLabel": "Leave year",
+      "yearAll": "All years",
+      "employeeLabel": "Employee",
+      "employeeAll": "All employees",
+      "employeePlaceholder": "Select employee",
+      "leaveTypeLabel": "Leave type",
+      "leaveTypeAll": "All leave types",
+      "leaveTypePlaceholder": "Select leave type",
+      "clearFilters": "Clear filters",
+      "caption": "Employee leave balances",
+      "errorTitle": "We couldn't load leave balances",
+      "emptyTitle": "No leave balances yet",
+      "emptyDescription": "Initialize balances for a leave year or add an allocation for an employee.",
+      "noMatchesTitle": "No leave balances match your filters",
+      "noMatchesDescription": "Try a different filter or clear your filters.",
+      "daysValue": "{days} days",
+      "columns": {
+        "employee": "Employee",
+        "leaveType": "Leave type",
+        "year": "Year",
+        "allocated": "Allocated",
+        "used": "Used",
+        "remaining": "Remaining",
+        "updated": "Last updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "edit": "Edit balance for {name}"
+      }
+    },
+    "form": {
+      "createTitle": "Add leave balance",
+      "createDescription": "Allocate leave days for an employee and leave type. Existing balances for the same employee, type and year are updated.",
+      "editTitle": "Edit leave balance",
+      "editDescription": "Adjust the allocation for {name} - {type} ({year}).",
+      "employeeLabel": "Employee",
+      "employeePlaceholder": "Select employee",
+      "employeeOption": "{name} ({code})",
+      "leaveTypeLabel": "Leave type",
+      "leaveTypePlaceholder": "Select leave type",
+      "leaveTypeOption": "{name} ({code})",
+      "yearLabel": "Leave year",
+      "yearPlaceholder": "Select year",
+      "allocatedDaysLabel": "Allocated days",
+      "allocatedDaysPlaceholder": "e.g. 12",
+      "allocatedDaysHint": "Allocated days between {min} and {max}, with up to 2 decimal places.",
+      "usedDaysNote": "{days} day(s) already used. Allocated days cannot be lower than the used days.",
+      "editLockedNotice": "Employee, leave type and year cannot be changed for an existing balance.",
+      "saveErrorTitle": "We couldn't save the leave balance",
+      "submitCreate": "Save balance",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Leave balance saved",
+      "updated": "Leave balance updated"
+    },
+    "initialize": {
+      "title": "Initialize leave balances",
+      "description": "Create missing balances for every employee and active leave type using each leave type's default annual days. Existing balances are left unchanged.",
+      "yearLabel": "Leave year",
+      "submit": "Initialize balances",
+      "working": "Initializing…",
+      "errorTitle": "We couldn't initialize leave balances",
+      "successTitle": "Balances initialized for {year}",
+      "successDescription": "Missing balances were created from leave type defaults.",
+      "noneCreated": "No new balances were needed; all eligible balances already exist.",
+      "created": "Created",
+      "employees": "Employees",
+      "leaveTypes": "Leave types",
+      "done": "Done"
+    },
+    "validation": {
+      "employeeRequired": "Employee is required",
+      "leaveTypeRequired": "Leave type is required",
+      "yearRequired": "Leave year is required",
+      "yearInvalid": "Leave year must be a whole year between {min} and {max}",
+      "allocatedDaysRequired": "Allocated days is required",
+      "allocatedDaysInvalid": "Allocated days must be between {min} and {max}, with up to 2 decimal places"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "belowUsed": "Allocated days cannot be lower than the {used} day(s) already used (current allocation: {allocated}).",
+      "codes": {
+        "EMPLOYEE_NOT_FOUND": "The selected employee could not be found.",
+        "LEAVE_TYPE_NOT_FOUND": "The selected leave type could not be found.",
+        "LEAVE_BALANCE_BELOW_USED": "Allocated days cannot be lower than the already used days.",
+        "EMPLOYEE_PROFILE_REQUIRED": "An employee profile is required for this action.",
         "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
