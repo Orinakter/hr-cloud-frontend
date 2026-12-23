@@ -105,6 +105,10 @@
         "description": "পেরোল রান তৈরি ও পরিচালনা করুন, পেরোল প্রসেস বা পরিশোধ করুন এবং পে-স্লিপ ও পেরোল বিশ্লেষণ দেখুন।",
         "detailTitle": "পেরোল রানের বিস্তারিত",
         "detailDescription": "পেরোল রানের মোট, পে-স্লিপ ও জীবনচক্রের কাজগুলো দেখুন।"
+      },
+      "recruitment": {
+        "title": "নিয়োগ",
+        "description": "চাকরির শূন্যপদ পরিচালনা করুন, শূন্যপদ ট্র্যাক করুন এবং নিয়োগ ফানেল দেখুন।"
       }
     }
   },
@@ -3296,6 +3300,218 @@
         "deductions": "কর্তন",
         "net": "নেট",
         "employees": "কর্মচারী"
+      }
+    }
+  },
+  "recruitment": {
+    "header": {
+      "eyebrow": "প্রতিভা সংগ্রহ",
+      "title": "চাকরির শূন্যপদ",
+      "description": "খোলা পদ প্রকাশ ও পরিচালনা করুন, শূন্যপদ ট্র্যাক করুন এবং প্রতিটি পদের নিয়োগ ফানেল দেখুন।"
+    },
+    "loading": "চাকরির শূন্যপদ লোড হচ্ছে",
+    "access": {
+      "title": "নিয়োগ অ্যাক্সেস প্রয়োজন",
+      "description": "এই সংস্থায় চাকরির শূন্যপদ দেখতে আপনার নিয়োগ পড়ার অনুমতি প্রয়োজন।",
+      "action": "ড্যাশবোর্ডে যান",
+      "featureTitle": "নিয়োগের জন্য রিক্রুটমেন্ট মডিউল প্রয়োজন",
+      "featureDescription": "আপনার প্ল্যান আপগ্রেড করে নিয়োগ মডিউল যুক্ত করুন এবং সংস্থার চাকরির শূন্যপদ পরিচালনা করুন।",
+      "featureAction": "প্ল্যান দেখুন"
+    },
+    "placeholders": {
+      "notSet": "সেট করা হয়নি",
+      "notSpecified": "নির্দিষ্ট করা হয়নি"
+    },
+    "statuses": {
+      "open": "খোলা",
+      "closed": "বন্ধ",
+      "onHold": "স্থগিত"
+    },
+    "employmentTypes": {
+      "fullTime": "পূর্ণকালীন",
+      "partTime": "খণ্ডকালীন",
+      "contract": "চুক্তি",
+      "intern": "ইন্টার্নশিপ"
+    },
+    "stages": {
+      "applied": "আবেদন করা হয়েছে",
+      "screening": "স্ক্রিনিং",
+      "interview": "ইন্টারভিউ",
+      "offer": "অফার",
+      "hired": "নিয়োগপ্রাপ্ত",
+      "rejected": "প্রত্যাখ্যাত"
+    },
+    "salaryRange": {
+      "range": "{min} – {max}",
+      "from": "শুরুর পরিমাণ {min}",
+      "to": "সর্বোচ্চ {max}"
+    },
+    "jobs": {
+      "searchLabel": "চাকরির শূন্যপদ খুঁজুন",
+      "searchPlaceholder": "শিরোনাম বা অবস্থান দিয়ে খুঁজুন",
+      "filtersLabel": "চাকরির শূন্যপদের ফিল্টার",
+      "departmentLabel": "বিভাগ",
+      "allDepartments": "সব বিভাগ",
+      "designationLabel": "পদবি",
+      "allDesignations": "সব পদবি",
+      "statusLabel": "অবস্থা",
+      "allStatuses": "সব অবস্থা",
+      "employmentTypeLabel": "কর্মসংস্থানের ধরন",
+      "allEmploymentTypes": "সব কর্মসংস্থানের ধরন",
+      "sortByLabel": "সাজান",
+      "sortOrderLabel": "সাজানোর ক্রম",
+      "sort": {
+        "createdAt": "তৈরির তারিখ",
+        "title": "চাকরির শিরোনাম",
+        "closingDate": "আবেদনের শেষ তারিখ",
+        "status": "অবস্থা"
+      },
+      "order": {
+        "ascending": "ঊর্ধ্বক্রম",
+        "descending": "নিম্নক্রম"
+      },
+      "clearFilters": "ফিল্টার মুছুন",
+      "add": "চাকরির শূন্যপদ যোগ করুন",
+      "caption": "এই সংস্থার চাকরির শূন্যপদ",
+      "errorTitle": "চাকরির শূন্যপদ লোড করা যায়নি",
+      "emptyTitle": "এখনও কোনো চাকরির শূন্যপদ নেই",
+      "emptyDescription": "আবেদনকারী সংগ্রহ শুরু করতে আপনার প্রথম চাকরির শূন্যপদ তৈরি করুন।",
+      "noMatchesTitle": "আপনার ফিল্টারের সাথে কোনো শূন্যপদ মেলেনি",
+      "noMatchesDescription": "ভিন্নভাবে খুঁজুন বা ফিল্টার মুছুন।",
+      "columns": {
+        "title": "চাকরির শিরোনাম",
+        "department": "বিভাগ",
+        "employmentType": "কর্মসংস্থানের ধরন",
+        "status": "অবস্থা",
+        "vacancies": "শূন্যপদ",
+        "applicants": "আবেদনকারী",
+        "closingDate": "আবেদনের শেষ তারিখ",
+        "salary": "বেতন পরিসীমা",
+        "actions": "কাজ"
+      },
+      "rowActions": {
+        "view": "{title}-এর বিবরণ দেখুন",
+        "edit": "{title} সম্পাদনা করুন",
+        "delete": "{title} মুছুন"
+      }
+    },
+    "detail": {
+      "title": "চাকরির শূন্যপদের বিবরণ",
+      "description": "পদের বিবরণ এবং নিয়োগ ফানেল দেখুন।",
+      "loading": "চাকরির শূন্যপদের বিবরণ লোড হচ্ছে",
+      "notFoundTitle": "চাকরির শূন্যপদ পাওয়া যায়নি",
+      "notFoundDescription": "এই চাকরির শূন্যপদ সরানো হয়েছে বা আর উপলব্ধ নেই।",
+      "errorTitle": "চাকরির শূন্যপদের বিবরণ লোড করা যায়নি",
+      "detailsTitle": "পদের বিবরণ",
+      "funnelTitle": "নিয়োগ ফানেল",
+      "funnelDescription": "নিয়োগের ধাপগুলোতে আবেদনকারীদের বণ্টন।",
+      "funnelSummary": "{vacancies}টির মধ্যে {applicants} জন আবেদনকারী, {hired} জন নিয়োগপ্রাপ্ত এবং {openVacancies}টি শূন্যপদ খোলা আছে।",
+      "funnelEmptyTitle": "এখনও কোনো আবেদনকারী নেই",
+      "funnelEmptyDescription": "আবেদনকারী যোগ হলে এখানে ধাপভিত্তিক সংখ্যা দেখা যাবে।",
+      "funnelErrorTitle": "নিয়োগ ফানেল লোড করা যায়নি",
+      "funnelStageColumn": "ধাপ",
+      "funnelApplicantsColumn": "আবেদনকারী",
+      "funnelCaption": "ধাপ অনুযায়ী নিয়োগ ফানেল",
+      "fields": {
+        "department": "বিভাগ",
+        "designation": "পদবি",
+        "location": "অবস্থান",
+        "employmentType": "কর্মসংস্থানের ধরন",
+        "status": "অবস্থা",
+        "salaryRange": "বেতন পরিসীমা",
+        "closingDate": "আবেদনের শেষ তারিখ",
+        "openedBy": "খুলেছেন",
+        "createdAt": "তৈরি হয়েছে",
+        "updatedAt": "আপডেট হয়েছে",
+        "description": "বর্ণনা",
+        "requirements": "যোগ্যতা"
+      },
+      "stats": {
+        "vacancies": "শূন্যপদ",
+        "applicants": "আবেদনকারী",
+        "hired": "নিয়োগপ্রাপ্ত",
+        "openVacancies": "খোলা শূন্যপদ"
+      }
+    },
+    "form": {
+      "createTitle": "চাকরির শূন্যপদ তৈরি করুন",
+      "createDescription": "নতুন শূন্যপদের জন্য পদের বিবরণ, পারিশ্রমিক ও নিয়োগ সেটিংস দিন।",
+      "editTitle": "চাকরির শূন্যপদ সম্পাদনা করুন",
+      "editDescription": "{title}-এর বিবরণ আপডেট করুন।",
+      "sectionRole": "পদের বিবরণ",
+      "sectionCompensation": "পারিশ্রমিক ও শূন্যপদ",
+      "sectionPublishing": "প্রকাশনা",
+      "titleLabel": "চাকরির শিরোনাম",
+      "titlePlaceholder": "যেমন সিনিয়র ব্যাকএন্ড ইঞ্জিনিয়ার",
+      "departmentLabel": "বিভাগ",
+      "departmentUnset": "কোনো বিভাগ নেই",
+      "designationLabel": "পদবি",
+      "designationUnset": "কোনো পদবি নেই",
+      "locationLabel": "অবস্থান",
+      "locationPlaceholder": "যেমন রিমোট, ঢাকা",
+      "employmentTypeLabel": "কর্মসংস্থানের ধরন",
+      "descriptionLabel": "বর্ণনা",
+      "descriptionPlaceholder": "ভূমিকা, দায়িত্ব ও দল বর্ণনা করুন।",
+      "requirementsLabel": "যোগ্যতা",
+      "requirementsPlaceholder": "ঐচ্ছিক যোগ্যতা বা অভিজ্ঞতার শর্তাবলি",
+      "salaryMinLabel": "সর্বনিম্ন বেতন",
+      "salaryMaxLabel": "সর্বোচ্চ বেতন",
+      "salaryPlaceholder": "যেমন 60000",
+      "salaryHint": "{currency}-এ পরিমাণ দিন। প্রতিটি মানের সর্বোচ্চ {max}; নির্ধারিত না থাকলে খালি রাখুন।",
+      "currencyLabel": "মুদ্রা",
+      "currencyHint": "তিন অক্ষরের ISO মুদ্রা কোড, যেমন USD।",
+      "vacanciesLabel": "শূন্যপদ",
+      "vacanciesHint": "{min} থেকে {max}-এর মধ্যে পদের সংখ্যা।",
+      "statusLabel": "অবস্থা",
+      "closingDateLabel": "আবেদনের শেষ তারিখ",
+      "closingDateHint": "ঐচ্ছিক। এই তারিখে আবেদন বন্ধ হবে।",
+      "submitCreate": "চাকরির শূন্যপদ তৈরি করুন",
+      "submitEdit": "পরিবর্তন সংরক্ষণ করুন",
+      "saving": "সংরক্ষণ হচ্ছে…",
+      "created": "চাকরির শূন্যপদ তৈরি হয়েছে",
+      "updated": "চাকরির শূন্যপদ আপডেট হয়েছে",
+      "saveErrorTitle": "চাকরির শূন্যপদ সংরক্ষণ করা যায়নি",
+      "lookupError": "বিভাগ ও পদবির তালিকা লোড করা যায়নি। আপনি তবুও শূন্যপদের বিবরণ দিতে পারেন এবং পরে আবার চেষ্টা করতে পারেন।"
+    },
+    "validation": {
+      "titleRequired": "চাকরির শিরোনাম আবশ্যক",
+      "titleTooShort": "চাকরির শিরোনাম কমপক্ষে {min} অক্ষরের হতে হবে",
+      "titleTooLong": "চাকরির শিরোনাম {max} অক্ষরের বেশি হতে পারবে না",
+      "descriptionRequired": "বর্ণনা আবশ্যক",
+      "descriptionTooLong": "বর্ণনা {max} অক্ষরের বেশি হতে পারবে না",
+      "locationTooLong": "অবস্থান {max} অক্ষরের বেশি হতে পারবে না",
+      "requirementsTooLong": "যোগ্যতা {max} অক্ষরের বেশি হতে পারবে না",
+      "employmentTypeInvalid": "একটি বৈধ কর্মসংস্থানের ধরন নির্বাচন করুন",
+      "statusInvalid": "একটি বৈধ চাকরির অবস্থা নির্বাচন করুন",
+      "salaryInvalid": "{max} পর্যন্ত একটি বৈধ বেতন দিন",
+      "salaryRangeInvalid": "সর্বোচ্চ বেতন সর্বনিম্ন বেতনের চেয়ে কম হতে পারবে না",
+      "currencyRequired": "মুদ্রা আবশ্যক",
+      "currencyInvalid": "তিন অক্ষরের ISO মুদ্রা কোড দিন",
+      "vacanciesRequired": "শূন্যপদ আবশ্যক",
+      "vacanciesInvalid": "শূন্যপদ {min} থেকে {max}-এর মধ্যে পূর্ণসংখ্যা হতে হবে",
+      "closingDateInvalid": "একটি বৈধ শেষ তারিখ দিন"
+    },
+    "delete": {
+      "title": "{title} মুছবেন?",
+      "description": "এটি চাকরির শূন্যপদ {title} স্থায়ীভাবে মুছে ফেলবে। আবেদনকারী থাকা শূন্যপদ মুছে ফেলা যাবে না।",
+      "confirm": "চাকরির শূন্যপদ মুছুন",
+      "working": "মুছে ফেলা হচ্ছে…",
+      "deleted": "চাকরির শূন্যপদ মুছে ফেলা হয়েছে",
+      "conflictTitle": "শূন্যপদটি মুছে ফেলা যায়নি"
+    },
+    "errors": {
+      "network": "সার্ভারে পৌঁছানো যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+      "generic": "কিছু একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+      "jobInUse": "এই চাকরির শূন্যপদটি মোছা যাবে না কারণ {count} জন আবেদনকারী এখনও এটি উল্লেখ করছেন।",
+      "codes": {
+        "JOB_OPENING_NOT_FOUND": "চাকরির শূন্যপদ পাওয়া যায়নি। পৃষ্ঠা রিফ্রেশ করে আবার চেষ্টা করুন।",
+        "JOB_OPENING_IN_USE": "আবেদনকারীরা উল্লেখ থাকায় এই চাকরির শূন্যপদটি মোছা যাবে না।",
+        "DEPARTMENT_NOT_FOUND": "নির্বাচিত বিভাগ পাওয়া যায়নি।",
+        "DESIGNATION_NOT_FOUND": "নির্বাচিত পদবি পাওয়া যায়নি।",
+        "VALIDATION_ERROR": "হাইলাইট করা ক্ষেত্রগুলো যাচাই করে আবার চেষ্টা করুন।",
+        "FORBIDDEN": "এই কাজটি করার অনুমতি আপনার নেই।",
+        "FEATURE_NOT_AVAILABLE": "এই বৈশিষ্ট্যটি আপনার বর্তমান প্ল্যানে নেই।",
+        "UNAUTHORIZED": "আপনার সেশন শেষ হয়েছে। আবার সাইন ইন করুন।"
       }
     }
   }

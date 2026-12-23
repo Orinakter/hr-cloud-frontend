@@ -105,6 +105,10 @@
         "description": "पेरोल रन बनाएं और प्रबंधित करें, पेरोल प्रोसेस या भुगतान करें, और पे-स्लिप व पेरोल विश्लेषण देखें।",
         "detailTitle": "पेरोल रन विवरण",
         "detailDescription": "पेरोल रन के कुल, पे-स्लिप और जीवनचक्र क्रियाएं देखें।"
+      },
+      "recruitment": {
+        "title": "भर्ती",
+        "description": "नौकरी के रिक्त पद प्रबंधित करें, रिक्तियों को ट्रैक करें और भर्ती फ़नल देखें।"
       }
     }
   },
@@ -3296,6 +3300,218 @@
         "deductions": "कटौती",
         "net": "नेट",
         "employees": "कर्मचारी"
+      }
+    }
+  },
+  "recruitment": {
+    "header": {
+      "eyebrow": "प्रतिभा अधिग्रहण",
+      "title": "नौकरी के रिक्त पद",
+      "description": "खुले पद प्रकाशित और प्रबंधित करें, रिक्तियों को ट्रैक करें और प्रत्येक नौकरी के लिए भर्ती फ़नल देखें।"
+    },
+    "loading": "नौकरी के रिक्त पद लोड हो रहे हैं",
+    "access": {
+      "title": "भर्ती पहुँच आवश्यक है",
+      "description": "इस संगठन में नौकरी के रिक्त पद देखने के लिए आपको भर्ती पढ़ने की अनुमति चाहिए।",
+      "action": "डैशबोर्ड पर जाएँ",
+      "featureTitle": "भर्ती के लिए भर्ती मॉड्यूल आवश्यक है",
+      "featureDescription": "भर्ती शामिल करने के लिए अपना प्लान अपग्रेड करें और अपने संगठन के लिए नौकरी के रिक्त पद प्रबंधित करें।",
+      "featureAction": "प्लान देखें"
+    },
+    "placeholders": {
+      "notSet": "सेट नहीं है",
+      "notSpecified": "निर्दिष्ट नहीं है"
+    },
+    "statuses": {
+      "open": "खुला",
+      "closed": "बंद",
+      "onHold": "रुका हुआ"
+    },
+    "employmentTypes": {
+      "fullTime": "पूर्णकालिक",
+      "partTime": "अंशकालिक",
+      "contract": "अनुबंध",
+      "intern": "इंटर्नशिप"
+    },
+    "stages": {
+      "applied": "आवेदन किया",
+      "screening": "स्क्रीनिंग",
+      "interview": "साक्षात्कार",
+      "offer": "ऑफ़र",
+      "hired": "नियुक्त",
+      "rejected": "अस्वीकृत"
+    },
+    "salaryRange": {
+      "range": "{min} – {max}",
+      "from": "{min} से",
+      "to": "{max} तक"
+    },
+    "jobs": {
+      "searchLabel": "नौकरी के रिक्त पद खोजें",
+      "searchPlaceholder": "शीर्षक या स्थान से खोजें",
+      "filtersLabel": "नौकरी के रिक्त पद फ़िल्टर",
+      "departmentLabel": "विभाग",
+      "allDepartments": "सभी विभाग",
+      "designationLabel": "पदनाम",
+      "allDesignations": "सभी पदनाम",
+      "statusLabel": "स्थिति",
+      "allStatuses": "सभी स्थितियाँ",
+      "employmentTypeLabel": "रोज़गार प्रकार",
+      "allEmploymentTypes": "सभी रोज़गार प्रकार",
+      "sortByLabel": "क्रमबद्ध करें",
+      "sortOrderLabel": "क्रम दिशा",
+      "sort": {
+        "createdAt": "बनाने की तिथि",
+        "title": "नौकरी का शीर्षक",
+        "closingDate": "आवेदन की अंतिम तिथि",
+        "status": "स्थिति"
+      },
+      "order": {
+        "ascending": "आरोही",
+        "descending": "अवरोही"
+      },
+      "clearFilters": "फ़िल्टर हटाएँ",
+      "add": "नौकरी का रिक्त पद जोड़ें",
+      "caption": "इस संगठन में नौकरी के रिक्त पद",
+      "errorTitle": "नौकरी के रिक्त पद लोड नहीं हो सके",
+      "emptyTitle": "अभी कोई नौकरी का रिक्त पद नहीं",
+      "emptyDescription": "आवेदक जमा करना शुरू करने के लिए अपना पहला नौकरी का रिक्त पद बनाएँ।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई रिक्त पद मेल नहीं खाता",
+      "noMatchesDescription": "अलग खोजें या फ़िल्टर हटाएँ।",
+      "columns": {
+        "title": "नौकरी का शीर्षक",
+        "department": "विभाग",
+        "employmentType": "रोज़गार प्रकार",
+        "status": "स्थिति",
+        "vacancies": "रिक्तियाँ",
+        "applicants": "आवेदक",
+        "closingDate": "आवेदन की अंतिम तिथि",
+        "salary": "वेतन सीमा",
+        "actions": "क्रियाएँ"
+      },
+      "rowActions": {
+        "view": "{title} का विवरण देखें",
+        "edit": "{title} संपादित करें",
+        "delete": "{title} हटाएँ"
+      }
+    },
+    "detail": {
+      "title": "नौकरी के रिक्त पद का विवरण",
+      "description": "पद का विवरण और भर्ती फ़नल देखें।",
+      "loading": "नौकरी के रिक्त पद का विवरण लोड हो रहा है",
+      "notFoundTitle": "नौकरी का रिक्त पद नहीं मिला",
+      "notFoundDescription": "यह नौकरी का रिक्त पद हटा दिया गया है या अब उपलब्ध नहीं है।",
+      "errorTitle": "नौकरी के रिक्त पद का विवरण लोड नहीं हो सका",
+      "detailsTitle": "पद विवरण",
+      "funnelTitle": "भर्ती फ़नल",
+      "funnelDescription": "भर्ती चरणों में आवेदकों का वितरण।",
+      "funnelSummary": "{vacancies} में से {applicants} आवेदक, {hired} नियुक्त और {openVacancies} रिक्तियाँ खुली हैं।",
+      "funnelEmptyTitle": "अभी कोई आवेदक नहीं",
+      "funnelEmptyDescription": "आवेदक जोड़े जाने पर चरणवार संख्याएँ यहाँ दिखेंगी।",
+      "funnelErrorTitle": "भर्ती फ़नल लोड नहीं हो सका",
+      "funnelStageColumn": "चरण",
+      "funnelApplicantsColumn": "आवेदक",
+      "funnelCaption": "चरण के अनुसार भर्ती फ़नल",
+      "fields": {
+        "department": "विभाग",
+        "designation": "पदनाम",
+        "location": "स्थान",
+        "employmentType": "रोज़गार प्रकार",
+        "status": "स्थिति",
+        "salaryRange": "वेतन सीमा",
+        "closingDate": "आवेदन की अंतिम तिथि",
+        "openedBy": "खोलने वाला",
+        "createdAt": "बनाया गया",
+        "updatedAt": "अपडेट किया गया",
+        "description": "विवरण",
+        "requirements": "आवश्यकताएँ"
+      },
+      "stats": {
+        "vacancies": "रिक्तियाँ",
+        "applicants": "आवेदक",
+        "hired": "नियुक्त",
+        "openVacancies": "खुली रिक्तियाँ"
+      }
+    },
+    "form": {
+      "createTitle": "नौकरी का रिक्त पद बनाएँ",
+      "createDescription": "नए रिक्त पद के लिए भूमिका विवरण, पारिश्रमिक और भर्ती सेटिंग्स दें।",
+      "editTitle": "नौकरी का रिक्त पद संपादित करें",
+      "editDescription": "{title} का विवरण अपडेट करें।",
+      "sectionRole": "पद विवरण",
+      "sectionCompensation": "पारिश्रमिक और रिक्ति",
+      "sectionPublishing": "प्रकाशन",
+      "titleLabel": "नौकरी का शीर्षक",
+      "titlePlaceholder": "जैसे वरिष्ठ बैकएंड इंजीनियर",
+      "departmentLabel": "विभाग",
+      "departmentUnset": "कोई विभाग नहीं",
+      "designationLabel": "पदनाम",
+      "designationUnset": "कोई पदनाम नहीं",
+      "locationLabel": "स्थान",
+      "locationPlaceholder": "जैसे रिमोट, दिल्ली",
+      "employmentTypeLabel": "रोज़गार प्रकार",
+      "descriptionLabel": "विवरण",
+      "descriptionPlaceholder": "भूमिका, ज़िम्मेदारियाँ और टीम का वर्णन करें।",
+      "requirementsLabel": "आवश्यकताएँ",
+      "requirementsPlaceholder": "वैकल्पिक योग्यता या अनुभव आवश्यकताएँ",
+      "salaryMinLabel": "न्यूनतम वेतन",
+      "salaryMaxLabel": "अधिकतम वेतन",
+      "salaryPlaceholder": "जैसे 60000",
+      "salaryHint": "{currency} में राशि दर्ज करें। प्रत्येक मान अधिकतम {max}; परिभाषित न हो तो खाली छोड़ें।",
+      "currencyLabel": "मुद्रा",
+      "currencyHint": "तीन अक्षरों का ISO मुद्रा कोड, जैसे USD।",
+      "vacanciesLabel": "रिक्तियाँ",
+      "vacanciesHint": "{min} से {max} के बीच पदों की संख्या।",
+      "statusLabel": "स्थिति",
+      "closingDateLabel": "आवेदन की अंतिम तिथि",
+      "closingDateHint": "वैकल्पिक। इस तिथि पर आवेदन बंद होंगे।",
+      "submitCreate": "नौकरी का रिक्त पद बनाएँ",
+      "submitEdit": "परिवर्तन सहेजें",
+      "saving": "सहेजा जा रहा है…",
+      "created": "नौकरी का रिक्त पद बनाया गया",
+      "updated": "नौकरी का रिक्त पद अपडेट किया गया",
+      "saveErrorTitle": "नौकरी का रिक्त पद सहेजा नहीं जा सका",
+      "lookupError": "विभाग और पदनाम सूचियाँ लोड नहीं हो सकीं। आप फिर भी रिक्त पद का विवरण दर्ज कर सकते हैं और बाद में पुनः प्रयास कर सकते हैं।"
+    },
+    "validation": {
+      "titleRequired": "नौकरी का शीर्षक आवश्यक है",
+      "titleTooShort": "नौकरी का शीर्षक कम से कम {min} अक्षरों का होना चाहिए",
+      "titleTooLong": "नौकरी का शीर्षक {max} अक्षरों से अधिक नहीं हो सकता",
+      "descriptionRequired": "विवरण आवश्यक है",
+      "descriptionTooLong": "विवरण {max} अक्षरों से अधिक नहीं हो सकता",
+      "locationTooLong": "स्थान {max} अक्षरों से अधिक नहीं हो सकता",
+      "requirementsTooLong": "आवश्यकताएँ {max} अक्षरों से अधिक नहीं हो सकतीं",
+      "employmentTypeInvalid": "मान्य रोज़गार प्रकार चुनें",
+      "statusInvalid": "मान्य नौकरी स्थिति चुनें",
+      "salaryInvalid": "{max} तक मान्य वेतन दर्ज करें",
+      "salaryRangeInvalid": "अधिकतम वेतन न्यूनतम वेतन से कम नहीं हो सकता",
+      "currencyRequired": "मुद्रा आवश्यक है",
+      "currencyInvalid": "तीन अक्षरों का ISO मुद्रा कोड दर्ज करें",
+      "vacanciesRequired": "रिक्तियाँ आवश्यक हैं",
+      "vacanciesInvalid": "रिक्तियाँ {min} से {max} के बीच पूर्ण संख्या होनी चाहिए",
+      "closingDateInvalid": "मान्य अंतिम तिथि दर्ज करें"
+    },
+    "delete": {
+      "title": "{title} हटाएँ?",
+      "description": "इससे नौकरी का रिक्त पद {title} स्थायी रूप से हट जाएगा। आवेदक वाले रिक्त पद हटाए नहीं जा सकते।",
+      "confirm": "नौकरी का रिक्त पद हटाएँ",
+      "working": "हटाया जा रहा है…",
+      "deleted": "नौकरी का रिक्त पद हटाया गया",
+      "conflictTitle": "रिक्त पद हटाया नहीं जा सका"
+    },
+    "errors": {
+      "network": "सर्वर से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें और फिर प्रयास करें।",
+      "generic": "कुछ गलत हो गया। कृपया फिर प्रयास करें।",
+      "jobInUse": "यह नौकरी का रिक्त पद हटाया नहीं जा सकता क्योंकि {count} आवेदक अभी भी इसे संदर्भित करते हैं।",
+      "codes": {
+        "JOB_OPENING_NOT_FOUND": "नौकरी का रिक्त पद नहीं मिला। पृष्ठ रीफ़्रेश करके फिर प्रयास करें।",
+        "JOB_OPENING_IN_USE": "आवेदक इसका संदर्भ लेते हैं, इसलिए नौकरी का रिक्त पद हटाया नहीं जा सकता।",
+        "DEPARTMENT_NOT_FOUND": "चयनित विभाग नहीं मिला।",
+        "DESIGNATION_NOT_FOUND": "चयनित पदनाम नहीं मिला।",
+        "VALIDATION_ERROR": "कृपया हाइलाइट किए गए फ़ील्ड जाँचें और फिर प्रयास करें।",
+        "FORBIDDEN": "आपको यह कार्रवाई करने की अनुमति नहीं है।",
+        "FEATURE_NOT_AVAILABLE": "यह सुविधा आपके वर्तमान प्लान में उपलब्ध नहीं है।",
+        "UNAUTHORIZED": "आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।"
       }
     }
   }

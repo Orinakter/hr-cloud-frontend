@@ -86,8 +86,11 @@ export const queryKeys = {
     myPayslips: (params: unknown) => ["payroll", "payslips", "me", params] as const,
   },
   recruitment: {
-    jobs: (params: unknown) => ["recruitment", "jobs", params] as const,
+    jobsAll: ["recruitment", "jobs"] as const,
+    jobs: (params: unknown) => ["recruitment", "jobs", "list", params] as const,
+    job: (id: string) => ["recruitment", "jobs", "detail", id] as const,
     funnel: (jobId: string) => ["recruitment", "jobs", jobId, "funnel"] as const,
+    applicantsAll: ["recruitment", "applicants"] as const,
     applicants: (params: unknown) => ["recruitment", "applicants", params] as const,
   },
   performance: {
@@ -116,6 +119,7 @@ export const queryKeys = {
     leave: (params: unknown) => ["analytics", "advanced", "leave", params] as const,
     payrollAll: ["analytics", "advanced", "payroll"] as const,
     payroll: (params: unknown) => ["analytics", "advanced", "payroll", params] as const,
+    recruitmentAll: ["analytics", "advanced", "recruitment"] as const,
     recruitment: (params: unknown) => ["analytics", "advanced", "recruitment", params] as const,
     performance: (params: unknown) => ["analytics", "advanced", "performance", params] as const,
   },

@@ -24,7 +24,7 @@ export interface JobOpeningListQuery {
   designationId?: string;
   status?: JobStatus;
   employmentType?: EmploymentType;
-  sortBy?: "title" | "closingDate" | "createdAt" | "updatedAt";
+  sortBy?: "createdAt" | "title" | "closingDate" | "status";
   sortOrder?: SortOrder;
 }
 

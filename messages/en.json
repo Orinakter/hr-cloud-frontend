@@ -105,6 +105,10 @@
         "description": "Create and manage payroll runs, process or pay payroll, and review payslips and payroll analytics.",
         "detailTitle": "Payroll run details",
         "detailDescription": "Review payroll run totals, payslips and lifecycle actions."
+      },
+      "recruitment": {
+        "title": "Recruitment",
+        "description": "Manage job openings, track vacancies and review hiring funnels."
       }
     }
   },
@@ -3296,6 +3300,218 @@
         "deductions": "Deductions",
         "net": "Net",
         "employees": "Employees"
+      }
+    }
+  },
+  "recruitment": {
+    "header": {
+      "eyebrow": "Talent Acquisition",
+      "title": "Job openings",
+      "description": "Publish and manage open roles, track vacancies and review the hiring funnel for each job."
+    },
+    "loading": "Loading job openings",
+    "access": {
+      "title": "Recruitment access required",
+      "description": "You need recruitment read permission to view job openings in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Recruitment requires the Recruitment module",
+      "featureDescription": "Upgrade your plan to include recruitment and manage job openings for your organization.",
+      "featureAction": "View plans"
+    },
+    "placeholders": {
+      "notSet": "Not set",
+      "notSpecified": "Not specified"
+    },
+    "statuses": {
+      "open": "Open",
+      "closed": "Closed",
+      "onHold": "On hold"
+    },
+    "employmentTypes": {
+      "fullTime": "Full time",
+      "partTime": "Part time",
+      "contract": "Contract",
+      "intern": "Internship"
+    },
+    "stages": {
+      "applied": "Applied",
+      "screening": "Screening",
+      "interview": "Interview",
+      "offer": "Offer",
+      "hired": "Hired",
+      "rejected": "Rejected"
+    },
+    "salaryRange": {
+      "range": "{min} – {max}",
+      "from": "From {min}",
+      "to": "Up to {max}"
+    },
+    "jobs": {
+      "searchLabel": "Search job openings",
+      "searchPlaceholder": "Search by title or location",
+      "filtersLabel": "Job opening filters",
+      "departmentLabel": "Department",
+      "allDepartments": "All departments",
+      "designationLabel": "Designation",
+      "allDesignations": "All designations",
+      "statusLabel": "Status",
+      "allStatuses": "All statuses",
+      "employmentTypeLabel": "Employment type",
+      "allEmploymentTypes": "All employment types",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "createdAt": "Created date",
+        "title": "Job title",
+        "closingDate": "Closing date",
+        "status": "Status"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "clearFilters": "Clear filters",
+      "add": "Add job opening",
+      "caption": "Job openings in this organization",
+      "errorTitle": "We couldn't load job openings",
+      "emptyTitle": "No job openings yet",
+      "emptyDescription": "Create your first job opening to start collecting applicants.",
+      "noMatchesTitle": "No job openings match your filters",
+      "noMatchesDescription": "Try a different search or clear your filters.",
+      "columns": {
+        "title": "Job title",
+        "department": "Department",
+        "employmentType": "Employment type",
+        "status": "Status",
+        "vacancies": "Vacancies",
+        "applicants": "Applicants",
+        "closingDate": "Closing date",
+        "salary": "Salary range",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View details for {title}",
+        "edit": "Edit {title}",
+        "delete": "Delete {title}"
+      }
+    },
+    "detail": {
+      "title": "Job opening details",
+      "description": "Review role details and the hiring funnel.",
+      "loading": "Loading job opening details",
+      "notFoundTitle": "Job opening not found",
+      "notFoundDescription": "This job opening may have been removed or is no longer available.",
+      "errorTitle": "We couldn't load job opening details",
+      "detailsTitle": "Role details",
+      "funnelTitle": "Hiring funnel",
+      "funnelDescription": "Applicant distribution across hiring stages.",
+      "funnelSummary": "{applicants} applicants, {hired} hired, {openVacancies} open vacancies out of {vacancies}.",
+      "funnelEmptyTitle": "No applicants yet",
+      "funnelEmptyDescription": "Stage counts will appear here once applicants are added.",
+      "funnelErrorTitle": "We couldn't load the hiring funnel",
+      "funnelStageColumn": "Stage",
+      "funnelApplicantsColumn": "Applicants",
+      "funnelCaption": "Hiring funnel by stage",
+      "fields": {
+        "department": "Department",
+        "designation": "Designation",
+        "location": "Location",
+        "employmentType": "Employment type",
+        "status": "Status",
+        "salaryRange": "Salary range",
+        "closingDate": "Closing date",
+        "openedBy": "Opened by",
+        "createdAt": "Created",
+        "updatedAt": "Updated",
+        "description": "Description",
+        "requirements": "Requirements"
+      },
+      "stats": {
+        "vacancies": "Vacancies",
+        "applicants": "Applicants",
+        "hired": "Hired",
+        "openVacancies": "Open vacancies"
+      }
+    },
+    "form": {
+      "createTitle": "Create job opening",
+      "createDescription": "Share role details, compensation and hiring settings for a new opening.",
+      "editTitle": "Edit job opening",
+      "editDescription": "Update details for {title}.",
+      "sectionRole": "Role details",
+      "sectionCompensation": "Compensation & vacancy",
+      "sectionPublishing": "Publishing",
+      "titleLabel": "Job title",
+      "titlePlaceholder": "e.g. Senior Backend Engineer",
+      "departmentLabel": "Department",
+      "departmentUnset": "No department",
+      "designationLabel": "Designation",
+      "designationUnset": "No designation",
+      "locationLabel": "Location",
+      "locationPlaceholder": "e.g. Remote, Dhaka",
+      "employmentTypeLabel": "Employment type",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Describe the role, responsibilities and team.",
+      "requirementsLabel": "Requirements",
+      "requirementsPlaceholder": "Optional qualifications or experience requirements",
+      "salaryMinLabel": "Minimum salary",
+      "salaryMaxLabel": "Maximum salary",
+      "salaryPlaceholder": "e.g. 60000",
+      "salaryHint": "Enter amounts in {currency}. Up to {max} per value; leave blank if not defined.",
+      "currencyLabel": "Currency",
+      "currencyHint": "Three-letter ISO currency code, e.g. USD.",
+      "vacanciesLabel": "Vacancies",
+      "vacanciesHint": "Number of openings between {min} and {max}.",
+      "statusLabel": "Status",
+      "closingDateLabel": "Closing date",
+      "closingDateHint": "Optional. Applications close on this date.",
+      "submitCreate": "Create job opening",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Job opening created",
+      "updated": "Job opening updated",
+      "saveErrorTitle": "We couldn't save the job opening",
+      "lookupError": "The department and designation lists could not be loaded. You can still enter the job opening details and retry later."
+    },
+    "validation": {
+      "titleRequired": "Job title is required",
+      "titleTooShort": "Job title must be at least {min} characters",
+      "titleTooLong": "Job title must be {max} characters or fewer",
+      "descriptionRequired": "Description is required",
+      "descriptionTooLong": "Description must be {max} characters or fewer",
+      "locationTooLong": "Location must be {max} characters or fewer",
+      "requirementsTooLong": "Requirements must be {max} characters or fewer",
+      "employmentTypeInvalid": "Select a valid employment type",
+      "statusInvalid": "Select a valid job status",
+      "salaryInvalid": "Enter a valid salary up to {max}",
+      "salaryRangeInvalid": "Maximum salary cannot be lower than minimum salary",
+      "currencyRequired": "Currency is required",
+      "currencyInvalid": "Enter a three-letter ISO currency code",
+      "vacanciesRequired": "Vacancies is required",
+      "vacanciesInvalid": "Vacancies must be a whole number between {min} and {max}",
+      "closingDateInvalid": "Enter a valid closing date"
+    },
+    "delete": {
+      "title": "Delete {title}?",
+      "description": "This permanently deletes the job opening {title}. Job openings with applicants cannot be deleted.",
+      "confirm": "Delete job opening",
+      "working": "Deleting…",
+      "deleted": "Job opening deleted",
+      "conflictTitle": "We couldn't delete the job opening"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "jobInUse": "This job opening cannot be deleted because {count} applicant(s) still reference it.",
+      "codes": {
+        "JOB_OPENING_NOT_FOUND": "The job opening could not be found. Refresh the page and try again.",
+        "JOB_OPENING_IN_USE": "This job opening cannot be deleted while applicants reference it.",
+        "DEPARTMENT_NOT_FOUND": "The selected department could not be found.",
+        "DESIGNATION_NOT_FOUND": "The selected designation could not be found.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
       }
     }
   }
