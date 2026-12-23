@@ -129,6 +129,10 @@
       "documents": {
         "title": "Documents",
         "description": "Manage employee documents, applicant files and organization records with secure uploads and signed downloads."
+      },
+      "workflows": {
+        "title": "Approval workflows",
+        "description": "Create and manage ordered approval steps for leave requests."
       }
     }
   },
@@ -4587,6 +4591,140 @@
     },
     "placeholders": {
       "notSet": "Not set"
+    }
+  },
+  "workflows": {
+    "header": {
+      "eyebrow": "Approvals",
+      "title": "Approval workflows",
+      "description": "Build ordered approval steps for leave requests and control which workflows are active for your organization."
+    },
+    "loading": "Loading approval workflows",
+    "access": {
+      "title": "Workflow access required",
+      "description": "You need workflow read permission to view approval workflows in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Workflows require the Workflow module",
+      "featureDescription": "Upgrade your plan to include approval workflows and configure review steps for your organization.",
+      "featureAction": "View plans"
+    },
+    "directory": {
+      "searchLabel": "Search workflows",
+      "searchPlaceholder": "Search workflows by name",
+      "filtersLabel": "Workflow filters",
+      "statusLabel": "Active status",
+      "statusAll": "All workflows",
+      "statusActive": "Active",
+      "statusInactive": "Inactive",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "name": "Workflow name",
+        "createdAt": "Created date",
+        "updatedAt": "Last updated"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "clearFilters": "Clear filters",
+      "add": "Add workflow",
+      "caption": "Approval workflows in this organization",
+      "errorTitle": "We couldn't load approval workflows",
+      "emptyTitle": "No workflows yet",
+      "emptyDescription": "Create your first approval workflow to define how leave requests are reviewed.",
+      "noMatchesTitle": "No workflows match your filters",
+      "noMatchesDescription": "Try a different search or clear your filters.",
+      "noSteps": "No approval steps",
+      "stepWithName": "{role} · {name}",
+      "columns": {
+        "name": "Workflow",
+        "steps": "Approval steps",
+        "module": "Module",
+        "status": "Status",
+        "updated": "Last updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "edit": "Edit {name}",
+        "delete": "Delete {name}"
+      }
+    },
+    "roles": {
+      "DEPARTMENT_MANAGER": "Department manager",
+      "HR_MANAGER": "HR manager",
+      "COMPANY_ADMIN": "Company admin"
+    },
+    "modules": {
+      "LEAVE": "Leave"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "form": {
+      "createTitle": "Create approval workflow",
+      "createDescription": "Define a name and the ordered approval steps for leave requests.",
+      "editTitle": "Edit approval workflow",
+      "editDescription": "Update the approval steps and availability for {name}.",
+      "nameLabel": "Workflow name",
+      "namePlaceholder": "e.g. Standard leave approval",
+      "nameHint": "{min}–{max} characters. Workflow names must be unique in your organization.",
+      "moduleLabel": "Module",
+      "moduleHint": "Approval workflows currently apply to leave requests.",
+      "stepsTitle": "Approval steps",
+      "stepsDescription": "Add between 1 and {max} steps in the order they should be reviewed.",
+      "stepLabel": "Step {index}",
+      "roleLabel": "Approver role",
+      "roleLabelForStep": "Approver role for step {index}",
+      "stepNameLabel": "Step {index} name (optional)",
+      "stepNamePlaceholder": "e.g. Team lead review",
+      "stepNameHint": "Optional label to distinguish this step.",
+      "addStep": "Add step",
+      "removeStep": "Remove step {index}",
+      "moveUp": "Move step {index} up",
+      "moveDown": "Move step {index} down",
+      "maxStepsReached": "You can add up to {max} approval steps.",
+      "isActiveLabel": "Active workflow",
+      "isActiveHint": "Inactive workflows stay in the list but are not offered when leave requests are submitted.",
+      "submitCreate": "Create workflow",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Workflow created",
+      "updated": "Workflow updated",
+      "saveErrorTitle": "We couldn't save the workflow",
+      "validation": {
+        "nameRequired": "Workflow name is required.",
+        "nameTooShort": "Workflow name must be at least {min} characters.",
+        "nameTooLong": "Workflow name must be {max} characters or fewer.",
+        "stepsRequired": "Add at least one approval step.",
+        "stepsTooMany": "A workflow can have at most {max} approval steps.",
+        "stepRoleInvalid": "Choose a valid approver role.",
+        "stepNameTooLong": "Step name must be {max} characters or fewer."
+      }
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "description": "This permanently deletes the workflow {name}. Workflows referenced by leave requests cannot be deleted.",
+      "confirm": "Delete workflow",
+      "working": "Deleting…",
+      "deleted": "Workflow deleted",
+      "conflictTitle": "We couldn't delete the workflow"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "workflowInUse": "This workflow cannot be deleted because {count} leave request(s) still reference it.",
+      "codes": {
+        "WORKFLOW_NAME_TAKEN": "An approval workflow with this name already exists.",
+        "WORKFLOW_IN_USE": "This workflow cannot be deleted while leave requests reference it.",
+        "WORKFLOW_NOT_FOUND": "The approval workflow could not be found. Refresh the page and try again.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+        "AUTH_REQUIRED": "Your session has expired. Please sign in again."
+      }
     }
   }
 }

@@ -67,7 +67,9 @@ export const queryKeys = {
     myBalances: (year: number | undefined) => ["leave", "balances", "me", year ?? "current"] as const,
   },
   workflows: {
+    all: ["workflows"] as const,
     list: (params: unknown) => ["workflows", "list", params] as const,
+    detail: (id: string) => ["workflows", "detail", id] as const,
   },
   payroll: {
     summaryAll: ["payroll", "summary"] as const,
