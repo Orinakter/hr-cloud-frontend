@@ -58,8 +58,11 @@ export const queryKeys = {
   leave: {
     typesAll: ["leave", "types"] as const,
     types: (params: unknown) => ["leave", "types", params] as const,
+    requestsAll: ["leave", "requests"] as const,
+    request: (id: string) => ["leave", "request", id] as const,
     requests: (params: unknown) => ["leave", "requests", params] as const,
     myRequests: (params: unknown) => ["leave", "requests", "me", params] as const,
+    balancesAll: ["leave", "balances"] as const,
     balances: (params: unknown) => ["leave", "balances", params] as const,
     myBalances: (year: number | undefined) => ["leave", "balances", "me", year ?? "current"] as const,
   },

@@ -79,6 +79,22 @@ describe("navigation visibility", () => {
     expect(withFeature).toContain("leaveTypes");
   });
 
+  it("gates leave and leave balance navigation on the leave feature", () => {
+    const withoutFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.LEAVE_READ, PERMISSIONS.LEAVE_BALANCE_MANAGE],
+      features: [],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withoutFeature).not.toContain("leave");
+    expect(withoutFeature).not.toContain("leaveBalances");
+
+    const withFeature = getVisibleNavGroups({
+      permissions: [PERMISSIONS.LEAVE_READ, PERMISSIONS.LEAVE_BALANCE_MANAGE],
+      features: ["leave"],
+    }).flatMap((group) => group.items.map((item) => item.key));
+    expect(withFeature).toContain("leave");
+    expect(withFeature).toContain("leaveBalances");
+  });
+
   it("reveals feature-gated items when the plan includes the feature", () => {
     const visible = getVisibleNavGroups({
       permissions: [PERMISSIONS.PAYROLL_READ],

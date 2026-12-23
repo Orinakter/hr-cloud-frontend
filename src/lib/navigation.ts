@@ -135,6 +135,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         href: "/leave",
         icon: CalendarDays,
         permissions: [PERMISSIONS.LEAVE_READ, PERMISSIONS.LEAVE_SELF, PERMISSIONS.LEAVE_APPLY],
+        feature: "leave",
       },
       {
         key: "leaveTypes",
@@ -148,6 +149,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         href: "/leave/balances",
         icon: Receipt,
         permissions: [PERMISSIONS.LEAVE_BALANCE_MANAGE],
+        feature: "leave",
       },
     ],
   },

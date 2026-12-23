@@ -92,7 +92,7 @@ export interface MyLeaveRequestsQuery {
   limit?: number;
   status?: LeaveRequestStatus;
   leaveTypeId?: string;
-  sortBy?: "createdAt" | "startDate" | "endDate" | "status";
+  sortBy?: "createdAt" | "startDate" | "updatedAt";
   sortOrder?: SortOrder;
 }
 

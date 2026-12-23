@@ -87,6 +87,10 @@
       "leaveTypes": {
         "title": "Leave types",
         "description": "Configure leave types, default annual entitlements, paid status, approval requirements and active policies for your organization."
+      },
+      "leave": {
+        "title": "Leave",
+        "description": "Apply for leave, track requests and balances, and review team leave requests."
       }
     }
   },
@@ -2446,6 +2450,224 @@
         "LEAVE_TYPE_NAME_TAKEN": "A leave type with this name already exists.",
         "LEAVE_TYPE_IN_USE": "This leave type cannot be deleted while leave requests reference it.",
         "LEAVE_TYPE_NOT_FOUND": "The leave type could not be found. Refresh the page and try again.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    }
+  },
+  "leave": {
+    "header": {
+      "eyebrow": "Time & Leave",
+      "title": "Leave",
+      "description": "Apply for time off, track your requests and balances, and review leave requests for your team."
+    },
+    "loading": "Loading leave",
+    "access": {
+      "title": "Leave access required",
+      "description": "You need leave permissions to view leave requests in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Leave management requires the Leave module",
+      "featureDescription": "Upgrade your plan to include leave management and manage leave requests and balances for your organization.",
+      "featureAction": "View plans"
+    },
+    "tabs": {
+      "label": "Leave sections",
+      "myLeave": "My leave",
+      "teamRequests": "Team requests"
+    },
+    "my": {
+      "title": "My leave",
+      "description": "Check your balances, apply for time off and follow the status of your requests.",
+      "listTitle": "My leave requests",
+      "listDescription": "Requests you have submitted, newest first.",
+      "apply": "Apply for leave",
+      "caption": "My leave requests",
+      "loading": "Loading your leave requests",
+      "emptyTitle": "No leave requests yet",
+      "emptyDescription": "When you apply for leave, your requests will appear here.",
+      "noMatchesTitle": "No leave requests match your filters",
+      "noMatchesDescription": "Try adjusting your filters or clear them to see all your requests."
+    },
+    "team": {
+      "title": "Team requests",
+      "description": "Review pending requests and inspect leave history within your role scope.",
+      "caption": "Leave requests",
+      "loading": "Loading leave requests",
+      "emptyTitle": "No leave requests found",
+      "emptyDescription": "Leave requests from employees will appear here once they apply.",
+      "noMatchesTitle": "No leave requests match your filters",
+      "noMatchesDescription": "Try adjusting the status, leave type, employee or date range filters.",
+      "applyFilters": "Apply filters"
+    },
+    "filters": {
+      "label": "Leave request filters",
+      "statusLabel": "Status",
+      "statusAll": "All statuses",
+      "leaveTypeLabel": "Leave type",
+      "leaveTypeAll": "All leave types",
+      "employeeLabel": "Employee",
+      "employeePlaceholder": "Search employees",
+      "fromLabel": "From date",
+      "toLabel": "To date",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "clear": "Clear filters",
+      "dateRangeInvalid": "End date must be on or after the start date",
+      "employeeAll": "All employees"
+    },
+    "sort": {
+      "createdAt": "Submitted date",
+      "startDate": "Start date",
+      "updatedAt": "Last updated"
+    },
+    "order": {
+      "asc": "Ascending",
+      "desc": "Descending"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "columns": {
+      "employee": "Employee",
+      "leaveType": "Leave type",
+      "dates": "Dates",
+      "days": "Days",
+      "status": "Status",
+      "submitted": "Submitted",
+      "actions": "Actions",
+      "range": "{start} to {end}",
+      "daysValue": "{days} days"
+    },
+    "rowActions": {
+      "view": "View leave request for {name}",
+      "cancel": "Cancel leave request for {name}"
+    },
+    "balances": {
+      "title": "Leave balances",
+      "description": "Your available leave entitlement for the selected year.",
+      "yearLabel": "Year",
+      "loading": "Loading leave balances",
+      "errorTitle": "We couldn't load your leave balances",
+      "emptyTitle": "No leave balances for {year}",
+      "emptyDescription": "Leave balances will appear here once they are allocated for this year.",
+      "typeYear": "{code} · {year}",
+      "daysValue": "{days} days",
+      "progressLabel": "{name} balance usage",
+      "usedPercent": "{percent}% used",
+      "allocated": "Allocated",
+      "used": "Used",
+      "remaining": "Remaining"
+    },
+    "apply": {
+      "title": "Apply for leave",
+      "description": "Choose a leave type and dates. Balances and working days are checked by the server.",
+      "leaveTypeLabel": "Leave type",
+      "leaveTypePlaceholder": "Select a leave type",
+      "startDateLabel": "Start date",
+      "endDateLabel": "End date",
+      "reasonLabel": "Reason",
+      "reasonPlaceholder": "Optional context for your approver",
+      "reasonHint": "Up to {max} characters.",
+      "submit": "Submit request",
+      "submitting": "Submitting…",
+      "success": "Leave request submitted",
+      "errorTitle": "We couldn't submit the leave request",
+      "noTypes": "No active leave types are available for requests. Contact your HR administrator.",
+      "validation": {
+        "leaveTypeRequired": "Leave type is required",
+        "startDateRequired": "Start date is required",
+        "endDateRequired": "End date is required",
+        "reasonTooLong": "Reason must be {max} characters or fewer",
+        "endBeforeStart": "End date must be on or after the start date",
+        "multiYear": "Leave requests must start and end in the same calendar year",
+        "rangeTooLong": "Leave requests cannot exceed {max} days"
+      }
+    },
+    "detail": {
+      "title": "Leave request",
+      "description": "Request details, approval workflow and review actions.",
+      "loading": "Loading leave request",
+      "errorTitle": "We couldn't load the leave request",
+      "fields": {
+        "employee": "Employee",
+        "employeeCode": "Employee code",
+        "department": "Department",
+        "leaveType": "Leave type",
+        "dates": "Dates",
+        "totalDays": "Total days",
+        "status": "Status",
+        "submitted": "Submitted",
+        "reason": "Reason",
+        "reviewedBy": "Reviewed by",
+        "reviewedAt": "Reviewed at",
+        "reviewNote": "Review note",
+        "noDepartment": "No department",
+        "noReason": "No reason provided",
+        "daysValue": "{days} days"
+      },
+      "workflow": {
+        "title": "Approval workflow",
+        "description": "Steps required before this request is approved.",
+        "step": "Step {number}",
+        "inactive": "Inactive workflow",
+        "noneTitle": "No approval workflow",
+        "noneDescription": "This request does not use a configured approval workflow.",
+        "stepState": {
+          "approved": "Approved",
+          "current": "Awaiting review",
+          "rejected": "Rejected",
+          "upcoming": "Upcoming"
+        }
+      },
+      "workflowRole": {
+        "DEPARTMENT_MANAGER": "Department manager",
+        "HR_MANAGER": "HR manager",
+        "COMPANY_ADMIN": "Company admin"
+      },
+      "review": {
+        "title": "Review request",
+        "description": "Approve or reject this pending leave request. Add an optional note for the audit trail.",
+        "noteLabel": "Review note",
+        "notePlaceholder": "Optional note for the employee or audit log",
+        "noteHint": "Up to {max} characters.",
+        "noteTooLong": "Review note must be {max} characters or fewer",
+        "approve": "Approve",
+        "reject": "Reject",
+        "approving": "Approving…",
+        "rejecting": "Rejecting…",
+        "approved": "Leave request approved",
+        "rejected": "Leave request rejected",
+        "errorTitle": "We couldn't update the leave request"
+      }
+    },
+    "cancel": {
+      "title": "Cancel leave request?",
+      "description": "This cancels {name}'s {type} request from {start} to {end} ({days} days). Approved leave releases the reserved balance.",
+      "confirm": "Cancel request",
+      "working": "Cancelling…",
+      "success": "Leave request cancelled",
+      "errorTitle": "We couldn't cancel the leave request"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "balanceInsufficient": "Insufficient leave balance: {available} day(s) available but {requested} day(s) requested.",
+      "codes": {
+        "LEAVE_BALANCE_NOT_FOUND": "You don't have a leave balance allocated for this leave type and year. Contact your HR administrator.",
+        "LEAVE_BALANCE_INSUFFICIENT": "You don't have enough leave balance for this request.",
+        "LEAVE_OVERLAP": "This date range overlaps another pending or approved leave request.",
+        "LEAVE_INVALID_DATE_RANGE": "The leave date range is invalid. Check the start and end dates.",
+        "LEAVE_NO_WORKING_DAYS": "The selected date range contains no working days.",
+        "LEAVE_REQUEST_NOT_PENDING": "Only pending leave requests can be reviewed.",
+        "LEAVE_REQUEST_NOT_CANCELABLE": "Only pending or approved leave requests can be cancelled.",
+        "LEAVE_REQUEST_NOT_FOUND": "The leave request could not be found. Refresh the page and try again.",
+        "LEAVE_STEP_NOT_AUTHORIZED": "You aren't authorized to review this workflow step.",
+        "EMPLOYEE_PROFILE_REQUIRED": "An employee profile is required before you can apply for leave.",
         "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
