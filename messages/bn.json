@@ -109,6 +109,10 @@
       "recruitment": {
         "title": "নিয়োগ",
         "description": "চাকরির শূন্যপদ পরিচালনা করুন, শূন্যপদ ট্র্যাক করুন এবং নিয়োগ ফানেল দেখুন।"
+      },
+      "applicants": {
+        "title": "আবেদনকারী",
+        "description": "চাকরির শূন্যপদে প্রার্থীদের আবেদন ট্র্যাক করুন, নিয়োগ ধাপ পরিচালনা করুন এবং নিয়োগ পাইপলাইন পর্যবেক্ষণ করুন।"
       }
     }
   },
@@ -3511,8 +3515,177 @@
         "VALIDATION_ERROR": "হাইলাইট করা ক্ষেত্রগুলো যাচাই করে আবার চেষ্টা করুন।",
         "FORBIDDEN": "এই কাজটি করার অনুমতি আপনার নেই।",
         "FEATURE_NOT_AVAILABLE": "এই বৈশিষ্ট্যটি আপনার বর্তমান প্ল্যানে নেই।",
-        "UNAUTHORIZED": "আপনার সেশন শেষ হয়েছে। আবার সাইন ইন করুন।"
+        "UNAUTHORIZED": "আপনার সেশন শেষ হয়েছে। আবার সাইন ইন করুন।",
+        "APPLICANT_NOT_FOUND": "আবেদনকারী পাওয়া যায়নি। পৃষ্ঠা রিফ্রেশ করে আবার চেষ্টা করুন।",
+        "APPLICANT_EMAIL_TAKEN": "এই চাকরির শূন্যপদে এই ইমেইল দিয়ে একজন আবেদনকারী ইতিমধ্যে আছে।",
+        "APPLICANT_INVALID_STAGE_TRANSITION": "আবেদনকারীর বর্তমান ধাপ থেকে এই পরিবর্তন অনুমোদিত নয়।",
+        "APPLICANT_HAS_DOCUMENTS": "সংযুক্ত নথি থাকায় এই আবেদনকারীকে মুছে ফেলা যায় না।",
+        "JOB_OPENING_CLOSED": "বন্ধ চাকরির শূন্যপদে আবেদনকারী যোগ করা যায় না।"
+      },
+      "applicantHasDocuments": "এই আবেদনকারীকে মুছে ফেলা যায় না কারণ {count}টি নথি এখনো সংযুক্ত আছে।",
+      "invalidStageTransition": "আবেদনকারীকে {from} থেকে {to}-এ নেওয়া যায় না।"
+    },
+    "applicantsHeader": {
+      "eyebrow": "প্রতিভা সংগ্রহ",
+      "title": "আবেদনকারী",
+      "description": "প্রতিটি নিয়োগ ধাপে প্রার্থীদের ট্র্যাক করুন, তাদের অগ্রগতি হালনাগাদ করুন এবং পদভিত্তিক পাইপলাইন এগিয়ে নিন।"
+    },
+    "applicantAccessDescription": "এই সংস্থার আবেদনকারী দেখতে আপনার নিয়োগ পড়ার অনুমতি প্রয়োজন।",
+    "applicants": {
+      "loading": "আবেদনকারী লোড হচ্ছে",
+      "searchLabel": "আবেদনকারী খুঁজুন",
+      "searchPlaceholder": "নাম, ইমেইল বা ফোন দিয়ে খুঁজুন",
+      "filtersLabel": "আবেদনকারী ফিল্টার",
+      "jobOpeningLabel": "চাকরির শূন্যপদ",
+      "allJobOpenings": "সব চাকরির শূন্যপদ",
+      "stageLabel": "ধাপ",
+      "allStages": "সব ধাপ",
+      "sourceLabel": "উৎস",
+      "sourcePlaceholder": "যেমন LinkedIn",
+      "sortByLabel": "সাজান",
+      "sortOrderLabel": "ক্রম",
+      "sort": {
+        "createdAt": "তৈরির তারিখ",
+        "appliedAt": "আবেদনের তারিখ",
+        "rating": "রেটিং",
+        "stage": "ধাপ"
+      },
+      "order": {
+        "ascending": "ঊর্ধ্বক্রম",
+        "descending": "নিম্নক্রম"
+      },
+      "clearFilters": "ফিল্টার মুছুন",
+      "add": "আবেদনকারী যোগ করুন",
+      "caption": "এই সংস্থার আবেদনকারী",
+      "errorTitle": "আবেদনকারী লোড করা যায়নি",
+      "emptyTitle": "এখনো কোনো আবেদনকারী নেই",
+      "emptyDescription": "নিয়োগ পাইপলাইন ট্র্যাক শুরু করতে আপনার প্রথম আবেদনকারী যোগ করুন।",
+      "noMatchesTitle": "আপনার ফিল্টারের সাথে কোনো আবেদনকারী মেলে না",
+      "noMatchesDescription": "অন্য কিছু খুঁজুন অথবা ফিল্টার মুছুন।",
+      "columns": {
+        "candidate": "প্রার্থী",
+        "jobOpening": "চাকরির শূন্যপদ",
+        "stage": "ধাপ",
+        "source": "উৎস",
+        "rating": "রেটিং",
+        "appliedAt": "আবেদনের তারিখ",
+        "actions": "কার্যক্রম"
+      },
+      "rowActions": {
+        "view": "{name}-এর বিস্তারিত দেখুন",
+        "edit": "{name} সম্পাদনা করুন",
+        "delete": "{name} মুছুন",
+        "stage": "{name}-এর ধাপ পরিবর্তন করুন"
+      },
+      "ratingValue": "{max}-এর মধ্যে {rating}",
+      "ratingUnrated": "রেটিং নেই",
+      "pipeline": {
+        "title": "নিয়োগ পাইপলাইন",
+        "description": "বর্তমান ফিল্টারে ধাপভিত্তিক আবেদনকারী। তালিকা ফিল্টার করতে একটি ধাপ নির্বাচন করুন।",
+        "loading": "পাইপলাইনের গণনা লোড হচ্ছে",
+        "errorTitle": "পাইপলাইনের গণনা লোড করা যায়নি",
+        "retry": "গণনা আবার চেষ্টা করুন",
+        "filterStage": "{stage} দিয়ে ফিল্টার ({count})",
+        "clearStage": "{stage} ফিল্টার মুছুন",
+        "countLabel": "{count} জন আবেদনকারী"
       }
+    },
+    "applicantDetail": {
+      "title": "আবেদনকারীর বিস্তারিত",
+      "description": "প্রার্থীর তথ্য ও নিয়োগের অগ্রগতি দেখুন।",
+      "loading": "আবেদনকারীর বিস্তারিত লোড হচ্ছে",
+      "notFoundTitle": "আবেদনকারী পাওয়া যায়নি",
+      "notFoundDescription": "এই আবেদনকারী হয়তো সরানো হয়েছে বা আর উপলব্ধ নেই।",
+      "errorTitle": "আবেদনকারীর বিস্তারিত লোড করা যায়নি",
+      "detailsTitle": "প্রার্থীর তথ্য",
+      "notesTitle": "নোট",
+      "fields": {
+        "jobOpening": "চাকরির শূন্যপদ",
+        "department": "বিভাগ",
+        "email": "ইমেইল",
+        "phone": "ফোন",
+        "stage": "ধাপ",
+        "source": "উৎস",
+        "rating": "রেটিং",
+        "appliedAt": "আবেদনের তারিখ",
+        "hiredAt": "নিয়োগের তারিখ",
+        "createdAt": "তৈরি",
+        "updatedAt": "হালনাগাদ"
+      }
+    },
+    "applicantForm": {
+      "createTitle": "আবেদনকারী যোগ করুন",
+      "createDescription": "একটি চাকরির শূন্যপদে প্রার্থী যোগ করুন এবং তাদের যোগাযোগের তথ্য লিখুন।",
+      "editTitle": "আবেদনকারী সম্পাদনা করুন",
+      "editDescription": "{name}-এর তথ্য হালনাগাদ করুন।",
+      "sectionCandidate": "প্রার্থীর তথ্য",
+      "sectionApplication": "আবেদন",
+      "jobOpeningLabel": "চাকরির শূন্যপদ",
+      "jobOpeningUnset": "একটি চাকরির শূন্যপদ নির্বাচন করুন",
+      "jobOpeningHint": "বন্ধ চাকরির শূন্যপদে নতুন আবেদনকারী যোগ করা যায় না।",
+      "firstNameLabel": "নামের প্রথম অংশ",
+      "firstNamePlaceholder": "যেমন ডায়ানা",
+      "lastNameLabel": "নামের শেষ অংশ",
+      "lastNamePlaceholder": "যেমন প্রিন্স",
+      "emailLabel": "ইমেইল",
+      "emailPlaceholder": "যেমন diana@example.com",
+      "phoneLabel": "ফোন",
+      "phonePlaceholder": "যেমন +1-555-0120",
+      "sourceLabel": "উৎস",
+      "sourcePlaceholder": "যেমন LinkedIn",
+      "ratingLabel": "রেটিং",
+      "ratingUnset": "রেটিং নেই",
+      "notesLabel": "নোট",
+      "notesPlaceholder": "ঐচ্ছিক স্ক্রিনিং নোট বা প্রাসঙ্গিক তথ্য",
+      "appliedAtLabel": "আবেদনের তারিখ",
+      "appliedAtHint": "ঐচ্ছিক। খালি রাখলে বর্তমান সময় ব্যবহার হবে।",
+      "submitCreate": "আবেদনকারী যোগ করুন",
+      "submitEdit": "পরিবর্তন সংরক্ষণ করুন",
+      "saving": "সংরক্ষণ হচ্ছে…",
+      "created": "আবেদনকারী যোগ হয়েছে",
+      "updated": "আবেদনকারী হালনাগাদ হয়েছে",
+      "saveErrorTitle": "আবেদনকারী সংরক্ষণ করা যায়নি",
+      "lookupError": "চাকরির শূন্যপদ তালিকা লোড করা যায়নি। আপনি আবেদনকারীর তথ্য লিখতে পারবেন, তবে আবেদনকারী যোগ করতে একটি চাকরির শূন্যপদ নির্বাচন করতে হবে।"
+    },
+    "applicantValidation": {
+      "jobRequired": "চাকরির শূন্যপদ প্রয়োজন",
+      "firstNameRequired": "নামের প্রথম অংশ প্রয়োজন",
+      "firstNameTooLong": "নামের প্রথম অংশ {max} অক্ষরের বেশি হতে পারবে না",
+      "lastNameRequired": "নামের শেষ অংশ প্রয়োজন",
+      "lastNameTooLong": "নামের শেষ অংশ {max} অক্ষরের বেশি হতে পারবে না",
+      "emailRequired": "ইমেইল প্রয়োজন",
+      "emailInvalid": "সঠিক ইমেইল ঠিকানা দিন",
+      "emailTooLong": "ইমেইল {max} অক্ষরের বেশি হতে পারবে না",
+      "phoneTooLong": "ফোন {max} অক্ষরের বেশি হতে পারবে না",
+      "sourceTooLong": "উৎস {max} অক্ষরের বেশি হতে পারবে না",
+      "ratingInvalid": "রেটিং {min} থেকে {max}-এর মধ্যে পূর্ণসংখ্যা হতে হবে",
+      "notesTooLong": "নোট {max} অক্ষরের বেশি হতে পারবে না",
+      "appliedAtInvalid": "সঠিক আবেদনের তারিখ ও সময় দিন"
+    },
+    "applicantStage": {
+      "title": "ধাপ পরিবর্তন",
+      "description": "{name}-কে পরবর্তী নিয়োগ ধাপে নিন।",
+      "currentLabel": "বর্তমান ধাপ",
+      "nextLabel": "নতুন ধাপ",
+      "selectStage": "একটি ধাপ নির্বাচন করুন",
+      "stageRequired": "একটি নতুন ধাপ নির্বাচন করুন",
+      "noteLabel": "নোট",
+      "notePlaceholder": "এই ধাপ পরিবর্তনের ঐচ্ছিক নোট",
+      "noteHint": "ঐচ্ছিক। আবেদনকারীর নোটে যুক্ত হবে (সর্বোচ্চ {max} অক্ষর)।",
+      "submit": "ধাপ পরিবর্তন",
+      "moving": "পরিবর্তন হচ্ছে…",
+      "updated": "আবেদনকারীর ধাপ হালনাগাদ হয়েছে",
+      "errorTitle": "আবেদনকারীর ধাপ পরিবর্তন করা যায়নি",
+      "terminalTitle": "আর কোনো ধাপ নেই",
+      "terminalDescription": "{stage} ধাপের আবেদনকারীরা আর অন্য ধাপে যেতে পারবেন না।"
+    },
+    "applicantDelete": {
+      "title": "{name} মুছবেন?",
+      "description": "এটি স্থায়ীভাবে আবেদনকারী {name}-কে মুছে ফেলবে। সংযুক্ত নথি থাকা আবেদনকারীদের মুছে ফেলা যায় না।",
+      "confirm": "আবেদনকারী মুছুন",
+      "working": "মুছে ফেলা হচ্ছে…",
+      "deleted": "আবেদনকারী মুছে ফেলা হয়েছে",
+      "conflictTitle": "আবেদনকারী মুছে ফেলা যায়নি"
     }
   }
 }

@@ -109,6 +109,10 @@
       "recruitment": {
         "title": "Recruitment",
         "description": "Manage job openings, track vacancies and review hiring funnels."
+      },
+      "applicants": {
+        "title": "Applicants",
+        "description": "Track candidate applications for job openings, manage hiring stages and review the recruitment pipeline."
       }
     }
   },
@@ -3511,8 +3515,177 @@
         "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
-        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+        "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+        "APPLICANT_NOT_FOUND": "The applicant could not be found. Refresh the page and try again.",
+        "APPLICANT_EMAIL_TAKEN": "An applicant with this email already exists for this job opening.",
+        "APPLICANT_INVALID_STAGE_TRANSITION": "This stage change is not allowed from the applicant's current stage.",
+        "APPLICANT_HAS_DOCUMENTS": "This applicant cannot be deleted while documents are attached.",
+        "JOB_OPENING_CLOSED": "Applicants cannot be added to a closed job opening."
+      },
+      "applicantHasDocuments": "This applicant cannot be deleted because {count} document(s) are still attached.",
+      "invalidStageTransition": "Cannot move applicant from {from} to {to}."
+    },
+    "applicantsHeader": {
+      "eyebrow": "Talent Acquisition",
+      "title": "Applicants",
+      "description": "Track candidates across every hiring stage, update their progress and keep role pipelines moving."
+    },
+    "applicantAccessDescription": "You need recruitment read permission to view applicants in this organization.",
+    "applicants": {
+      "loading": "Loading applicants",
+      "searchLabel": "Search applicants",
+      "searchPlaceholder": "Search by name, email or phone",
+      "filtersLabel": "Applicant filters",
+      "jobOpeningLabel": "Job opening",
+      "allJobOpenings": "All job openings",
+      "stageLabel": "Stage",
+      "allStages": "All stages",
+      "sourceLabel": "Source",
+      "sourcePlaceholder": "e.g. LinkedIn",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "createdAt": "Created date",
+        "appliedAt": "Applied date",
+        "rating": "Rating",
+        "stage": "Stage"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "clearFilters": "Clear filters",
+      "add": "Add applicant",
+      "caption": "Applicants in this organization",
+      "errorTitle": "We couldn't load applicants",
+      "emptyTitle": "No applicants yet",
+      "emptyDescription": "Add your first applicant to start tracking your hiring pipeline.",
+      "noMatchesTitle": "No applicants match your filters",
+      "noMatchesDescription": "Try a different search or clear your filters.",
+      "columns": {
+        "candidate": "Candidate",
+        "jobOpening": "Job opening",
+        "stage": "Stage",
+        "source": "Source",
+        "rating": "Rating",
+        "appliedAt": "Applied on",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View details for {name}",
+        "edit": "Edit {name}",
+        "delete": "Delete {name}",
+        "stage": "Change stage for {name}"
+      },
+      "ratingValue": "{rating} out of {max}",
+      "ratingUnrated": "Unrated",
+      "pipeline": {
+        "title": "Hiring pipeline",
+        "description": "Applicants across stages for the current filters. Select a stage to filter the list.",
+        "loading": "Loading pipeline counts",
+        "errorTitle": "Pipeline counts could not be loaded",
+        "retry": "Retry counts",
+        "filterStage": "Filter by {stage} ({count})",
+        "clearStage": "Clear {stage} filter",
+        "countLabel": "{count} applicants"
       }
+    },
+    "applicantDetail": {
+      "title": "Applicant details",
+      "description": "Review candidate information and hiring progress.",
+      "loading": "Loading applicant details",
+      "notFoundTitle": "Applicant not found",
+      "notFoundDescription": "This applicant may have been removed or is no longer available.",
+      "errorTitle": "We couldn't load applicant details",
+      "detailsTitle": "Candidate details",
+      "notesTitle": "Notes",
+      "fields": {
+        "jobOpening": "Job opening",
+        "department": "Department",
+        "email": "Email",
+        "phone": "Phone",
+        "stage": "Stage",
+        "source": "Source",
+        "rating": "Rating",
+        "appliedAt": "Applied on",
+        "hiredAt": "Hired on",
+        "createdAt": "Created",
+        "updatedAt": "Updated"
+      }
+    },
+    "applicantForm": {
+      "createTitle": "Add applicant",
+      "createDescription": "Add a candidate to a job opening and capture their contact details.",
+      "editTitle": "Edit applicant",
+      "editDescription": "Update details for {name}.",
+      "sectionCandidate": "Candidate details",
+      "sectionApplication": "Application",
+      "jobOpeningLabel": "Job opening",
+      "jobOpeningUnset": "Select a job opening",
+      "jobOpeningHint": "Closed job openings cannot receive new applicants.",
+      "firstNameLabel": "First name",
+      "firstNamePlaceholder": "e.g. Diana",
+      "lastNameLabel": "Last name",
+      "lastNamePlaceholder": "e.g. Prince",
+      "emailLabel": "Email",
+      "emailPlaceholder": "e.g. diana@example.com",
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "e.g. +1-555-0120",
+      "sourceLabel": "Source",
+      "sourcePlaceholder": "e.g. LinkedIn",
+      "ratingLabel": "Rating",
+      "ratingUnset": "No rating",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "Optional screening notes or relevant background",
+      "appliedAtLabel": "Applied date",
+      "appliedAtHint": "Optional. Leave blank to use the current time.",
+      "submitCreate": "Add applicant",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Applicant added",
+      "updated": "Applicant updated",
+      "saveErrorTitle": "We couldn't save the applicant",
+      "lookupError": "The job opening list could not be loaded. You can still enter applicant details, but you need to select a job opening to add an applicant."
+    },
+    "applicantValidation": {
+      "jobRequired": "Job opening is required",
+      "firstNameRequired": "First name is required",
+      "firstNameTooLong": "First name must be {max} characters or fewer",
+      "lastNameRequired": "Last name is required",
+      "lastNameTooLong": "Last name must be {max} characters or fewer",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "emailTooLong": "Email must be {max} characters or fewer",
+      "phoneTooLong": "Phone must be {max} characters or fewer",
+      "sourceTooLong": "Source must be {max} characters or fewer",
+      "ratingInvalid": "Rating must be a whole number from {min} to {max}",
+      "notesTooLong": "Notes must be {max} characters or fewer",
+      "appliedAtInvalid": "Enter a valid applied date and time"
+    },
+    "applicantStage": {
+      "title": "Change stage",
+      "description": "Move {name} to the next hiring stage.",
+      "currentLabel": "Current stage",
+      "nextLabel": "New stage",
+      "selectStage": "Select a stage",
+      "stageRequired": "Select a new stage",
+      "noteLabel": "Note",
+      "notePlaceholder": "Optional note about this stage change",
+      "noteHint": "Optional. Appended to the applicant's notes (up to {max} characters).",
+      "submit": "Change stage",
+      "moving": "Moving…",
+      "updated": "Applicant stage updated",
+      "errorTitle": "We couldn't change the applicant stage",
+      "terminalTitle": "No further stages",
+      "terminalDescription": "Applicants in the {stage} stage cannot move to another stage."
+    },
+    "applicantDelete": {
+      "title": "Delete {name}?",
+      "description": "This permanently deletes the applicant {name}. Applicants with attached documents cannot be deleted.",
+      "confirm": "Delete applicant",
+      "working": "Deleting…",
+      "deleted": "Applicant deleted",
+      "conflictTitle": "We couldn't delete the applicant"
     }
   }
 }

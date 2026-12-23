@@ -109,6 +109,10 @@
       "recruitment": {
         "title": "भर्ती",
         "description": "नौकरी के रिक्त पद प्रबंधित करें, रिक्तियों को ट्रैक करें और भर्ती फ़नल देखें।"
+      },
+      "applicants": {
+        "title": "आवेदक",
+        "description": "रिक्त पदों के लिए उम्मीदवार आवेदन ट्रैक करें, भर्ती चरण प्रबंधित करें और भर्ती पाइपलाइन देखें।"
       }
     }
   },
@@ -3511,8 +3515,177 @@
         "VALIDATION_ERROR": "कृपया हाइलाइट किए गए फ़ील्ड जाँचें और फिर प्रयास करें।",
         "FORBIDDEN": "आपको यह कार्रवाई करने की अनुमति नहीं है।",
         "FEATURE_NOT_AVAILABLE": "यह सुविधा आपके वर्तमान प्लान में उपलब्ध नहीं है।",
-        "UNAUTHORIZED": "आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।"
+        "UNAUTHORIZED": "आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।",
+        "APPLICANT_NOT_FOUND": "आवेदक नहीं मिला। पृष्ठ रीफ़्रेश करके फिर प्रयास करें।",
+        "APPLICANT_EMAIL_TAKEN": "इस रिक्त पद के लिए इस ईमेल वाला आवेदक पहले से मौजूद है।",
+        "APPLICANT_INVALID_STAGE_TRANSITION": "आवेदक के वर्तमान चरण से यह परिवर्तन अनुमत नहीं है।",
+        "APPLICANT_HAS_DOCUMENTS": "संलग्न दस्तावेज़ होने के कारण यह आवेदक हटाया नहीं जा सकता।",
+        "JOB_OPENING_CLOSED": "बंद रिक्त पद में आवेदक नहीं जोड़े जा सकते।"
+      },
+      "applicantHasDocuments": "यह आवेदक हटाया नहीं जा सकता क्योंकि {count} दस्तावेज़ अभी संलग्न हैं।",
+      "invalidStageTransition": "आवेदक को {from} से {to} में नहीं ले जाया जा सकता।"
+    },
+    "applicantsHeader": {
+      "eyebrow": "प्रतिभा अधिग्रहण",
+      "title": "आवेदक",
+      "description": "हर भर्ती चरण में उम्मीदवारों को ट्रैक करें, उनकी प्रगति अपडेट करें और भूमिका पाइपलाइन आगे बढ़ाएँ।"
+    },
+    "applicantAccessDescription": "इस संगठन में आवेदक देखने के लिए आपको भर्ती पढ़ने की अनुमति चाहिए।",
+    "applicants": {
+      "loading": "आवेदक लोड हो रहे हैं",
+      "searchLabel": "आवेदक खोजें",
+      "searchPlaceholder": "नाम, ईमेल या फ़ोन से खोजें",
+      "filtersLabel": "आवेदक फ़िल्टर",
+      "jobOpeningLabel": "रिक्त पद",
+      "allJobOpenings": "सभी रिक्त पद",
+      "stageLabel": "चरण",
+      "allStages": "सभी चरण",
+      "sourceLabel": "स्रोत",
+      "sourcePlaceholder": "जैसे LinkedIn",
+      "sortByLabel": "क्रमबद्ध करें",
+      "sortOrderLabel": "क्रम दिशा",
+      "sort": {
+        "createdAt": "बनाने की तिथि",
+        "appliedAt": "आवेदन तिथि",
+        "rating": "रेटिंग",
+        "stage": "चरण"
+      },
+      "order": {
+        "ascending": "आरोही",
+        "descending": "अवरोही"
+      },
+      "clearFilters": "फ़िल्टर हटाएँ",
+      "add": "आवेदक जोड़ें",
+      "caption": "इस संगठन के आवेदक",
+      "errorTitle": "आवेदक लोड नहीं हो सके",
+      "emptyTitle": "अभी कोई आवेदक नहीं है",
+      "emptyDescription": "भर्ती पाइपलाइन ट्रैक करना शुरू करने के लिए अपना पहला आवेदक जोड़ें।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई आवेदक मेल नहीं खाता",
+      "noMatchesDescription": "कोई दूसरा खोज आज़माएँ या फ़िल्टर हटाएँ।",
+      "columns": {
+        "candidate": "उम्मीदवार",
+        "jobOpening": "रिक्त पद",
+        "stage": "चरण",
+        "source": "स्रोत",
+        "rating": "रेटिंग",
+        "appliedAt": "आवेदन दिनांक",
+        "actions": "कार्रवाइयाँ"
+      },
+      "rowActions": {
+        "view": "{name} का विवरण देखें",
+        "edit": "{name} संपादित करें",
+        "delete": "{name} हटाएँ",
+        "stage": "{name} का चरण बदलें"
+      },
+      "ratingValue": "{max} में से {rating}",
+      "ratingUnrated": "रेटिंग नहीं",
+      "pipeline": {
+        "title": "भर्ती पाइपलाइन",
+        "description": "वर्तमान फ़िल्टर के लिए चरण-वार आवेदक। सूची फ़िल्टर करने के लिए चरण चुनें।",
+        "loading": "पाइपलाइन गिनती लोड हो रही है",
+        "errorTitle": "पाइपलाइन गिनती लोड नहीं हो सकी",
+        "retry": "गिनती फिर लोड करें",
+        "filterStage": "{stage} से फ़िल्टर करें ({count})",
+        "clearStage": "{stage} फ़िल्टर हटाएँ",
+        "countLabel": "{count} आवेदक"
       }
+    },
+    "applicantDetail": {
+      "title": "आवेदक विवरण",
+      "description": "उम्मीदवार की जानकारी और भर्ती प्रगति देखें।",
+      "loading": "आवेदक विवरण लोड हो रहा है",
+      "notFoundTitle": "आवेदक नहीं मिला",
+      "notFoundDescription": "यह आवेदक हटाया जा चुका है या अब उपलब्ध नहीं है।",
+      "errorTitle": "आवेदक विवरण लोड नहीं हो सका",
+      "detailsTitle": "उम्मीदवार विवरण",
+      "notesTitle": "नोट्स",
+      "fields": {
+        "jobOpening": "रिक्त पद",
+        "department": "विभाग",
+        "email": "ईमेल",
+        "phone": "फ़ोन",
+        "stage": "चरण",
+        "source": "स्रोत",
+        "rating": "रेटिंग",
+        "appliedAt": "आवेदन दिनांक",
+        "hiredAt": "नियुक्ति दिनांक",
+        "createdAt": "निर्मित",
+        "updatedAt": "अद्यतन"
+      }
+    },
+    "applicantForm": {
+      "createTitle": "आवेदक जोड़ें",
+      "createDescription": "किसी रिक्त पद में उम्मीदवार जोड़ें और उनकी संपर्क जानकारी दर्ज करें।",
+      "editTitle": "आवेदक संपादित करें",
+      "editDescription": "{name} का विवरण अपडेट करें।",
+      "sectionCandidate": "उम्मीदवार विवरण",
+      "sectionApplication": "आवेदन",
+      "jobOpeningLabel": "रिक्त पद",
+      "jobOpeningUnset": "रिक्त पद चुनें",
+      "jobOpeningHint": "बंद रिक्त पदों पर नए आवेदक नहीं जोड़े जा सकते।",
+      "firstNameLabel": "पहला नाम",
+      "firstNamePlaceholder": "जैसे Diana",
+      "lastNameLabel": "अंतिम नाम",
+      "lastNamePlaceholder": "जैसे Prince",
+      "emailLabel": "ईमेल",
+      "emailPlaceholder": "जैसे diana@example.com",
+      "phoneLabel": "फ़ोन",
+      "phonePlaceholder": "जैसे +1-555-0120",
+      "sourceLabel": "स्रोत",
+      "sourcePlaceholder": "जैसे LinkedIn",
+      "ratingLabel": "रेटिंग",
+      "ratingUnset": "रेटिंग नहीं",
+      "notesLabel": "नोट्स",
+      "notesPlaceholder": "वैकल्पिक स्क्रीनिंग नोट्स या प्रासंगिक पृष्ठभूमि",
+      "appliedAtLabel": "आवेदन दिनांक",
+      "appliedAtHint": "वैकल्पिक। खाली छोड़ने पर वर्तमान समय उपयोग होगा।",
+      "submitCreate": "आवेदक जोड़ें",
+      "submitEdit": "परिवर्तन सहेजें",
+      "saving": "सहेजा जा रहा है…",
+      "created": "आवेदक जोड़ा गया",
+      "updated": "आवेदक अपडेट किया गया",
+      "saveErrorTitle": "आवेदक सहेजा नहीं जा सका",
+      "lookupError": "रिक्त पदों की सूची लोड नहीं हो सकी। आप आवेदक का विवरण भर सकते हैं, लेकिन आवेदक जोड़ने के लिए रिक्त पद चुनना होगा।"
+    },
+    "applicantValidation": {
+      "jobRequired": "रिक्त पद आवश्यक है",
+      "firstNameRequired": "पहला नाम आवश्यक है",
+      "firstNameTooLong": "पहला नाम {max} अक्षरों से अधिक नहीं हो सकता",
+      "lastNameRequired": "अंतिम नाम आवश्यक है",
+      "lastNameTooLong": "अंतिम नाम {max} अक्षरों से अधिक नहीं हो सकता",
+      "emailRequired": "ईमेल आवश्यक है",
+      "emailInvalid": "मान्य ईमेल पता दर्ज करें",
+      "emailTooLong": "ईमेल {max} अक्षरों से अधिक नहीं हो सकता",
+      "phoneTooLong": "फ़ोन {max} अक्षरों से अधिक नहीं हो सकता",
+      "sourceTooLong": "स्रोत {max} अक्षरों से अधिक नहीं हो सकता",
+      "ratingInvalid": "रेटिंग {min} से {max} के बीच पूर्ण संख्या होनी चाहिए",
+      "notesTooLong": "नोट्स {max} अक्षरों से अधिक नहीं हो सकते",
+      "appliedAtInvalid": "मान्य आवेदन दिनांक और समय दर्ज करें"
+    },
+    "applicantStage": {
+      "title": "चरण बदलें",
+      "description": "{name} को अगले भर्ती चरण में ले जाएँ।",
+      "currentLabel": "वर्तमान चरण",
+      "nextLabel": "नया चरण",
+      "selectStage": "चरण चुनें",
+      "stageRequired": "नया चरण चुनें",
+      "noteLabel": "नोट",
+      "notePlaceholder": "इस चरण परिवर्तन के बारे में वैकल्पिक नोट",
+      "noteHint": "वैकल्पिक। आवेदक के नोट्स में जोड़ा जाएगा (अधिकतम {max} अक्षर)।",
+      "submit": "चरण बदलें",
+      "moving": "बदला जा रहा है…",
+      "updated": "आवेदक का चरण अपडेट हुआ",
+      "errorTitle": "आवेदक का चरण बदला नहीं जा सका",
+      "terminalTitle": "आगे कोई चरण नहीं",
+      "terminalDescription": "{stage} चरण के आवेदक किसी अन्य चरण में नहीं जा सकते।"
+    },
+    "applicantDelete": {
+      "title": "{name} को हटाएँ?",
+      "description": "यह आवेदक {name} को स्थायी रूप से हटा देगा। संलग्न दस्तावेज़ वाले आवेदकों को हटाया नहीं जा सकता।",
+      "confirm": "आवेदक हटाएँ",
+      "working": "हटाया जा रहा है…",
+      "deleted": "आवेदक हटा दिया गया",
+      "conflictTitle": "आवेदक हटाया नहीं जा सका"
     }
   }
 }

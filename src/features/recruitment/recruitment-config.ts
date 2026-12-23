@@ -1,4 +1,4 @@
-import type { JobOpeningListQuery } from "@/lib/api/recruitment";
+import type { ApplicantListQuery, JobOpeningListQuery } from "@/lib/api/recruitment";
 import type { DepartmentListQuery, DesignationListQuery } from "@/lib/api/departments";
 import type { EmploymentType, HiringStage, JobStatus } from "@/types/api";
 
@@ -42,6 +42,48 @@ export const JOB_OPENING_SORT_BY_VALUES = [
 
 export type JobOpeningSortBy = (typeof JOB_OPENING_SORT_BY_VALUES)[number];
 
+export const APPLICANT_SORT_BY_VALUES = [
+  "createdAt",
+  "appliedAt",
+  "rating",
+  "stage",
+] as const satisfies readonly NonNullable<ApplicantListQuery["sortBy"]>[];
+
+export type ApplicantSortBy = (typeof APPLICANT_SORT_BY_VALUES)[number];
+
+export const APPLICANT_STAGE_FILTER_VALUES = ["all", ...HIRING_STAGE_VALUES] as const;
+export type ApplicantStageFilter = (typeof APPLICANT_STAGE_FILTER_VALUES)[number];
+
+export const APPLICANT_NAME_MAX_LENGTH = 100;
+export const APPLICANT_EMAIL_MAX_LENGTH = 255;
+export const APPLICANT_PHONE_MAX_LENGTH = 40;
+export const APPLICANT_SOURCE_MAX_LENGTH = 100;
+export const APPLICANT_NOTES_MAX_LENGTH = 2000;
+export const APPLICANT_STAGE_NOTE_MAX_LENGTH = 1000;
+export const APPLICANT_RATING_MIN = 1;
+export const APPLICANT_RATING_MAX = 5;
+
+export const APPLICANT_STAGE_TRANSITIONS: Record<HiringStage, readonly HiringStage[]> = {
+  APPLIED: ["SCREENING", "REJECTED"],
+  SCREENING: ["INTERVIEW", "REJECTED"],
+  INTERVIEW: ["OFFER", "REJECTED"],
+  OFFER: ["HIRED", "REJECTED"],
+  HIRED: [],
+  REJECTED: [],
+};
+
+export const HIRING_STAGE_BADGE: Record<
+  HiringStage,
+  "info" | "default" | "teal" | "warning" | "success" | "danger"
+> = {
+  APPLIED: "info",
+  SCREENING: "default",
+  INTERVIEW: "teal",
+  OFFER: "warning",
+  HIRED: "success",
+  REJECTED: "danger",
+};
+
 export const JOB_TITLE_MIN_LENGTH = 2;
 export const JOB_TITLE_MAX_LENGTH = 150;
 export const JOB_DESCRIPTION_MAX_LENGTH = 5000;
@@ -79,6 +121,20 @@ export function isJobOpeningSortBy(value: string): value is JobOpeningSortBy {
   return (JOB_OPENING_SORT_BY_VALUES as readonly string[]).includes(value);
 }
 
+export function isApplicantSortBy(value: string): value is ApplicantSortBy {
+  return (APPLICANT_SORT_BY_VALUES as readonly string[]).includes(value);
+}
+
+export function isApplicantStageFilter(value: string): value is ApplicantStageFilter {
+  return (APPLICANT_STAGE_FILTER_VALUES as readonly string[]).includes(value);
+}
+
+export function getAllowedApplicantStageTransitions(
+  stage: HiringStage,
+): readonly HiringStage[] {
+  return APPLICANT_STAGE_TRANSITIONS[stage];
+}
+
 export const JOB_STATUS_KEYS: Record<JobStatus, string> = {
   OPEN: "statuses.open",
   CLOSED: "statuses.closed",
@@ -113,6 +169,20 @@ export const JOB_OPENING_SORT_KEYS: Record<JobOpeningSortBy, string> = {
   closingDate: "jobs.sort.closingDate",
   status: "jobs.sort.status",
 };
+
+export const APPLICANT_SORT_KEYS: Record<ApplicantSortBy, string> = {
+  createdAt: "applicants.sort.createdAt",
+  appliedAt: "applicants.sort.appliedAt",
+  rating: "applicants.sort.rating",
+  stage: "applicants.sort.stage",
+};
+
+export const JOB_OPENING_OPTIONS_QUERY = {
+  page: 1,
+  limit: RECRUITMENT_LOOKUP_PAGE_SIZE,
+  sortBy: "createdAt",
+  sortOrder: "desc",
+} as const satisfies JobOpeningListQuery;
 
 export const DEPARTMENT_OPTIONS_QUERY = {
   page: 1,

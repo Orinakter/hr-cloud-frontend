@@ -91,7 +91,8 @@ export const queryKeys = {
     job: (id: string) => ["recruitment", "jobs", "detail", id] as const,
     funnel: (jobId: string) => ["recruitment", "jobs", jobId, "funnel"] as const,
     applicantsAll: ["recruitment", "applicants"] as const,
-    applicants: (params: unknown) => ["recruitment", "applicants", params] as const,
+    applicants: (params: unknown) => ["recruitment", "applicants", "list", params] as const,
+    applicant: (id: string) => ["recruitment", "applicants", "detail", id] as const,
   },
   performance: {
     reviews: (params: unknown) => ["performance", "reviews", params] as const,

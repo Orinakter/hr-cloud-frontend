@@ -67,7 +67,7 @@ export interface ApplicantListQuery {
   stage?: HiringStage;
   source?: string;
   search?: string;
-  sortBy?: "firstName" | "lastName" | "appliedAt" | "rating" | "stage" | "createdAt";
+  sortBy?: "createdAt" | "appliedAt" | "rating" | "stage";
   sortOrder?: SortOrder;
 }
 
