@@ -117,6 +117,14 @@
       "performance": {
         "title": "Performance",
         "description": "Review performance cycles, manage draft reviews and track employee progress."
+      },
+      "goals": {
+        "title": "Goals",
+        "description": "Create, track and update employee performance goals with due dates and progress."
+      },
+      "feedback": {
+        "title": "Feedback",
+        "description": "Share and review performance praise, constructive feedback and general notes."
       }
     }
   },
@@ -3702,7 +3710,13 @@
     "tabs": {
       "label": "Performance sections",
       "reviews": "Reviews",
-      "my": "My reviews"
+      "my": "My reviews",
+      "goalsLabel": "Goal sections",
+      "goals": "Goals",
+      "myGoals": "My goals",
+      "feedbackLabel": "Feedback sections",
+      "feedback": "Feedback",
+      "myFeedback": "My feedback"
     },
     "access": {
       "title": "Performance access required",
@@ -3938,8 +3952,353 @@
         "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
-        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+        "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+        "PERFORMANCE_GOAL_NOT_FOUND": "The goal could not be found. Refresh the page and try again.",
+        "PERFORMANCE_GOAL_INVALID_STATE": "Cancelled goals can't be updated.",
+        "PERFORMANCE_FEEDBACK_NOT_FOUND": "The feedback entry could not be found. Refresh the page and try again."
+      },
+      "goalInvalidState": "This goal is currently {status} and can't be updated that way."
+    },
+    "goalStatuses": {
+      "notStarted": "Not started",
+      "inProgress": "In progress",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "feedbackTypes": {
+      "praise": "Praise",
+      "constructive": "Constructive",
+      "general": "General"
+    },
+    "goalsHeader": {
+      "eyebrow": "Performance",
+      "title": "Employee goals",
+      "description": "Set, track and update performance goals across your organization."
+    },
+    "myGoalsHeader": {
+      "eyebrow": "Performance",
+      "title": "My goals",
+      "description": "Track your assigned goals, due dates and progress."
+    },
+    "feedbackHeader": {
+      "eyebrow": "Performance",
+      "title": "Feedback",
+      "description": "Share and manage performance feedback across your organization."
+    },
+    "myFeedbackHeader": {
+      "eyebrow": "Performance",
+      "title": "My feedback",
+      "description": "Review feedback shared with you by your manager or colleagues."
+    },
+    "goals": {
+      "loading": "Loading goals",
+      "caption": "Employee goals in this organization",
+      "errorTitle": "We couldn't load goals",
+      "emptyTitle": "No goals yet",
+      "emptyDescription": "Create a goal to help an employee track their performance objectives.",
+      "noMatchesTitle": "No goals match your filters",
+      "noMatchesDescription": "Try a different search term or clear your filters.",
+      "clearFilters": "Clear filters",
+      "searchLabel": "Search goals",
+      "searchPlaceholder": "e.g. Improve customer satisfaction",
+      "filtersLabel": "Goal filters",
+      "employeeLabel": "Employee",
+      "allEmployees": "All employees",
+      "departmentLabel": "Department",
+      "allDepartments": "All departments",
+      "statusLabel": "Status",
+      "allStatuses": "All statuses",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "sort": {
+        "createdAt": "Created date",
+        "dueDate": "Due date",
+        "title": "Title",
+        "progress": "Progress",
+        "status": "Status"
+      },
+      "add": "New goal",
+      "columns": {
+        "goal": "Goal",
+        "employee": "Employee",
+        "dueDate": "Due date",
+        "progress": "Progress",
+        "status": "Status",
+        "updated": "Updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View goal for {name}",
+        "edit": "Edit goal for {name}",
+        "delete": "Delete goal for {name}",
+        "updateProgress": "Update progress for {name}"
+      },
+      "progressValue": "{progress}%",
+      "accessTitle": "Performance access required",
+      "accessDescription": "You need performance permission to view goals in this organization."
+    },
+    "myGoals": {
+      "loading": "Loading your goals",
+      "caption": "My goals",
+      "errorTitle": "We couldn't load your goals",
+      "emptyTitle": "No goals assigned yet",
+      "emptyDescription": "Goals assigned to you will appear here with their due dates and progress.",
+      "noMatchesTitle": "No goals match your filters",
+      "noMatchesDescription": "Try a different search term or clear your filters.",
+      "clearFilters": "Clear filters",
+      "searchLabel": "Search my goals",
+      "searchPlaceholder": "e.g. Improve customer satisfaction",
+      "statusLabel": "Status",
+      "allStatuses": "All statuses",
+      "filtersLabel": "My goal filters",
+      "profileRequiredTitle": "Employee profile required",
+      "profileRequiredDescription": "Your account isn't linked to an employee profile yet, so there are no goals to show.",
+      "columns": {
+        "goal": "Goal",
+        "dueDate": "Due date",
+        "progress": "Progress",
+        "status": "Status",
+        "updated": "Updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View goal {title}",
+        "updateProgress": "Update progress for {title}"
       }
+    },
+    "goalDetail": {
+      "title": "Goal details",
+      "description": "Goal details, progress and management actions.",
+      "loading": "Loading goal details",
+      "notFoundTitle": "Goal not found",
+      "notFoundDescription": "This goal may have been removed or is not available to you.",
+      "errorTitle": "We couldn't load goal details",
+      "detailsTitle": "Goal information",
+      "fields": {
+        "employee": "Employee",
+        "employeeCode": "Employee code",
+        "department": "Department",
+        "title": "Title",
+        "dueDate": "Due date",
+        "status": "Status",
+        "progress": "Progress",
+        "createdBy": "Created by",
+        "createdAt": "Created",
+        "updatedAt": "Updated",
+        "description": "Description"
+      },
+      "actions": {
+        "edit": "Edit",
+        "delete": "Delete",
+        "updateProgress": "Update progress"
+      }
+    },
+    "goalForm": {
+      "createTitle": "New goal",
+      "createDescription": "Create a performance goal for an employee.",
+      "editTitle": "Edit goal",
+      "editDescription": "Update the goal for {name}.",
+      "sectionEmployee": "Employee & goal",
+      "sectionDetails": "Details & timeline",
+      "sectionProgress": "Status & progress",
+      "employeeLabel": "Employee",
+      "employeePlaceholder": "Select an employee",
+      "employeeHint": "Only employees within your management scope are accepted.",
+      "employeeLockedHint": "The employee cannot be changed after the goal is created.",
+      "employeeSelfOption": "{name} (you)",
+      "employeeLookupRestricted": "Employee directory access is required to load employees. You can still create a goal for yourself.",
+      "employeeLookupEmpty": "No employees are available to select.",
+      "titleLabel": "Goal title",
+      "titlePlaceholder": "e.g. Improve customer satisfaction",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Describe the goal, expected outcomes and how success will be measured.",
+      "dueDateLabel": "Due date",
+      "dueDateHint": "Optional. Use YYYY-MM-DD format.",
+      "statusLabel": "Status",
+      "progressLabel": "Progress",
+      "progressHint": "Whole number from 0 to 100. Updating progress also updates the goal status.",
+      "submitCreate": "Create goal",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Goal created",
+      "updated": "Goal updated",
+      "saveErrorTitle": "We couldn't save the goal",
+      "lookupError": "The employee list could not be loaded. Retry later or check your permissions."
+    },
+    "goalValidation": {
+      "employeeRequired": "Select an employee",
+      "titleRequired": "Goal title is required",
+      "titleTooShort": "Goal title must be at least {min} characters",
+      "titleTooLong": "Goal title must be {max} characters or fewer",
+      "descriptionTooLong": "Description must be {max} characters or fewer",
+      "dueDateInvalid": "Enter a valid due date",
+      "progressRequired": "Progress is required",
+      "progressInvalid": "Progress must be a whole number between {min} and {max}"
+    },
+    "goalProgress": {
+      "title": "Update progress",
+      "description": "Record your progress for {title}.",
+      "currentProgress": "Current progress: {progress}",
+      "progressLabel": "Progress",
+      "progressHint": "Whole number from 0 to 100. The goal status updates automatically.",
+      "submit": "Save progress",
+      "saving": "Saving…",
+      "updated": "Goal progress updated",
+      "errorTitle": "We couldn't update goal progress"
+    },
+    "goalLifecycle": {
+      "deleteTitle": "Delete goal for {name}?",
+      "deleteDescription": "This permanently deletes the goal and its progress. This action cannot be undone.",
+      "deleteConfirm": "Delete goal",
+      "deleteWorking": "Deleting…",
+      "deleted": "Goal deleted",
+      "deleteErrorTitle": "We couldn't delete the goal"
+    },
+    "feedback": {
+      "loading": "Loading feedback",
+      "caption": "Performance feedback in this organization",
+      "errorTitle": "We couldn't load feedback",
+      "emptyTitle": "No feedback yet",
+      "emptyDescription": "Create feedback to share praise, constructive notes or general observations with an employee.",
+      "noMatchesTitle": "No feedback matches your filters",
+      "noMatchesDescription": "Try a different filter or clear your filters.",
+      "clearFilters": "Clear filters",
+      "filtersLabel": "Feedback filters",
+      "employeeLabel": "Employee",
+      "allEmployees": "All employees",
+      "departmentLabel": "Department",
+      "allDepartments": "All departments",
+      "typeLabel": "Type",
+      "allTypes": "All types",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "sort": {
+        "createdAt": "Created date",
+        "type": "Type"
+      },
+      "add": "New feedback",
+      "columns": {
+        "employee": "Employee",
+        "type": "Type",
+        "content": "Feedback",
+        "review": "Review",
+        "author": "Author",
+        "createdAt": "Created",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View feedback for {name}",
+        "edit": "Edit feedback for {name}",
+        "delete": "Delete feedback for {name}"
+      },
+      "accessTitle": "Performance access required",
+      "accessDescription": "You need performance permission to view feedback in this organization."
+    },
+    "myFeedback": {
+      "loading": "Loading your feedback",
+      "caption": "My feedback",
+      "errorTitle": "We couldn't load your feedback",
+      "emptyTitle": "No feedback yet",
+      "emptyDescription": "Feedback shared with you will appear here.",
+      "noMatchesTitle": "No feedback matches your filters",
+      "noMatchesDescription": "Try a different type or clear your filters.",
+      "clearFilters": "Clear filters",
+      "typeLabel": "Type",
+      "allTypes": "All types",
+      "filtersLabel": "My feedback filters",
+      "profileRequiredTitle": "Employee profile required",
+      "profileRequiredDescription": "Your account isn't linked to an employee profile yet, so there is no feedback to show.",
+      "columns": {
+        "type": "Type",
+        "content": "Feedback",
+        "review": "Review",
+        "author": "Author",
+        "createdAt": "Created",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View feedback from {author}"
+      }
+    },
+    "feedbackDetail": {
+      "title": "Feedback details",
+      "description": "Feedback content, author and linked review.",
+      "loading": "Loading feedback details",
+      "notFoundTitle": "Feedback not found",
+      "notFoundDescription": "This feedback may have been removed or is not available to you.",
+      "errorTitle": "We couldn't load feedback details",
+      "detailsTitle": "Feedback information",
+      "fields": {
+        "employee": "Employee",
+        "employeeCode": "Employee code",
+        "department": "Department",
+        "type": "Type",
+        "author": "Author",
+        "review": "Review",
+        "content": "Feedback",
+        "createdAt": "Created"
+      },
+      "reviewValue": "{cycle} · {status}",
+      "reviewNotLinked": "Not linked to a review",
+      "actions": {
+        "edit": "Edit",
+        "delete": "Delete"
+      }
+    },
+    "feedbackForm": {
+      "createTitle": "New feedback",
+      "createDescription": "Share performance feedback with an employee. Feedback is attributed to your account.",
+      "editTitle": "Edit feedback",
+      "editDescription": "Update the feedback for {name}.",
+      "sectionEmployee": "Employee & review",
+      "sectionContent": "Feedback",
+      "employeeLabel": "Employee",
+      "employeePlaceholder": "Select an employee",
+      "employeeHint": "Only employees within your management scope are accepted.",
+      "employeeLockedHint": "The employee cannot be changed after the feedback is created.",
+      "employeeSelfOption": "{name} (you)",
+      "employeeLookupRestricted": "Employee directory access is required to load employees. You can still add feedback for yourself.",
+      "employeeLookupEmpty": "No employees are available to select.",
+      "reviewLabel": "Linked review",
+      "reviewPlaceholder": "Select a review",
+      "reviewUnset": "No linked review",
+      "reviewHint": "Optional. Choose a performance review belonging to the selected employee.",
+      "reviewLookupError": "Reviews for this employee could not be loaded. You can still add feedback without linking a review.",
+      "reviewLookupEmpty": "No performance reviews found for this employee.",
+      "reviewLockedHint": "The linked review cannot be changed after the feedback is created.",
+      "reviewNotLinked": "Not linked to a review",
+      "typeLabel": "Type",
+      "contentLabel": "Feedback",
+      "contentPlaceholder": "Share specific, actionable feedback.",
+      "submitCreate": "Create feedback",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Feedback created",
+      "updated": "Feedback updated",
+      "saveErrorTitle": "We couldn't save the feedback",
+      "lookupError": "The employee list could not be loaded. Retry later or check your permissions."
+    },
+    "feedbackValidation": {
+      "employeeRequired": "Select an employee",
+      "reviewInvalid": "Select a valid review",
+      "contentRequired": "Feedback is required",
+      "contentTooLong": "Feedback must be {max} characters or fewer"
+    },
+    "feedbackLifecycle": {
+      "deleteTitle": "Delete feedback for {name}?",
+      "deleteDescription": "This permanently deletes the feedback entry. This action cannot be undone.",
+      "deleteConfirm": "Delete feedback",
+      "deleteWorking": "Deleting…",
+      "deleted": "Feedback deleted",
+      "deleteErrorTitle": "We couldn't delete the feedback"
     }
   }
 }

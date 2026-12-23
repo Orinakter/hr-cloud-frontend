@@ -1,6 +1,11 @@
 import type { useTranslations } from "next-intl";
 import { isApiError, resolveApiErrorMessage } from "@/lib/api/errors";
-import { isReviewStatus, REVIEW_STATUS_KEYS } from "./performance-config";
+import {
+  GOAL_STATUS_KEYS,
+  isGoalStatus,
+  isReviewStatus,
+  REVIEW_STATUS_KEYS,
+} from "./performance-config";
 
 type PerformanceTranslator = ReturnType<typeof useTranslations<"performance">>;
 
@@ -31,6 +36,16 @@ export function resolvePerformanceError(
     if (status && isReviewStatus(status)) {
       return t("errors.invalidState", {
         status: t(REVIEW_STATUS_KEYS[status]),
+      });
+    }
+  }
+
+  if (isApiError(error) && error.code === "PERFORMANCE_GOAL_INVALID_STATE") {
+    const record = readErrorRecord(error);
+    const status = record ? readString(record, "status") : null;
+    if (status && isGoalStatus(status)) {
+      return t("errors.goalInvalidState", {
+        status: t(GOAL_STATUS_KEYS[status]),
       });
     }
   }

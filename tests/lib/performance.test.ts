@@ -6,8 +6,14 @@ import hiMessages from "../../messages/hi.json";
 import { ApiError, NetworkError } from "@/lib/api/errors";
 import { queryKeys } from "@/lib/queries/keys";
 import { formatNumber } from "@/lib/utils/format";
-import type { PerformanceReview } from "@/types/api";
+import type { Feedback, Goal, PerformanceReview } from "@/types/api";
 import {
+  FEEDBACK_SORT_BY_VALUES,
+  FEEDBACK_TYPE_FILTER_VALUES,
+  FEEDBACK_TYPE_VALUES,
+  GOAL_STATUS_FILTER_VALUES,
+  GOAL_STATUS_VALUES,
+  GOAL_SORT_BY_VALUES,
   MY_REVIEW_STATUS_FILTER_VALUES,
   PERFORMANCE_ALL_YEARS,
   REVIEW_DEPARTMENT_OPTIONS_QUERY,
@@ -16,12 +22,19 @@ import {
   REVIEW_STATUS_FILTER_VALUES,
   REVIEW_STATUS_VALUES,
   getPerformanceYears,
+  isFeedbackSortBy,
+  isFeedbackType,
+  isFeedbackTypeFilter,
+  isGoalSortBy,
+  isGoalStatus,
+  isGoalStatusFilter,
   isMyReviewStatusFilter,
   isPerformanceYear,
   isReviewSortBy,
   isReviewStatus,
   isReviewStatusFilter,
   isSortOrder,
+  isValidPerformanceDateOnly,
 } from "@/features/performance/performance-config";
 import { resolvePerformanceError } from "@/features/performance/performance-errors";
 import { createReviewFormSchema } from "@/features/performance/review-schemas";
@@ -40,6 +53,40 @@ import {
   reviewFormValuesToUpdateInput,
   reviewToFormValues,
 } from "@/features/performance/review-utils";
+import {
+  createGoalFormSchema,
+  createGoalProgressSchema,
+} from "@/features/performance/goal-schemas";
+import {
+  EMPTY_GOAL_FILTERS,
+  buildGoalListQuery,
+  buildMyGoalListQuery,
+  defaultGoalFormValues,
+  formatGoalDueDate,
+  formatGoalProgress,
+  getGoalInvalidationKeys,
+  goalFormValuesToCreateInput,
+  goalFormValuesToUpdateInput,
+  goalProgressFormValuesToInput,
+  goalToFormValues,
+  goalToProgressFormValues,
+  hasGoalFilters,
+  hasMyGoalFilters,
+} from "@/features/performance/goal-utils";
+import { createFeedbackFormSchema } from "@/features/performance/feedback-schemas";
+import {
+  EMPTY_FEEDBACK_FILTERS,
+  buildFeedbackListQuery,
+  buildMyFeedbackListQuery,
+  defaultFeedbackFormValues,
+  feedbackFormValuesToCreateInput,
+  feedbackFormValuesToUpdateInput,
+  feedbackToFormValues,
+  formatFeedbackCreatedAt,
+  getFeedbackInvalidationKeys,
+  hasFeedbackFilters,
+  hasMyFeedbackFilters,
+} from "@/features/performance/feedback-utils";
 
 const t = createTranslator<Record<string, unknown>, "performance">({
   locale: "en",
@@ -110,18 +157,458 @@ describe("performance message catalogs", () => {
       expect(placeholdersFor(hi[key] ?? "")).toEqual(expected);
     }
 
-    expect(Object.keys(enMessages.meta.pages.performance).sort()).toEqual([
-      "description",
-      "title",
+    for (const page of ["performance", "goals", "feedback"] as const) {
+      const expected = ["description", "title"];
+      expect(Object.keys(enMessages.meta.pages[page]).sort()).toEqual(expected);
+      expect(Object.keys(bnMessages.meta.pages[page]).sort()).toEqual(expected);
+      expect(Object.keys(hiMessages.meta.pages[page]).sort()).toEqual(expected);
+    }
+  });
+});
+
+const goalFixture: Goal = {
+  id: "goal-1",
+  employeeId: "emp-1",
+  employee: {
+    id: "emp-1",
+    employeeCode: "EMP-001",
+    firstName: "Ada",
+    lastName: "Lovelace",
+    fullName: "Ada Lovelace",
+    departmentId: "dep-1",
+    department: { id: "dep-1", name: "Engineering" },
+  },
+  title: "Ship the v2 dashboard",
+  description: "Deliver the analytics dashboard",
+  dueDate: "2026-06-30",
+  status: "IN_PROGRESS",
+  progress: 40,
+  createdByUserId: "user-1",
+  createdBy: { id: "user-1", name: "Grace Hopper", email: "grace@example.com" },
+  createdAt: "2026-01-10T10:00:00.000Z",
+  updatedAt: "2026-02-10T10:00:00.000Z",
+};
+
+const feedbackFixture: Feedback = {
+  id: "fb-1",
+  employeeId: "emp-1",
+  employee: goalFixture.employee,
+  authorUserId: "user-1",
+  author: { id: "user-1", name: "Grace Hopper", email: "grace@example.com" },
+  reviewId: "rev-1",
+  review: { id: "rev-1", cycleName: "2026 H1 Review", status: "SUBMITTED" },
+  type: "PRAISE",
+  content: "Outstanding ownership of the release.",
+  createdAt: "2026-07-02T10:00:00.000Z",
+};
+
+describe("performance goals config", () => {
+  it("exposes backend-aligned goal and feedback values", () => {
+    expect(GOAL_STATUS_VALUES).toEqual([
+      "NOT_STARTED",
+      "IN_PROGRESS",
+      "COMPLETED",
+      "CANCELLED",
     ]);
-    expect(Object.keys(bnMessages.meta.pages.performance).sort()).toEqual([
-      "description",
-      "title",
+    expect(GOAL_STATUS_FILTER_VALUES).toEqual([
+      "all",
+      "NOT_STARTED",
+      "IN_PROGRESS",
+      "COMPLETED",
+      "CANCELLED",
     ]);
-    expect(Object.keys(hiMessages.meta.pages.performance).sort()).toEqual([
-      "description",
+    expect(GOAL_SORT_BY_VALUES).toEqual([
+      "createdAt",
+      "dueDate",
       "title",
+      "progress",
+      "status",
     ]);
+    expect(FEEDBACK_TYPE_VALUES).toEqual(["PRAISE", "CONSTRUCTIVE", "GENERAL"]);
+    expect(FEEDBACK_TYPE_FILTER_VALUES).toEqual([
+      "all",
+      "PRAISE",
+      "CONSTRUCTIVE",
+      "GENERAL",
+    ]);
+    expect(FEEDBACK_SORT_BY_VALUES).toEqual(["createdAt", "type"]);
+
+    expect(isGoalStatus("IN_PROGRESS")).toBe(true);
+    expect(isGoalStatus("DONE")).toBe(false);
+    expect(isGoalStatusFilter("all")).toBe(true);
+    expect(isGoalStatusFilter("CANCELLED")).toBe(true);
+    expect(isGoalStatusFilter("done")).toBe(false);
+    expect(isGoalSortBy("dueDate")).toBe(true);
+    expect(isGoalSortBy("cycleName")).toBe(false);
+    expect(isFeedbackType("PRAISE")).toBe(true);
+    expect(isFeedbackType("NEGATIVE")).toBe(false);
+    expect(isFeedbackTypeFilter("all")).toBe(true);
+    expect(isFeedbackTypeFilter("GENERAL")).toBe(true);
+    expect(isFeedbackTypeFilter("negative")).toBe(false);
+    expect(isFeedbackSortBy("type")).toBe(true);
+    expect(isFeedbackSortBy("progress")).toBe(false);
+    expect(isValidPerformanceDateOnly("2026-02-28")).toBe(true);
+    expect(isValidPerformanceDateOnly("2026-02-30")).toBe(false);
+  });
+});
+
+describe("goal form schema", () => {
+  const schema = createGoalFormSchema(t);
+  const progressSchema = createGoalProgressSchema(t);
+
+  it("accepts minimal and full values, including an empty due date", () => {
+    expect(
+      schema.safeParse({
+        ...defaultGoalFormValues(),
+        employeeId: "emp-1",
+        title: "Improve onboarding",
+      }).success,
+    ).toBe(true);
+
+    expect(
+      schema.safeParse({
+        ...defaultGoalFormValues(),
+        employeeId: "  emp-1  ",
+        title: "  Improve onboarding  ",
+        description: "  Guide new hires  ",
+        dueDate: " 2026-06-30 ",
+        status: "COMPLETED",
+        progress: "100",
+      }).success,
+    ).toBe(true);
+  });
+
+  it("rejects missing employees, invalid titles, dates and progress", () => {
+    const empty = schema.safeParse(defaultGoalFormValues());
+    expect(empty.success).toBe(false);
+    if (!empty.success) {
+      const messages = empty.error.issues.map((issue) => issue.message);
+      expect(messages).toContain(enMessages.performance.goalValidation.employeeRequired);
+      expect(messages).toContain(enMessages.performance.goalValidation.titleRequired);
+    }
+
+    const base = {
+      ...defaultGoalFormValues(),
+      employeeId: "emp-1",
+      title: "Improve onboarding",
+    };
+    expect(schema.safeParse({ ...base, title: "A" }).success).toBe(false);
+    expect(schema.safeParse({ ...base, title: "T".repeat(201) }).success).toBe(false);
+    expect(
+      schema.safeParse({ ...base, description: "D".repeat(3001) }).success,
+    ).toBe(false);
+    expect(schema.safeParse({ ...base, dueDate: "2026-02-30" }).success).toBe(false);
+    expect(schema.safeParse({ ...base, progress: "-1" }).success).toBe(false);
+    expect(schema.safeParse({ ...base, progress: "101" }).success).toBe(false);
+    expect(schema.safeParse({ ...base, progress: "40.5" }).success).toBe(false);
+    expect(schema.safeParse({ ...base, progress: "" }).success).toBe(false);
+    expect(schema.safeParse({ ...base, progress: "abc" }).success).toBe(false);
+
+    expect(progressSchema.safeParse({ progress: "0" }).success).toBe(true);
+    expect(progressSchema.safeParse({ progress: "100" }).success).toBe(true);
+    expect(progressSchema.safeParse({ progress: "101" }).success).toBe(false);
+  });
+});
+
+describe("feedback form schema", () => {
+  const schema = createFeedbackFormSchema(t);
+
+  it("accepts valid feedback and rejects invalid content or review ids", () => {
+    expect(
+      schema.safeParse({
+        ...defaultFeedbackFormValues(),
+        employeeId: "emp-1",
+        content: "Great collaboration",
+      }).success,
+    ).toBe(true);
+
+    expect(
+      schema.safeParse({
+        ...defaultFeedbackFormValues(),
+        employeeId: "  emp-1  ",
+        reviewId: " rev-1 ",
+        type: "CONSTRUCTIVE",
+        content: "  Share context earlier  ",
+      }).success,
+    ).toBe(true);
+
+    const empty = schema.safeParse(defaultFeedbackFormValues());
+    expect(empty.success).toBe(false);
+    if (!empty.success) {
+      const messages = empty.error.issues.map((issue) => issue.message);
+      expect(messages).toContain(enMessages.performance.feedbackValidation.employeeRequired);
+      expect(messages).toContain(enMessages.performance.feedbackValidation.contentRequired);
+    }
+
+    const base = {
+      ...defaultFeedbackFormValues(),
+      employeeId: "emp-1",
+      content: "Great collaboration",
+    };
+    expect(schema.safeParse({ ...base, content: "" }).success).toBe(false);
+    expect(
+      schema.safeParse({ ...base, content: "C".repeat(3001) }).success,
+    ).toBe(false);
+    expect(schema.safeParse({ ...base, reviewId: "R".repeat(101) }).success).toBe(false);
+  });
+});
+
+describe("goal and feedback query and payload helpers", () => {
+  it("builds goal list and my-goal queries with backend params only", () => {
+    expect(
+      buildGoalListQuery({
+        page: 0,
+        employeeId: "emp-1",
+        departmentId: "dep-1",
+        search: "  onboarding  ",
+        status: "IN_PROGRESS",
+        sortBy: "dueDate",
+        sortOrder: "asc",
+      }),
+    ).toEqual({
+      page: 1,
+      limit: 10,
+      employeeId: "emp-1",
+      departmentId: "dep-1",
+      search: "onboarding",
+      status: "IN_PROGRESS",
+      sortBy: "dueDate",
+      sortOrder: "asc",
+    });
+
+    expect(
+      buildGoalListQuery({
+        page: 2,
+        employeeId: "",
+        departmentId: "",
+        search: "   ",
+        status: "all",
+        sortBy: "createdAt",
+        sortOrder: "desc",
+      }),
+    ).toEqual({
+      page: 2,
+      limit: 10,
+      sortBy: "createdAt",
+      sortOrder: "desc",
+    });
+
+    expect(
+      buildMyGoalListQuery({
+        page: 3,
+        search: "  onboarding  ",
+        status: "COMPLETED",
+      }),
+    ).toEqual({
+      page: 3,
+      limit: 10,
+      search: "onboarding",
+      status: "COMPLETED",
+    });
+    expect(
+      buildMyGoalListQuery({ page: 1, search: "", status: "all" }),
+    ).toEqual({ page: 1, limit: 10 });
+  });
+
+  it("detects active goal and feedback filters", () => {
+    expect(hasGoalFilters(EMPTY_GOAL_FILTERS)).toBe(false);
+    expect(hasGoalFilters({ ...EMPTY_GOAL_FILTERS, search: "  " })).toBe(false);
+    expect(hasGoalFilters({ ...EMPTY_GOAL_FILTERS, search: "ship" })).toBe(true);
+    expect(hasGoalFilters({ ...EMPTY_GOAL_FILTERS, employeeId: "emp-1" })).toBe(true);
+    expect(hasGoalFilters({ ...EMPTY_GOAL_FILTERS, departmentId: "dep-1" })).toBe(true);
+    expect(hasGoalFilters({ ...EMPTY_GOAL_FILTERS, status: "COMPLETED" })).toBe(true);
+
+    expect(hasMyGoalFilters({ search: "", status: "all" })).toBe(false);
+    expect(hasMyGoalFilters({ search: "ship", status: "all" })).toBe(true);
+    expect(hasMyGoalFilters({ search: "", status: "CANCELLED" })).toBe(true);
+
+    expect(hasFeedbackFilters(EMPTY_FEEDBACK_FILTERS)).toBe(false);
+    expect(hasFeedbackFilters({ ...EMPTY_FEEDBACK_FILTERS, employeeId: "emp-1" })).toBe(
+      true,
+    );
+    expect(
+      hasFeedbackFilters({ ...EMPTY_FEEDBACK_FILTERS, departmentId: "dep-1" }),
+    ).toBe(true);
+    expect(hasFeedbackFilters({ ...EMPTY_FEEDBACK_FILTERS, type: "PRAISE" })).toBe(true);
+    expect(hasMyFeedbackFilters({ type: "all" })).toBe(false);
+    expect(hasMyFeedbackFilters({ type: "GENERAL" })).toBe(true);
+  });
+
+  it("maps goal form values to API payloads", () => {
+    const values = {
+      ...defaultGoalFormValues(),
+      employeeId: "  emp-1  ",
+      title: "  Ship the v2 dashboard  ",
+      description: "  Deliver the analytics dashboard  ",
+      dueDate: " 2026-06-30 ",
+      status: "IN_PROGRESS" as const,
+      progress: "40",
+    };
+
+    expect(goalFormValuesToCreateInput(values)).toEqual({
+      employeeId: "emp-1",
+      title: "Ship the v2 dashboard",
+      description: "Deliver the analytics dashboard",
+      dueDate: "2026-06-30",
+      status: "IN_PROGRESS",
+      progress: 40,
+    });
+
+    expect(
+      goalFormValuesToCreateInput({
+        ...values,
+        description: "   ",
+        dueDate: "",
+      }),
+    ).toMatchObject({ description: null, dueDate: null });
+
+    expect(goalFormValuesToUpdateInput(values)).toEqual({
+      title: "Ship the v2 dashboard",
+      description: "Deliver the analytics dashboard",
+      dueDate: "2026-06-30",
+      status: "IN_PROGRESS",
+      progress: 40,
+    });
+
+    expect(goalToFormValues(goalFixture)).toEqual({
+      employeeId: "emp-1",
+      title: "Ship the v2 dashboard",
+      description: "Deliver the analytics dashboard",
+      dueDate: "2026-06-30",
+      status: "IN_PROGRESS",
+      progress: "40",
+    });
+
+    expect(
+      goalToFormValues({
+        ...goalFixture,
+        description: null,
+        dueDate: null,
+        status: "NOT_STARTED",
+        progress: 0,
+      }),
+    ).toMatchObject({ description: "", dueDate: "", progress: "0" });
+
+    expect(goalToProgressFormValues(goalFixture)).toEqual({ progress: "40" });
+    expect(goalProgressFormValuesToInput({ progress: " 75 " })).toEqual({
+      progress: 75,
+    });
+  });
+
+  it("builds feedback list and my-feedback queries with backend params only", () => {
+    expect(
+      buildFeedbackListQuery({
+        page: 0,
+        employeeId: "emp-1",
+        departmentId: "dep-1",
+        type: "PRAISE",
+        sortBy: "type",
+        sortOrder: "asc",
+      }),
+    ).toEqual({
+      page: 1,
+      limit: 10,
+      employeeId: "emp-1",
+      departmentId: "dep-1",
+      type: "PRAISE",
+      sortBy: "type",
+      sortOrder: "asc",
+    });
+
+    expect(
+      buildFeedbackListQuery({
+        page: 2,
+        employeeId: "",
+        departmentId: "",
+        type: "all",
+        sortBy: "createdAt",
+        sortOrder: "desc",
+      }),
+    ).toEqual({
+      page: 2,
+      limit: 10,
+      sortBy: "createdAt",
+      sortOrder: "desc",
+    });
+
+    expect(buildMyFeedbackListQuery({ page: 3, type: "CONSTRUCTIVE" })).toEqual({
+      page: 3,
+      limit: 10,
+      type: "CONSTRUCTIVE",
+    });
+    expect(buildMyFeedbackListQuery({ page: 1, type: "all" })).toEqual({
+      page: 1,
+      limit: 10,
+    });
+  });
+
+  it("maps feedback form values to API payloads", () => {
+    const values = {
+      ...defaultFeedbackFormValues(),
+      employeeId: "  emp-1  ",
+      reviewId: "  rev-1  ",
+      type: "PRAISE" as const,
+      content: "  Outstanding ownership  ",
+    };
+
+    expect(feedbackFormValuesToCreateInput(values)).toEqual({
+      employeeId: "emp-1",
+      reviewId: "rev-1",
+      type: "PRAISE",
+      content: "Outstanding ownership",
+    });
+    expect(feedbackFormValuesToCreateInput({ ...values, reviewId: "   " })).toMatchObject(
+      { reviewId: null },
+    );
+    expect(feedbackFormValuesToUpdateInput(values)).toEqual({
+      type: "PRAISE",
+      content: "Outstanding ownership",
+    });
+    expect(feedbackToFormValues(feedbackFixture)).toEqual({
+      employeeId: "emp-1",
+      reviewId: "rev-1",
+      type: "PRAISE",
+      content: "Outstanding ownership of the release.",
+    });
+    expect(feedbackToFormValues({ ...feedbackFixture, reviewId: null })).toMatchObject({
+      reviewId: "",
+    });
+  });
+
+  it("derives invalidation keys and localized formatting", () => {
+    expect(getGoalInvalidationKeys()).toEqual([
+      queryKeys.performance.goalsAll,
+      queryKeys.performance.myGoalsAll,
+      queryKeys.analytics.performanceAll,
+      queryKeys.analytics.dashboard,
+    ]);
+    expect(getGoalInvalidationKeys({ goalId: "goal-1" })).toContainEqual(
+      queryKeys.performance.goal("goal-1"),
+    );
+
+    expect(getFeedbackInvalidationKeys()).toEqual([
+      queryKeys.performance.feedbackAll,
+      queryKeys.performance.myFeedbackAll,
+      queryKeys.performance.reviewsAll,
+      queryKeys.performance.myReviewsAll,
+      queryKeys.analytics.performanceAll,
+      queryKeys.analytics.dashboard,
+    ]);
+    expect(getFeedbackInvalidationKeys({ feedbackId: "fb-1" })).toContainEqual(
+      queryKeys.performance.feedbackItem("fb-1"),
+    );
+
+    expect(formatGoalProgress(40, "en", t)).toBe(
+      enMessages.performance.goals.progressValue.replace(
+        "{progress}",
+        formatNumber(40, "en"),
+      ),
+    );
+    expect(formatGoalDueDate("2026-06-30", "en", t)).toBeTruthy();
+    expect(formatGoalDueDate(null, "en", t)).toBe(
+      enMessages.performance.placeholders.notSet,
+    );
+    expect(formatFeedbackCreatedAt(feedbackFixture.createdAt, "en")).toBeTruthy();
   });
 });
 
@@ -516,5 +1003,53 @@ describe("performance error resolution", () => {
     expect(resolvePerformanceError(new Error("Boom"), t)).toBe(
       enMessages.performance.errors.generic,
     );
+  });
+
+  it("localizes goal and feedback errors", () => {
+    const cancelled = new ApiError({
+      status: 409,
+      code: "PERFORMANCE_GOAL_INVALID_STATE",
+      message: "Cancelled goals cannot be updated",
+      errors: { status: "CANCELLED" },
+    });
+    expect(resolvePerformanceError(cancelled, t)).toBe(
+      enMessages.performance.errors.goalInvalidState.replace(
+        "{status}",
+        enMessages.performance.goalStatuses.cancelled,
+      ),
+    );
+
+    expect(
+      resolvePerformanceError(
+        new ApiError({
+          status: 409,
+          code: "PERFORMANCE_GOAL_INVALID_STATE",
+          message: "Conflict",
+        }),
+        t,
+      ),
+    ).toBe(enMessages.performance.errors.codes.PERFORMANCE_GOAL_INVALID_STATE);
+
+    expect(
+      resolvePerformanceError(
+        new ApiError({
+          status: 404,
+          code: "PERFORMANCE_GOAL_NOT_FOUND",
+          message: "Not found",
+        }),
+        t,
+      ),
+    ).toBe(enMessages.performance.errors.codes.PERFORMANCE_GOAL_NOT_FOUND);
+
+    expect(
+      resolvePerformanceError(
+        new ApiError({
+          status: 404,
+          code: "PERFORMANCE_FEEDBACK_NOT_FOUND",
+          message: "Not found",
+        }),
+        t,
+      ),
+    ).toBe(enMessages.performance.errors.codes.PERFORMANCE_FEEDBACK_NOT_FOUND);
   });
 });

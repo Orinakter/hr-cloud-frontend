@@ -117,6 +117,14 @@
       "performance": {
         "title": "प्रदर्शन",
         "description": "प्रदर्शन चक्रों की समीक्षा करें, ड्राफ़्ट समीक्षाएँ प्रबंधित करें और कर्मचारी प्रगति ट्रैक करें।"
+      },
+      "goals": {
+        "title": "लक्ष्य",
+        "description": "समय-सीमा और प्रगति के साथ कर्मचारियों के प्रदर्शन लक्ष्य बनाएँ, ट्रैक करें और अपडेट करें।"
+      },
+      "feedback": {
+        "title": "फ़ीडबैक",
+        "description": "प्रदर्शन से जुड़ी प्रशंसा, रचनात्मक फ़ीडबैक और सामान्य टिप्पणियाँ साझा करें और समीक्षा करें।"
       }
     }
   },
@@ -3702,7 +3710,13 @@
     "tabs": {
       "label": "प्रदर्शन अनुभाग",
       "reviews": "समीक्षाएँ",
-      "my": "मेरी समीक्षाएँ"
+      "my": "मेरी समीक्षाएँ",
+      "goalsLabel": "लक्ष्य अनुभाग",
+      "goals": "लक्ष्य",
+      "myGoals": "मेरे लक्ष्य",
+      "feedbackLabel": "फ़ीडबैक अनुभाग",
+      "feedback": "फ़ीडबैक",
+      "myFeedback": "मेरा फ़ीडबैक"
     },
     "access": {
       "title": "प्रदर्शन पहुँच आवश्यक है",
@@ -3938,8 +3952,353 @@
         "VALIDATION_ERROR": "कृपया चिह्नित फ़ील्ड की समीक्षा करें और फिर प्रयास करें।",
         "FORBIDDEN": "आपको यह क्रिया करने की अनुमति नहीं है।",
         "FEATURE_NOT_AVAILABLE": "यह सुविधा आपके वर्तमान प्लान में उपलब्ध नहीं है।",
-        "UNAUTHORIZED": "आपका सत्र समाप्त हो गया है। कृपया फिर साइन इन करें।"
+        "UNAUTHORIZED": "आपका सत्र समाप्त हो गया है। कृपया फिर साइन इन करें।",
+        "PERFORMANCE_GOAL_NOT_FOUND": "लक्ष्य नहीं मिला। पृष्ठ रीफ़्रेश करें और पुनः प्रयास करें।",
+        "PERFORMANCE_GOAL_INVALID_STATE": "रद्द किए गए लक्ष्य अपडेट नहीं किए जा सकते।",
+        "PERFORMANCE_FEEDBACK_NOT_FOUND": "फ़ीडबैक प्रविष्टि नहीं मिली। पृष्ठ रीफ़्रेश करें और पुनः प्रयास करें।"
+      },
+      "goalInvalidState": "यह लक्ष्य वर्तमान में {status} स्थिति में है और इस तरह अपडेट नहीं किया जा सकता।"
+    },
+    "goalStatuses": {
+      "notStarted": "शुरू नहीं हुआ",
+      "inProgress": "प्रगति पर",
+      "completed": "पूर्ण",
+      "cancelled": "रद्द"
+    },
+    "feedbackTypes": {
+      "praise": "प्रशंसा",
+      "constructive": "रचनात्मक",
+      "general": "सामान्य"
+    },
+    "goalsHeader": {
+      "eyebrow": "प्रदर्शन",
+      "title": "कर्मचारी लक्ष्य",
+      "description": "अपने संगठन भर में प्रदर्शन लक्ष्य सेट करें, ट्रैक करें और अपडेट करें।"
+    },
+    "myGoalsHeader": {
+      "eyebrow": "प्रदर्शन",
+      "title": "मेरे लक्ष्य",
+      "description": "अपने सौंपे गए लक्ष्य, समय-सीमा और प्रगति को ट्रैक करें।"
+    },
+    "feedbackHeader": {
+      "eyebrow": "प्रदर्शन",
+      "title": "फ़ीडबैक",
+      "description": "अपने संगठन भर में प्रदर्शन फ़ीडबैक साझा करें और प्रबंधित करें।"
+    },
+    "myFeedbackHeader": {
+      "eyebrow": "प्रदर्शन",
+      "title": "मेरा फ़ीडबैक",
+      "description": "अपने प्रबंधक या सहकर्मियों द्वारा साझा किया गया फ़ीडबैक देखें।"
+    },
+    "goals": {
+      "loading": "लक्ष्य लोड हो रहे हैं",
+      "caption": "इस संगठन में कर्मचारी लक्ष्य",
+      "errorTitle": "लक्ष्य लोड नहीं हो सके",
+      "emptyTitle": "अभी कोई लक्ष्य नहीं",
+      "emptyDescription": "कर्मचारी के प्रदर्शन उद्देश्यों को ट्रैक करने के लिए एक लक्ष्य बनाएँ।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई लक्ष्य मेल नहीं खाता",
+      "noMatchesDescription": "दूसरा खोज शब्द आज़माएँ या अपने फ़िल्टर साफ़ करें।",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "searchLabel": "लक्ष्य खोजें",
+      "searchPlaceholder": "जैसे: ग्राहक संतुष्टि सुधारें",
+      "filtersLabel": "लक्ष्य फ़िल्टर",
+      "employeeLabel": "कर्मचारी",
+      "allEmployees": "सभी कर्मचारी",
+      "departmentLabel": "विभाग",
+      "allDepartments": "सभी विभाग",
+      "statusLabel": "स्थिति",
+      "allStatuses": "सभी स्थितियाँ",
+      "sortByLabel": "इसके अनुसार क्रमबद्ध करें",
+      "sortOrderLabel": "क्रम",
+      "order": {
+        "ascending": "आरोही",
+        "descending": "अवरोही"
+      },
+      "sort": {
+        "createdAt": "निर्माण तिथि",
+        "dueDate": "नियत तिथि",
+        "title": "शीर्षक",
+        "progress": "प्रगति",
+        "status": "स्थिति"
+      },
+      "add": "नया लक्ष्य",
+      "columns": {
+        "goal": "लक्ष्य",
+        "employee": "कर्मचारी",
+        "dueDate": "नियत तिथि",
+        "progress": "प्रगति",
+        "status": "स्थिति",
+        "updated": "अपडेट किया गया",
+        "actions": "कार्रवाइयाँ"
+      },
+      "rowActions": {
+        "view": "{name} का लक्ष्य देखें",
+        "edit": "{name} का लक्ष्य संपादित करें",
+        "delete": "{name} का लक्ष्य हटाएँ",
+        "updateProgress": "{name} की प्रगति अपडेट करें"
+      },
+      "progressValue": "{progress}%",
+      "accessTitle": "प्रदर्शन अनुमति आवश्यक है",
+      "accessDescription": "इस संगठन में लक्ष्य देखने के लिए आपको प्रदर्शन अनुमति चाहिए।"
+    },
+    "myGoals": {
+      "loading": "आपके लक्ष्य लोड हो रहे हैं",
+      "caption": "मेरे लक्ष्य",
+      "errorTitle": "आपके लक्ष्य लोड नहीं हो सके",
+      "emptyTitle": "अभी कोई लक्ष्य सौंपा नहीं गया है",
+      "emptyDescription": "आपको सौंपे गए लक्ष्य उनकी नियत तिथियों और प्रगति के साथ यहाँ दिखाई देंगे।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई लक्ष्य मेल नहीं खाता",
+      "noMatchesDescription": "दूसरा खोज शब्द आज़माएँ या अपने फ़िल्टर साफ़ करें।",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "searchLabel": "मेरे लक्ष्य खोजें",
+      "searchPlaceholder": "जैसे: ग्राहक संतुष्टि सुधारें",
+      "statusLabel": "स्थिति",
+      "allStatuses": "सभी स्थितियाँ",
+      "filtersLabel": "मेरे लक्ष्य फ़िल्टर",
+      "profileRequiredTitle": "कर्मचारी प्रोफ़ाइल आवश्यक है",
+      "profileRequiredDescription": "आपका खाता अभी किसी कर्मचारी प्रोफ़ाइल से जुड़ा नहीं है, इसलिए दिखाने के लिए कोई लक्ष्य नहीं है।",
+      "columns": {
+        "goal": "लक्ष्य",
+        "dueDate": "नियत तिथि",
+        "progress": "प्रगति",
+        "status": "स्थिति",
+        "updated": "अपडेट किया गया",
+        "actions": "कार्रवाइयाँ"
+      },
+      "rowActions": {
+        "view": "लक्ष्य देखें {title}",
+        "updateProgress": "{title} की प्रगति अपडेट करें"
       }
+    },
+    "goalDetail": {
+      "title": "लक्ष्य विवरण",
+      "description": "लक्ष्य विवरण, प्रगति और प्रबंधन कार्रवाइयाँ।",
+      "loading": "लक्ष्य विवरण लोड हो रहा है",
+      "notFoundTitle": "लक्ष्य नहीं मिला",
+      "notFoundDescription": "यह लक्ष्य हटा दिया गया हो सकता है या आपके लिए उपलब्ध नहीं है।",
+      "errorTitle": "लक्ष्य विवरण लोड नहीं हो सका",
+      "detailsTitle": "लक्ष्य जानकारी",
+      "fields": {
+        "employee": "कर्मचारी",
+        "employeeCode": "कर्मचारी कोड",
+        "department": "विभाग",
+        "title": "शीर्षक",
+        "dueDate": "नियत तिथि",
+        "status": "स्थिति",
+        "progress": "प्रगति",
+        "createdBy": "बनाने वाला",
+        "createdAt": "बनाया गया",
+        "updatedAt": "अपडेट किया गया",
+        "description": "विवरण"
+      },
+      "actions": {
+        "edit": "संपादित करें",
+        "delete": "हटाएँ",
+        "updateProgress": "प्रगति अपडेट करें"
+      }
+    },
+    "goalForm": {
+      "createTitle": "नया लक्ष्य",
+      "createDescription": "किसी कर्मचारी के लिए प्रदर्शन लक्ष्य बनाएँ।",
+      "editTitle": "लक्ष्य संपादित करें",
+      "editDescription": "{name} के लक्ष्य को अपडेट करें।",
+      "sectionEmployee": "कर्मचारी और लक्ष्य",
+      "sectionDetails": "विवरण और समय-सीमा",
+      "sectionProgress": "स्थिति और प्रगति",
+      "employeeLabel": "कर्मचारी",
+      "employeePlaceholder": "एक कर्मचारी चुनें",
+      "employeeHint": "केवल आपके प्रबंधन दायरे के कर्मचारी स्वीकार किए जाते हैं।",
+      "employeeLockedHint": "लक्ष्य बनने के बाद कर्मचारी बदला नहीं जा सकता।",
+      "employeeSelfOption": "{name} (आप)",
+      "employeeLookupRestricted": "कर्मचारी लोड करने के लिए कर्मचारी निर्देशिका पहुँच आवश्यक है। आप अपने लिए लक्ष्य बना सकते हैं।",
+      "employeeLookupEmpty": "चुनने के लिए कोई कर्मचारी उपलब्ध नहीं है।",
+      "titleLabel": "लक्ष्य शीर्षक",
+      "titlePlaceholder": "जैसे: ग्राहक संतुष्टि सुधारें",
+      "descriptionLabel": "विवरण",
+      "descriptionPlaceholder": "लक्ष्य, अपेक्षित परिणाम और सफलता कैसे मापी जाएगी, बताएं।",
+      "dueDateLabel": "नियत तिथि",
+      "dueDateHint": "वैकल्पिक। YYYY-MM-DD प्रारूप उपयोग करें।",
+      "statusLabel": "स्थिति",
+      "progressLabel": "प्रगति",
+      "progressHint": "0 से 100 तक पूर्ण संख्या। प्रगति अपडेट करने से लक्ष्य की स्थिति भी अपडेट होती है।",
+      "submitCreate": "लक्ष्य बनाएँ",
+      "submitEdit": "परिवर्तन सहेजें",
+      "saving": "सहेजा जा रहा है…",
+      "created": "लक्ष्य बनाया गया",
+      "updated": "लक्ष्य अपडेट किया गया",
+      "saveErrorTitle": "लक्ष्य सहेजा नहीं जा सका",
+      "lookupError": "कर्मचारी सूची लोड नहीं हो सकी। बाद में पुनः प्रयास करें या अपनी अनुमतियाँ जाँचें।"
+    },
+    "goalValidation": {
+      "employeeRequired": "एक कर्मचारी चुनें",
+      "titleRequired": "लक्ष्य शीर्षक आवश्यक है",
+      "titleTooShort": "लक्ष्य शीर्षक कम से कम {min} अक्षरों का होना चाहिए",
+      "titleTooLong": "लक्ष्य शीर्षक {max} अक्षरों से अधिक नहीं हो सकता",
+      "descriptionTooLong": "विवरण {max} अक्षरों से अधिक नहीं हो सकता",
+      "dueDateInvalid": "वैध नियत तिथि दर्ज करें",
+      "progressRequired": "प्रगति आवश्यक है",
+      "progressInvalid": "प्रगति {min} और {max} के बीच पूर्ण संख्या होनी चाहिए"
+    },
+    "goalProgress": {
+      "title": "प्रगति अपडेट करें",
+      "description": "{title} के लिए अपनी प्रगति दर्ज करें।",
+      "currentProgress": "वर्तमान प्रगति: {progress}",
+      "progressLabel": "प्रगति",
+      "progressHint": "0 से 100 तक पूर्ण संख्या। लक्ष्य की स्थिति स्वचालित रूप से अपडेट होती है।",
+      "submit": "प्रगति सहेजें",
+      "saving": "सहेजा जा रहा है…",
+      "updated": "लक्ष्य प्रगति अपडेट की गई",
+      "errorTitle": "लक्ष्य प्रगति अपडेट नहीं हो सकी"
+    },
+    "goalLifecycle": {
+      "deleteTitle": "{name} का लक्ष्य हटाएँ?",
+      "deleteDescription": "यह लक्ष्य और उसकी प्रगति को स्थायी रूप से हटा देगा। यह क्रिया पूर्ववत नहीं की जा सकती।",
+      "deleteConfirm": "लक्ष्य हटाएँ",
+      "deleteWorking": "हटाया जा रहा है…",
+      "deleted": "लक्ष्य हटाया गया",
+      "deleteErrorTitle": "लक्ष्य हटाया नहीं जा सका"
+    },
+    "feedback": {
+      "loading": "फ़ीडबैक लोड हो रहा है",
+      "caption": "इस संगठन में प्रदर्शन फ़ीडबैक",
+      "errorTitle": "फ़ीडबैक लोड नहीं हो सका",
+      "emptyTitle": "अभी कोई फ़ीडबैक नहीं",
+      "emptyDescription": "किसी कर्मचारी के साथ प्रशंसा, रचनात्मक टिप्पणियाँ या सामान्य अवलोकन साझा करने के लिए फ़ीडबैक बनाएँ।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई फ़ीडबैक मेल नहीं खाता",
+      "noMatchesDescription": "दूसरा फ़िल्टर आज़माएँ या अपने फ़िल्टर साफ़ करें।",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "filtersLabel": "फ़ीडबैक फ़िल्टर",
+      "employeeLabel": "कर्मचारी",
+      "allEmployees": "सभी कर्मचारी",
+      "departmentLabel": "विभाग",
+      "allDepartments": "सभी विभाग",
+      "typeLabel": "प्रकार",
+      "allTypes": "सभी प्रकार",
+      "sortByLabel": "इसके अनुसार क्रमबद्ध करें",
+      "sortOrderLabel": "क्रम",
+      "order": {
+        "ascending": "आरोही",
+        "descending": "अवरोही"
+      },
+      "sort": {
+        "createdAt": "निर्माण तिथि",
+        "type": "प्रकार"
+      },
+      "add": "नया फ़ीडबैक",
+      "columns": {
+        "employee": "कर्मचारी",
+        "type": "प्रकार",
+        "content": "फ़ीडबैक",
+        "review": "समीक्षा",
+        "author": "लेखक",
+        "createdAt": "बनाया गया",
+        "actions": "कार्रवाइयाँ"
+      },
+      "rowActions": {
+        "view": "{name} का फ़ीडबैक देखें",
+        "edit": "{name} का फ़ीडबैक संपादित करें",
+        "delete": "{name} का फ़ीडबैक हटाएँ"
+      },
+      "accessTitle": "प्रदर्शन अनुमति आवश्यक है",
+      "accessDescription": "इस संगठन में फ़ीडबैक देखने के लिए आपको प्रदर्शन अनुमति चाहिए।"
+    },
+    "myFeedback": {
+      "loading": "आपका फ़ीडबैक लोड हो रहा है",
+      "caption": "मेरा फ़ीडबैक",
+      "errorTitle": "आपका फ़ीडबैक लोड नहीं हो सका",
+      "emptyTitle": "अभी कोई फ़ीडबैक नहीं",
+      "emptyDescription": "आपके साथ साझा किया गया फ़ीडबैक यहाँ दिखाई देगा।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई फ़ीडबैक मेल नहीं खाता",
+      "noMatchesDescription": "दूसरा प्रकार आज़माएँ या अपने फ़िल्टर साफ़ करें।",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "typeLabel": "प्रकार",
+      "allTypes": "सभी प्रकार",
+      "filtersLabel": "मेरे फ़ीडबैक फ़िल्टर",
+      "profileRequiredTitle": "कर्मचारी प्रोफ़ाइल आवश्यक है",
+      "profileRequiredDescription": "आपका खाता अभी किसी कर्मचारी प्रोफ़ाइल से जुड़ा नहीं है, इसलिए दिखाने के लिए कोई फ़ीडबैक नहीं है।",
+      "columns": {
+        "type": "प्रकार",
+        "content": "फ़ीडबैक",
+        "review": "समीक्षा",
+        "author": "लेखक",
+        "createdAt": "बनाया गया",
+        "actions": "कार्रवाइयाँ"
+      },
+      "rowActions": {
+        "view": "{author} का फ़ीडबैक देखें"
+      }
+    },
+    "feedbackDetail": {
+      "title": "फ़ीडबैक विवरण",
+      "description": "फ़ीडबैक सामग्री, लेखक और लिंक की गई समीक्षा।",
+      "loading": "फ़ीडबैक विवरण लोड हो रहा है",
+      "notFoundTitle": "फ़ीडबैक नहीं मिला",
+      "notFoundDescription": "यह फ़ीडबैक हटा दिया गया हो सकता है या आपके लिए उपलब्ध नहीं है।",
+      "errorTitle": "फ़ीडबैक विवरण लोड नहीं हो सका",
+      "detailsTitle": "फ़ीडबैक जानकारी",
+      "fields": {
+        "employee": "कर्मचारी",
+        "employeeCode": "कर्मचारी कोड",
+        "department": "विभाग",
+        "type": "प्रकार",
+        "author": "लेखक",
+        "review": "समीक्षा",
+        "content": "फ़ीडबैक",
+        "createdAt": "बनाया गया"
+      },
+      "reviewValue": "{cycle} · {status}",
+      "reviewNotLinked": "किसी समीक्षा से लिंक नहीं",
+      "actions": {
+        "edit": "संपादित करें",
+        "delete": "हटाएँ"
+      }
+    },
+    "feedbackForm": {
+      "createTitle": "नया फ़ीडबैक",
+      "createDescription": "किसी कर्मचारी के साथ प्रदर्शन फ़ीडबैक साझा करें। फ़ीडबैक आपके खाते के नाम पर दर्ज होगा।",
+      "editTitle": "फ़ीडबैक संपादित करें",
+      "editDescription": "{name} का फ़ीडबैक अपडेट करें।",
+      "sectionEmployee": "कर्मचारी और समीक्षा",
+      "sectionContent": "फ़ीडबैक",
+      "employeeLabel": "कर्मचारी",
+      "employeePlaceholder": "एक कर्मचारी चुनें",
+      "employeeHint": "केवल आपके प्रबंधन दायरे के कर्मचारी स्वीकार किए जाते हैं।",
+      "employeeLockedHint": "फ़ीडबैक बनने के बाद कर्मचारी बदला नहीं जा सकता।",
+      "employeeSelfOption": "{name} (आप)",
+      "employeeLookupRestricted": "कर्मचारी लोड करने के लिए कर्मचारी निर्देशिका पहुँच आवश्यक है। आप अपने लिए फ़ीडबैक जोड़ सकते हैं।",
+      "employeeLookupEmpty": "चुनने के लिए कोई कर्मचारी उपलब्ध नहीं है।",
+      "reviewLabel": "लिंक की गई समीक्षा",
+      "reviewPlaceholder": "एक समीक्षा चुनें",
+      "reviewUnset": "कोई लिंक की गई समीक्षा नहीं",
+      "reviewHint": "वैकल्पिक। चयनित कर्मचारी की प्रदर्शन समीक्षा चुनें।",
+      "reviewLookupError": "इस कर्मचारी की समीक्षाएँ लोड नहीं हो सकीं। आप बिना समीक्षा लिंक किए भी फ़ीडबैक जोड़ सकते हैं।",
+      "reviewLookupEmpty": "इस कर्मचारी के लिए कोई प्रदर्शन समीक्षा नहीं मिली।",
+      "reviewLockedHint": "फ़ीडबैक बनने के बाद लिंक की गई समीक्षा बदली नहीं जा सकती।",
+      "reviewNotLinked": "किसी समीक्षा से लिंक नहीं",
+      "typeLabel": "प्रकार",
+      "contentLabel": "फ़ीडबैक",
+      "contentPlaceholder": "विशिष्ट और कार्रवाई योग्य फ़ीडबैक साझा करें।",
+      "submitCreate": "फ़ीडबैक बनाएँ",
+      "submitEdit": "परिवर्तन सहेजें",
+      "saving": "सहेजा जा रहा है…",
+      "created": "फ़ीडबैक बनाया गया",
+      "updated": "फ़ीडबैक अपडेट किया गया",
+      "saveErrorTitle": "फ़ीडबैक सहेजा नहीं जा सका",
+      "lookupError": "कर्मचारी सूची लोड नहीं हो सकी। बाद में पुनः प्रयास करें या अपनी अनुमतियाँ जाँचें।"
+    },
+    "feedbackValidation": {
+      "employeeRequired": "एक कर्मचारी चुनें",
+      "reviewInvalid": "वैध समीक्षा चुनें",
+      "contentRequired": "फ़ीडबैक आवश्यक है",
+      "contentTooLong": "फ़ीडबैक {max} अक्षरों से अधिक नहीं हो सकता"
+    },
+    "feedbackLifecycle": {
+      "deleteTitle": "{name} का फ़ीडबैक हटाएँ?",
+      "deleteDescription": "यह फ़ीडबैक प्रविष्टि स्थायी रूप से हटा देगा। यह क्रिया पूर्ववत नहीं की जा सकती।",
+      "deleteConfirm": "फ़ीडबैक हटाएँ",
+      "deleteWorking": "हटाया जा रहा है…",
+      "deleted": "फ़ीडबैक हटाया गया",
+      "deleteErrorTitle": "फ़ीडबैक हटाया नहीं जा सका"
     }
   }
 }

@@ -10,15 +10,31 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { FeatureLockedCard } from "@/features/dashboard/feature-locked-card";
 
-export function PerformanceSkeleton() {
+export interface PerformanceStateHeader {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+interface PerformanceSkeletonProps {
+  header?: PerformanceStateHeader;
+  loadingLabel?: string;
+}
+
+export function PerformanceSkeleton({ header, loadingLabel }: PerformanceSkeletonProps) {
   const t = useTranslations("performance");
+  const resolvedHeader = header ?? {
+    eyebrow: t("header.eyebrow"),
+    title: t("header.title"),
+    description: t("header.description"),
+  };
   return (
     <div className="flex flex-col gap-6" role="status" aria-live="polite">
-      <span className="sr-only">{t("loading")}</span>
+      <span className="sr-only">{loadingLabel ?? t("loading")}</span>
       <PageHeader
-        eyebrow={t("header.eyebrow")}
-        title={t("header.title")}
-        description={t("header.description")}
+        eyebrow={resolvedHeader.eyebrow}
+        title={resolvedHeader.title}
+        description={resolvedHeader.description}
       />
       <Card>
         <CardContent className="space-y-3 p-4 sm:p-5">
@@ -45,23 +61,39 @@ export function PerformanceSkeleton() {
   );
 }
 
-export function PerformanceAccessState() {
+interface PerformanceAccessStateProps {
+  header?: PerformanceStateHeader;
+  title?: string;
+  description?: string;
+  actionLabel?: string;
+}
+
+export function PerformanceAccessState({
+  header,
+  title,
+  description,
+  actionLabel,
+}: PerformanceAccessStateProps) {
   const t = useTranslations("performance");
+  const resolvedEyebrow = header?.eyebrow ?? t("header.eyebrow");
+  const resolvedTitle = title ?? header?.title ?? t("access.title");
+  const resolvedDescription =
+    description ?? header?.description ?? t("access.description");
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        eyebrow={t("header.eyebrow")}
-        title={t("access.title")}
-        description={t("access.description")}
+        eyebrow={resolvedEyebrow}
+        title={resolvedTitle}
+        description={resolvedDescription}
       />
       <Card>
         <EmptyState
           icon={ShieldAlert}
-          title={t("access.title")}
-          description={t("access.description")}
+          title={resolvedTitle}
+          description={resolvedDescription}
           action={
             <Button asChild variant="outline">
-              <Link href="/dashboard">{t("access.action")}</Link>
+              <Link href="/dashboard">{actionLabel ?? t("access.action")}</Link>
             </Button>
           }
         />
@@ -70,14 +102,23 @@ export function PerformanceAccessState() {
   );
 }
 
-export function PerformanceFeatureState() {
+interface PerformanceFeatureStateProps {
+  header?: PerformanceStateHeader;
+}
+
+export function PerformanceFeatureState({ header }: PerformanceFeatureStateProps) {
   const t = useTranslations("performance");
+  const resolvedHeader = header ?? {
+    eyebrow: t("header.eyebrow"),
+    title: t("header.title"),
+    description: t("header.description"),
+  };
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        eyebrow={t("header.eyebrow")}
-        title={t("header.title")}
-        description={t("header.description")}
+        eyebrow={resolvedHeader.eyebrow}
+        title={resolvedHeader.title}
+        description={resolvedHeader.description}
       />
       <FeatureLockedCard
         title={t("access.featureTitle")}

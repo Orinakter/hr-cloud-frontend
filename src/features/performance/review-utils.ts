@@ -10,8 +10,8 @@ import type {
   UpdateReviewInput,
 } from "@/types/api";
 import {
+  isValidPerformanceDateOnly,
   PERFORMANCE_ALL_YEARS,
-  PERFORMANCE_DATE_ONLY_PATTERN,
   PERFORMANCE_PAGE_SIZE,
   REVIEW_RATING_MAX,
   type ReviewSortBy,
@@ -117,21 +117,7 @@ export function hasMyReviewFilters(filters: {
   );
 }
 
-export function isValidReviewDateOnly(value: string): boolean {
-  if (!PERFORMANCE_DATE_ONLY_PATTERN.test(value)) {
-    return false;
-  }
-  const [year, month, day] = value.split("-").map(Number);
-  if (year === undefined || month === undefined || day === undefined) {
-    return false;
-  }
-  const date = new Date(year, month - 1, day);
-  return (
-    date.getFullYear() === year &&
-    date.getMonth() === month - 1 &&
-    date.getDate() === day
-  );
-}
+export const isValidReviewDateOnly = isValidPerformanceDateOnly;
 
 export function defaultReviewFormValues(): ReviewFormValues {
   return {
