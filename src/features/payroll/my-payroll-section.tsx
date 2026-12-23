@@ -48,6 +48,7 @@ import {
 import { resolvePayrollError } from "./payroll-errors";
 import { buildMyPayslipListQuery, hasMyPayslipFilters } from "./payroll-utils";
 import { PayrollAccessCard, PayrollFeatureCard } from "./payroll-states";
+import { PayslipDetailSheet } from "./runs/payslip-detail-sheet";
 
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1);
 
@@ -59,6 +60,7 @@ export function MyPayrollSection() {
   const [yearFilter, setYearFilter] = useState(PAYROLL_ALL_YEARS);
   const [monthFilter, setMonthFilter] = useState(PAYROLL_ALL_MONTHS);
   const [page, setPage] = useState(1);
+  const [selectedPayslip, setSelectedPayslip] = useState<Payslip | null>(null);
 
   const salaryQuery = useQuery({
     queryKey: queryKeys.payroll.mySalary,
@@ -278,6 +280,22 @@ export function MyPayrollSection() {
         </span>
       ),
     },
+    {
+      id: "actions",
+      header: t("my.columns.actions"),
+      cell: (payslip) => (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setSelectedPayslip(payslip)}
+          aria-label={t("my.viewPayslip", {
+            period: formatMonthYear(payslip.payrollRun.year, payslip.payrollRun.month, locale),
+          })}
+        >
+          {t("my.view")}
+        </Button>
+      ),
+    },
   ];
 
   const payslipEmptyState = hasFilters ? (
@@ -434,6 +452,16 @@ export function MyPayrollSection() {
           }
         />
       </section>
+
+      <PayslipDetailSheet
+        payslipId={selectedPayslip?.id ?? null}
+        initialPayslip={selectedPayslip}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedPayslip(null);
+          }
+        }}
+      />
     </div>
   );
 }

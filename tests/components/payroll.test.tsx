@@ -22,6 +22,7 @@ import {
   getMyPayslips,
   getMySalary,
   getPayrollSummary,
+  getPayslip,
   getSalaries,
   getSalaryComponents,
   updateSalaryComponent,
@@ -104,6 +105,7 @@ vi.mock("@/lib/api/payroll", () => ({
   getMySalary: vi.fn(),
   upsertEmployeeSalary: vi.fn(),
   getMyPayslips: vi.fn(),
+  getPayslip: vi.fn(),
 }));
 
 vi.mock("@/lib/api/employees", () => ({
@@ -132,6 +134,7 @@ const mockedGetSalaries = vi.mocked(getSalaries);
 const mockedGetMySalary = vi.mocked(getMySalary);
 const mockedUpsertEmployeeSalary = vi.mocked(upsertEmployeeSalary);
 const mockedGetMyPayslips = vi.mocked(getMyPayslips);
+const mockedGetPayslip = vi.mocked(getPayslip);
 const mockedGetEmployees = vi.mocked(getEmployees);
 const mockedGetDepartments = vi.mocked(getDepartments);
 const mockedGetOrganization = vi.mocked(getOrganization);
@@ -467,6 +470,7 @@ beforeEach(() => {
   mockedGetMySalary.mockReset();
   mockedUpsertEmployeeSalary.mockReset();
   mockedGetMyPayslips.mockReset();
+  mockedGetPayslip.mockReset();
   mockedGetEmployees.mockReset();
   mockedGetDepartments.mockReset();
   mockedGetOrganization.mockReset();
@@ -497,6 +501,7 @@ beforeEach(() => {
     data: payslipsFixture,
     meta: { page: 1, limit: 10, total: payslipsFixture.length, totalPages: 1 },
   });
+  mockedGetPayslip.mockResolvedValue(payslipsFixture[0]!);
   mockedGetEmployees.mockResolvedValue({
     data: employeesFixture,
     meta: { page: 1, limit: 100, total: employeesFixture.length, totalPages: 1 },
@@ -1453,6 +1458,39 @@ describe("MyPayrollSection", () => {
     ).toBeInTheDocument();
     expect(
       within(januaryRow).getByText(formatDateOnly("2026-02-01T00:00:00.000Z", "en")),
+    ).toBeInTheDocument();
+  });
+
+  it("opens own payslip details from the payslip table", async () => {
+    const user = userEvent.setup();
+    renderWithClient(<MyPayrollSection />);
+    const period = formatMonthYear(currentYear, 1, "en");
+    await screen.findByText(period);
+
+    await user.click(
+      screen.getByRole("button", {
+        name: enMessages.payroll.my.viewPayslip.replace("{period}", period),
+      }),
+    );
+    const sheet = await screen.findByRole("dialog");
+    await waitFor(() => {
+      expect(mockedGetPayslip).toHaveBeenCalledWith("pay-1");
+    });
+    expect(
+      within(sheet).getByRole("heading", { name: enMessages.payroll.payslipDetail.title }),
+    ).toBeInTheDocument();
+    expect(
+      await within(sheet).findByText(
+        enMessages.payroll.payslipDetail.description
+          .replace("{name}", "Ayesha Rahman")
+          .replace("{period}", period),
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(sheet).getAllByText(formatCents(450000, "USD", "en")).length,
+    ).toBeGreaterThan(0);
+    expect(
+      within(sheet).getByText(enMessages.payroll.payslipDetail.breakdownEmptyTitle),
     ).toBeInTheDocument();
   });
 

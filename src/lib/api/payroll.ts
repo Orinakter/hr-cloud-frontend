@@ -99,7 +99,7 @@ export interface PayrollRunListQuery {
   year?: number;
   month?: number;
   status?: PayrollRunStatus;
-  sortBy?: "year" | "month" | "status" | "createdAt" | "updatedAt";
+  sortBy?: "year" | "month" | "createdAt" | "totalNetCents";
   sortOrder?: SortOrder;
 }
 
@@ -156,7 +156,7 @@ export interface PayslipListQuery {
   year?: number;
   month?: number;
   status?: PayslipStatus;
-  sortBy?: "createdAt" | "netSalaryCents" | "status";
+  sortBy?: "createdAt" | "netSalaryCents" | "grossSalaryCents";
   sortOrder?: SortOrder;
 }
 

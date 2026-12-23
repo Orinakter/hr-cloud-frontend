@@ -1393,8 +1393,8 @@ export interface PayrollCostPoint {
   year: number;
   month: number;
   period: string;
-  status: PayrollRunStatus;
-  currency: string;
+  status: PayrollRunStatus | null;
+  currency: string | null;
   grossCents: number;
   deductionsCents: number;
   netCents: number;

@@ -99,6 +99,12 @@
       "payroll": {
         "title": "Payroll",
         "description": "Review payroll totals, configure salary components, manage employee salaries and view your own salary and payslips."
+      },
+      "payrollRuns": {
+        "title": "Payroll runs",
+        "description": "Create and manage payroll runs, process or pay payroll, and review payslips and payroll analytics.",
+        "detailTitle": "Payroll run details",
+        "detailDescription": "Review payroll run totals, payslips and lifecycle actions."
       }
     }
   },
@@ -3039,8 +3045,11 @@
         "net": "Net pay",
         "status": "Status",
         "issued": "Issued",
-        "paid": "Paid"
-      }
+        "paid": "Paid",
+        "actions": "Actions"
+      },
+      "view": "View",
+      "viewPayslip": "View payslip for {period}"
     },
     "payslipStatus": {
       "DRAFT": "Draft",
@@ -3063,7 +3072,11 @@
       "currencyRequired": "Currency is required",
       "currencyInvalid": "Currency must be a 3-letter ISO code (e.g. USD)",
       "effectiveFromRequired": "Effective date is required",
-      "effectiveFromInvalid": "Effective date must be a valid date in YYYY-MM-DD format"
+      "effectiveFromInvalid": "Effective date must be a valid date in YYYY-MM-DD format",
+      "monthRequired": "Month is required",
+      "monthInvalid": "Select a valid month between 1 and 12",
+      "yearRequired": "Year is required",
+      "yearInvalid": "Select a valid four-digit year"
     },
     "errors": {
       "network": "We couldn't reach the server. Check your connection and try again.",
@@ -3083,6 +3096,206 @@
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
         "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    },
+    "runs": {
+      "title": "Payroll runs",
+      "description": "Create payroll runs, review totals and manage processing, payment and cancellation.",
+      "listTitle": "Payroll runs list",
+      "caption": "Payroll runs in this organization",
+      "create": "Create payroll run",
+      "loading": "Loading payroll runs",
+      "filtersLabel": "Payroll run filters",
+      "yearLabel": "Payroll year",
+      "yearAll": "All years",
+      "monthLabel": "Payroll month",
+      "monthAll": "All months",
+      "statusLabel": "Run status",
+      "statusAll": "All statuses",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "clearFilters": "Clear filters",
+      "errorTitle": "We couldn't load payroll runs",
+      "view": "View run",
+      "rowActions": {
+        "view": "View payroll run for {period}"
+      },
+      "sort": {
+        "createdAt": "Created date",
+        "year": "Year",
+        "month": "Month",
+        "totalNetCents": "Total net"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "columns": {
+        "period": "Period",
+        "status": "Status",
+        "employees": "Employees",
+        "payslips": "Payslips",
+        "gross": "Gross",
+        "deductions": "Deductions",
+        "net": "Net",
+        "created": "Created",
+        "actions": "Actions"
+      },
+      "emptyTitle": "No payroll runs yet",
+      "emptyDescription": "Create a payroll run for a month to generate payslips from active employee salaries.",
+      "noMatchesTitle": "No payroll runs match your filters",
+      "noMatchesDescription": "Try a different period or status, or clear your filters."
+    },
+    "runForm": {
+      "title": "Create payroll run",
+      "description": "Select the month and year to generate payslips for active employees with an effective salary.",
+      "errorTitle": "We couldn't create the payroll run",
+      "monthLabel": "Month",
+      "monthPlaceholder": "Select month",
+      "yearLabel": "Year",
+      "yearPlaceholder": "Select year",
+      "hint": "Employees need an active salary effective on or before the last day of the selected month. Only one payroll run can exist per month and year.",
+      "submit": "Create run",
+      "creating": "Creating…",
+      "created": "Payroll run created"
+    },
+    "runDetail": {
+      "loading": "Loading payroll run",
+      "back": "Back to payroll runs",
+      "description": "Review the run totals, payslips and lifecycle actions for this payroll period.",
+      "detailsTitle": "Run details",
+      "detailsDescription": "Status, timestamps and ownership for this payroll run.",
+      "notFoundTitle": "Payroll run not found",
+      "notFoundDescription": "This payroll run doesn't exist or is no longer available.",
+      "errorTitle": "We couldn't load the payroll run",
+      "noDepartment": "No department",
+      "notAvailable": "Not available",
+      "cards": {
+        "gross": "Total gross",
+        "deductions": "Total deductions",
+        "net": "Total net",
+        "employees": "Employees covered",
+        "payslipsHint": "{count} payslips generated"
+      },
+      "fields": {
+        "period": "Period",
+        "status": "Status",
+        "currency": "Currency",
+        "created": "Created",
+        "processedBy": "Processed by",
+        "processedAt": "Processed at",
+        "paidAt": "Paid at",
+        "updated": "Last updated"
+      },
+      "actions": {
+        "process": {
+          "button": "Process run",
+          "title": "Process payroll run?",
+          "description": "Process the {period} payroll run and issue its payslips. You can still cancel the run before payment.",
+          "confirm": "Process run",
+          "working": "Processing…",
+          "success": "Payroll run processed"
+        },
+        "pay": {
+          "button": "Mark as paid",
+          "title": "Mark payroll run as paid?",
+          "description": "Mark the {period} payroll run and its payslips as paid. This action cannot be undone.",
+          "confirm": "Mark as paid",
+          "working": "Updating…",
+          "success": "Payroll run marked as paid"
+        },
+        "cancel": {
+          "button": "Cancel run",
+          "title": "Cancel payroll run?",
+          "description": "Cancel the {period} payroll run and reset its payslips to draft. This action cannot be undone.",
+          "confirm": "Cancel run",
+          "working": "Cancelling…",
+          "success": "Payroll run cancelled"
+        }
+      },
+      "payslips": {
+        "title": "Payslips",
+        "description": "Payslips generated for this payroll run.",
+        "caption": "Payslips in this payroll run",
+        "emptyTitle": "No payslips in this run",
+        "emptyDescription": "This payroll run does not contain any payslips.",
+        "view": "View",
+        "viewPayslip": "View payslip for {name}",
+        "columns": {
+          "employee": "Employee",
+          "department": "Department",
+          "basic": "Basic",
+          "gross": "Gross",
+          "deductions": "Deductions",
+          "net": "Net",
+          "status": "Status",
+          "actions": "Actions"
+        }
+      }
+    },
+    "payslipDetail": {
+      "title": "Payslip details",
+      "description": "Payslip for {name} · {period}",
+      "descriptionGeneric": "Detailed salary breakdown for the selected payslip.",
+      "loading": "Loading payslip",
+      "notFoundTitle": "Payslip not found",
+      "notFoundDescription": "This payslip doesn't exist or isn't available to you.",
+      "errorTitle": "We couldn't load the payslip",
+      "summaryTitle": "Salary summary",
+      "basicSalary": "Basic salary",
+      "gross": "Gross salary",
+      "deductions": "Total deductions",
+      "net": "Net pay",
+      "period": "Payroll period",
+      "currency": "Currency",
+      "issued": "Issued on",
+      "paid": "Paid on",
+      "breakdownTitle": "Breakdown",
+      "earningsTitle": "Earnings",
+      "deductionsTitle": "Deductions",
+      "noEarnings": "No earning breakdown recorded.",
+      "noDeductions": "No deduction breakdown recorded.",
+      "breakdownEmptyTitle": "No breakdown details recorded",
+      "breakdownEmptyDescription": "Only the salary summary is available for this payslip."
+    },
+    "analytics": {
+      "title": "Payroll analytics",
+      "description": "Track gross pay, deductions and net pay across payroll runs in the selected date range.",
+      "lockedTitle": "Payroll analytics",
+      "lockedDescription": "Upgrade to a plan with advanced analytics and payroll to see payroll cost trends.",
+      "lockedAction": "View plans",
+      "rangeTitle": "Date range",
+      "rangeDescription": "Choose the start and end dates (maximum {days} days).",
+      "fromLabel": "From",
+      "toLabel": "To",
+      "apply": "Apply range",
+      "rangeInvalid": "Enter valid start and end dates.",
+      "rangeOrder": "The start date must be on or before the end date.",
+      "rangeTooLong": "The date range can be at most {days} days.",
+      "chartTitle": "Payroll cost trend",
+      "chartDescription": "Monthly gross pay, deductions and net pay from {from} to {to}.",
+      "seriesGross": "Gross",
+      "seriesDeductions": "Deductions",
+      "seriesNet": "Net",
+      "summary": "Gross pay was {gross} with {deductions} in deductions and {net} in net pay across {runs} payroll runs covering {employees} employees.",
+      "emptyTitle": "No payroll data in this range",
+      "emptyDescription": "No payroll runs were processed in the selected date range. Try a wider range.",
+      "errorTitle": "We couldn't load payroll analytics",
+      "loading": "Loading payroll analytics",
+      "currencyNote": "Amounts shown in {currency}.",
+      "cards": {
+        "gross": "Gross pay",
+        "deductions": "Deductions",
+        "net": "Net pay",
+        "runs": "Payroll runs",
+        "employees": "Employees covered"
+      },
+      "columns": {
+        "period": "Period",
+        "gross": "Gross",
+        "deductions": "Deductions",
+        "net": "Net",
+        "employees": "Employees"
       }
     }
   }
