@@ -71,7 +71,9 @@ export const queryKeys = {
   },
   payroll: {
     summary: (year: number | undefined) => ["payroll", "summary", year ?? "all"] as const,
+    componentsAll: ["payroll", "components"] as const,
     components: (params: unknown) => ["payroll", "components", params] as const,
+    salariesAll: ["payroll", "salaries"] as const,
     salaries: (params: unknown) => ["payroll", "salaries", params] as const,
     mySalary: ["payroll", "salaries", "me"] as const,
     runs: (params: unknown) => ["payroll", "runs", params] as const,

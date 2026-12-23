@@ -95,6 +95,10 @@
       "leaveBalances": {
         "title": "अवकाश शेष",
         "description": "प्रत्येक अवकाश वर्ष के लिए कर्मचारी अवकाश पात्रता, उपयोग किए गए दिन और शेष राशि की समीक्षा और प्रबंधन करें।"
+      },
+      "payroll": {
+        "title": "पेरोल",
+        "description": "पेरोल योग देखें, वेतन घटक कॉन्फ़िगर करें, कर्मचारी वेतन प्रबंधित करें और अपना वेतन व वेतन पर्चियाँ देखें।"
       }
     }
   },
@@ -2788,6 +2792,296 @@
         "VALIDATION_ERROR": "कृपया हाइलाइट किए गए फ़ील्ड जाँचें और फिर प्रयास करें।",
         "FORBIDDEN": "आपको यह कार्य करने की अनुमति नहीं है।",
         "FEATURE_NOT_AVAILABLE": "यह सुविधा आपके वर्तमान प्लान पर उपलब्ध नहीं है।",
+        "UNAUTHORIZED": "आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।"
+      }
+    }
+  },
+  "payroll": {
+    "header": {
+      "eyebrow": "पेरोल",
+      "title": "पेरोल",
+      "description": "पेरोल योग देखें, वेतन घटक कॉन्फ़िगर करें, कर्मचारी वेतन प्रबंधित करें और अपना वेतन व वेतन पर्चियाँ देखें।"
+    },
+    "loading": "पेरोल लोड हो रहा है",
+    "access": {
+      "title": "पेरोल पहुँच आवश्यक",
+      "description": "पेरोल जानकारी देखने और प्रबंधित करने के लिए आपको पेरोल पहुँच अनुमति चाहिए।",
+      "action": "डैशबोर्ड पर जाएँ",
+      "featureTitle": "पेरोल के लिए पेरोल मॉड्यूल आवश्यक है",
+      "featureDescription": "पेरोल प्रबंधन शामिल करने के लिए अपना प्लान अपग्रेड करें और अपने संगठन के वेतन संसाधित करें।",
+      "featureAction": "प्लान देखें"
+    },
+    "tabs": {
+      "label": "पेरोल अनुभाग",
+      "overview": "सारांश",
+      "components": "वेतन घटक",
+      "salaries": "कर्मचारी वेतन",
+      "my": "मेरा पेरोल"
+    },
+    "status": {
+      "active": "सक्रिय",
+      "inactive": "निष्क्रिय"
+    },
+    "statusFilter": {
+      "all": "सभी स्थितियाँ",
+      "active": "सक्रिय",
+      "inactive": "निष्क्रिय"
+    },
+    "overview": {
+      "title": "पेरोल सारांश",
+      "description": "चयनित अवधि के रद्द न किए गए पेरोल रनों के योग।",
+      "filtersLabel": "पेरोल सारांश फ़िल्टर",
+      "yearLabel": "पेरोल वर्ष",
+      "yearAll": "सभी वर्ष",
+      "loading": "पेरोल सारांश लोड हो रहा है",
+      "errorTitle": "पेरोल सारांश लोड नहीं हो सका",
+      "cards": {
+        "loadingLabel": "सारांश लोड हो रहा है",
+        "gross": "कुल सकल",
+        "deductions": "कुल कटौतियाँ",
+        "net": "कुल शुद्ध",
+        "runs": "पेरोल रन",
+        "employees": "शामिल कर्मचारी"
+      },
+      "currencyNote": "राशियाँ {currency} में दिखाई गई हैं।",
+      "totalsHint": "रद्द न किए गए पेरोल रनों के आधार पर।",
+      "emptyTitle": "अभी कोई पेरोल रन नहीं",
+      "emptyDescription": "पेरोल रन बनने के बाद उनके योग और स्थिति विवरण यहाँ दिखेंगे।",
+      "byStatus": {
+        "title": "स्थिति के अनुसार रन",
+        "description": "चयनित अवधि के पेरोल रन की गिनती।",
+        "DRAFT": "ड्राफ़्ट",
+        "PROCESSED": "संसाधित",
+        "PAID": "भुगतान किया गया",
+        "CANCELLED": "रद्द"
+      }
+    },
+    "components": {
+      "title": "वेतन घटक",
+      "description": "अपने संगठन के पेरोल की गणना के लिए उपयोग होने वाले भत्ते और कटौतियाँ परिभाषित करें।",
+      "add": "घटक जोड़ें",
+      "caption": "इस संगठन के वेतन घटक",
+      "errorTitle": "वेतन घटक लोड नहीं हो सके",
+      "searchLabel": "वेतन घटक खोजें",
+      "searchPlaceholder": "नाम से घटक खोजें",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "filtersLabel": "वेतन घटक फ़िल्टर",
+      "typeLabel": "घटक प्रकार",
+      "typeAll": "सभी प्रकार",
+      "typeEarning": "भत्ता",
+      "typeDeduction": "कटौती",
+      "statusLabel": "सक्रिय स्थिति",
+      "sortByLabel": "क्रमबद्ध करें",
+      "sortOrderLabel": "क्रम दिशा",
+      "sort": {
+        "name": "घटक का नाम",
+        "createdAt": "बनाने की तारीख",
+        "updatedAt": "अद्यतन तारीख"
+      },
+      "order": {
+        "ascending": "आरोही",
+        "descending": "अवरोही"
+      },
+      "columns": {
+        "name": "घटक",
+        "type": "प्रकार",
+        "value": "मान",
+        "status": "स्थिति",
+        "updated": "अंतिम अद्यतन",
+        "actions": "क्रियाएँ"
+      },
+      "rowActions": {
+        "edit": "{name} संपादित करें",
+        "delete": "{name} हटाएँ"
+      },
+      "emptyTitle": "अभी कोई वेतन घटक नहीं",
+      "emptyDescription": "पेरोल गणना शुरू करने के लिए अपना पहला भत्ता या कटौती घटक जोड़ें।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई वेतन घटक मेल नहीं खाता",
+      "noMatchesDescription": "कोई अन्य खोज आज़माएँ या फ़िल्टर साफ़ करें।"
+    },
+    "componentForm": {
+      "createTitle": "वेतन घटक जोड़ें",
+      "createDescription": "एक भत्ता या कटौती घटक बनाएँ। प्रतिशत घटक मूल वेतन के आधार पर गणना किए जाते हैं।",
+      "editTitle": "वेतन घटक संपादित करें",
+      "editDescription": "{name} का कॉन्फ़िगरेशन अपडेट करें।",
+      "nameLabel": "घटक का नाम",
+      "namePlaceholder": "जैसे: मकान किराया भत्ता",
+      "typeLabel": "घटक प्रकार",
+      "typePlaceholder": "प्रकार चुनें",
+      "calculationTypeLabel": "गणना प्रकार",
+      "calculationTypePlaceholder": "गणना चुनें",
+      "calculationFixed": "निश्चित राशि",
+      "calculationPercentage": "मूल वेतन का प्रतिशत",
+      "fixedAmountLabel": "निश्चित राशि",
+      "fixedAmountPlaceholder": "जैसे: 500.00",
+      "fixedAmountHint": "मुख्य मुद्रा इकाई में राशि दर्ज करें, अधिकतम 2 दशमलव स्थान (अधिकतम {max})।",
+      "percentageLabel": "प्रतिशत",
+      "percentagePlaceholder": "जैसे: 10",
+      "percentageHint": "{min} से {max} के बीच प्रतिशत दर्ज करें, अधिकतम 2 दशमलव स्थान।",
+      "activeLabel": "सक्रिय घटक",
+      "activeHint": "पेरोल रन बनाते समय निष्क्रिय घटकों को अनदेखा किया जाता है।",
+      "activeOn": "सक्रिय",
+      "activeOff": "निष्क्रिय",
+      "saveErrorTitle": "वेतन घटक सहेजा नहीं जा सका",
+      "submitCreate": "घटक सहेजें",
+      "submitEdit": "बदलाव सहेजें",
+      "saving": "सहेजा जा रहा है…",
+      "created": "वेतन घटक बनाया गया",
+      "updated": "वेतन घटक अपडेट किया गया"
+    },
+    "deleteComponent": {
+      "title": "वेतन घटक हटाएँ?",
+      "description": "\"{name}\" हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
+      "confirm": "घटक हटाएँ",
+      "working": "हटाया जा रहा है…",
+      "deleted": "वेतन घटक हटाया गया",
+      "errorTitle": "वेतन घटक हटाया नहीं जा सका"
+    },
+    "salaries": {
+      "title": "कर्मचारी वेतन",
+      "description": "कर्मचारियों के मूल वेतन, मुद्रा और प्रभावी तारीखें देखें और आवश्यकता होने पर वेतन विवरण अपडेट करें।",
+      "add": "वेतन जोड़ें",
+      "caption": "इस संगठन में कर्मचारियों के वेतन",
+      "errorTitle": "कर्मचारियों के वेतन लोड नहीं हो सके",
+      "searchLabel": "कर्मचारी वेतन खोजें",
+      "searchPlaceholder": "नाम, कोड या ईमेल से कर्मचारी खोजें",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "filtersLabel": "कर्मचारी वेतन फ़िल्टर",
+      "departmentLabel": "विभाग",
+      "departmentPlaceholder": "विभाग चुनें",
+      "departmentAll": "सभी विभाग",
+      "statusLabel": "सक्रिय स्थिति",
+      "sortByLabel": "क्रमबद्ध करें",
+      "sortOrderLabel": "क्रम दिशा",
+      "sort": {
+        "effectiveFrom": "प्रभावी तारीख",
+        "baseSalaryCents": "मूल वेतन",
+        "createdAt": "बनाने की तारीख"
+      },
+      "order": {
+        "ascending": "आरोही",
+        "descending": "अवरोही"
+      },
+      "noDepartment": "कोई विभाग नहीं",
+      "columns": {
+        "employee": "कर्मचारी",
+        "department": "विभाग",
+        "baseSalary": "मूल वेतन",
+        "effectiveFrom": "प्रभावी तारीख",
+        "status": "स्थिति",
+        "updated": "अंतिम अद्यतन",
+        "actions": "क्रियाएँ"
+      },
+      "rowActions": {
+        "edit": "{name} का वेतन संपादित करें"
+      },
+      "emptyTitle": "अभी कोई वेतन नहीं",
+      "emptyDescription": "कर्मचारी को पेरोल रन में शामिल करने के लिए मूल वेतन जोड़ें।",
+      "noMatchesTitle": "आपके फ़िल्टर से कोई वेतन मेल नहीं खाता",
+      "noMatchesDescription": "कोई अन्य खोज आज़माएँ या फ़िल्टर साफ़ करें।"
+    },
+    "salaryForm": {
+      "createTitle": "कर्मचारी वेतन जोड़ें",
+      "createDescription": "कर्मचारी का मूल वेतन, मुद्रा और प्रभावी तारीख निर्धारित करें। उसी कर्मचारी का मौजूदा वेतन अपडेट होगा।",
+      "editTitle": "कर्मचारी वेतन संपादित करें",
+      "editDescription": "{name} का वेतन विवरण अपडेट करें।",
+      "editLockedNotice": "मौजूदा वेतन रिकॉर्ड के लिए कर्मचारी बदला नहीं जा सकता।",
+      "employeeLabel": "कर्मचारी",
+      "employeePlaceholder": "कर्मचारी चुनें",
+      "employeeOption": "{name} ({code})",
+      "baseSalaryLabel": "मूल वेतन",
+      "baseSalaryPlaceholder": "जैसे: 4500.00",
+      "baseSalaryHint": "मुख्य मुद्रा इकाई में वेतन दर्ज करें, अधिकतम 2 दशमलव स्थान (अधिकतम {max})।",
+      "currencyLabel": "मुद्रा",
+      "currencyPlaceholder": "USD",
+      "currencyHint": "3 अक्षरों का ISO मुद्रा कोड दर्ज करें, जैसे USD।",
+      "effectiveFromLabel": "प्रभावी तारीख",
+      "effectiveFromHint": "जिस तारीख से यह वेतन प्रभावी होगा (YYYY-MM-DD)।",
+      "activeLabel": "सक्रिय वेतन",
+      "activeHint": "पेरोल रन बनाते समय निष्क्रिय वेतन को अनदेखा किया जाता है।",
+      "saveErrorTitle": "वेतन सहेजा नहीं जा सका",
+      "submitCreate": "वेतन सहेजें",
+      "submitEdit": "बदलाव सहेजें",
+      "saving": "सहेजा जा रहा है…",
+      "saved": "वेतन सहेजा गया"
+    },
+    "my": {
+      "salaryTitle": "मेरा वेतन",
+      "salaryDescription": "आपके संगठन द्वारा दर्ज आपके वर्तमान मूल वेतन का विवरण।",
+      "salaryLoading": "आपका वेतन लोड हो रहा है",
+      "salaryProfileTitle": "कर्मचारी प्रोफ़ाइल आवश्यक",
+      "salaryProfileDescription": "वेतन विवरण देखने के लिए कर्मचारी प्रोफ़ाइल आवश्यक है। अपने HR प्रशासक से संपर्क करें।",
+      "salaryEmptyTitle": "अभी कोई वेतन जानकारी नहीं",
+      "salaryEmptyDescription": "आपके संगठन ने अभी आपकी प्रोफ़ाइल के लिए वेतन विवरण नहीं जोड़ा है।",
+      "salaryErrorTitle": "आपका वेतन लोड नहीं हो सका",
+      "baseSalary": "मूल वेतन",
+      "effectiveFrom": "प्रभावी तारीख",
+      "currency": "मुद्रा",
+      "updated": "अंतिम अद्यतन",
+      "payslipsTitle": "मेरी वेतन पर्चियाँ",
+      "payslipsDescription": "अपनी नौकरी की जारी और भुगतान की गई वेतन पर्चियाँ देखें।",
+      "filtersLabel": "वेतन पर्ची फ़िल्टर",
+      "yearLabel": "वेतन पर्ची वर्ष",
+      "yearAll": "सभी वर्ष",
+      "monthLabel": "वेतन पर्ची माह",
+      "monthAll": "सभी माह",
+      "clearFilters": "फ़िल्टर साफ़ करें",
+      "payslipsCaption": "मेरी वेतन पर्चियाँ",
+      "payslipsErrorTitle": "आपकी वेतन पर्चियाँ लोड नहीं हो सकीं",
+      "payslipsEmptyTitle": "अभी कोई वेतन पर्ची नहीं",
+      "payslipsEmptyDescription": "पेरोल संसाधित होने के बाद आपकी जारी और भुगतान की गई वेतन पर्चियाँ यहाँ दिखेंगी।",
+      "payslipsNoMatchesTitle": "आपके फ़िल्टर से कोई वेतन पर्ची मेल नहीं खाती",
+      "payslipsNoMatchesDescription": "कोई अन्य अवधि चुनें या फ़िल्टर साफ़ करें।",
+      "columns": {
+        "period": "अवधि",
+        "gross": "सकल",
+        "deductions": "कटौतियाँ",
+        "net": "शुद्ध वेतन",
+        "status": "स्थिति",
+        "issued": "जारी",
+        "paid": "भुगतान"
+      }
+    },
+    "payslipStatus": {
+      "DRAFT": "ड्राफ़्ट",
+      "ISSUED": "जारी",
+      "PAID": "भुगतान किया गया"
+    },
+    "validation": {
+      "nameRequired": "घटक का नाम आवश्यक है",
+      "nameTooShort": "घटक का नाम कम से कम {min} अक्षरों का होना चाहिए",
+      "nameTooLong": "घटक का नाम अधिकतम {max} अक्षरों का होना चाहिए",
+      "typeRequired": "घटक प्रकार आवश्यक है",
+      "calculationTypeRequired": "गणना प्रकार आवश्यक है",
+      "fixedAmountRequired": "निश्चित राशि आवश्यक है",
+      "fixedAmountInvalid": "निश्चित राशि {min} और {max} के बीच होनी चाहिए, अधिकतम 2 दशमलव स्थानों के साथ",
+      "percentageRequired": "प्रतिशत आवश्यक है",
+      "percentageInvalid": "प्रतिशत {min} और {max} के बीच होना चाहिए, अधिकतम 2 दशमलव स्थानों के साथ",
+      "employeeRequired": "कर्मचारी आवश्यक है",
+      "baseSalaryRequired": "मूल वेतन आवश्यक है",
+      "baseSalaryInvalid": "मूल वेतन {min} और {max} के बीच होना चाहिए, अधिकतम 2 दशमलव स्थानों के साथ",
+      "currencyRequired": "मुद्रा आवश्यक है",
+      "currencyInvalid": "मुद्रा 3 अक्षरों का ISO कोड होना चाहिए (जैसे USD)",
+      "effectiveFromRequired": "प्रभावी तारीख आवश्यक है",
+      "effectiveFromInvalid": "प्रभावी तारीख YYYY-MM-DD प्रारूप में मान्य तारीख होनी चाहिए"
+    },
+    "errors": {
+      "network": "सर्वर से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें और फिर प्रयास करें।",
+      "generic": "कुछ गलत हो गया। कृपया फिर प्रयास करें।",
+      "codes": {
+        "EMPLOYEE_NOT_FOUND": "चयनित कर्मचारी नहीं मिला।",
+        "SALARY_NOT_FOUND": "इस कर्मचारी के लिए वेतन जानकारी नहीं जोड़ी गई है।",
+        "EMPLOYEE_PROFILE_REQUIRED": "इस क्रिया के लिए कर्मचारी प्रोफ़ाइल आवश्यक है।",
+        "SALARY_COMPONENT_NOT_FOUND": "वेतन घटक नहीं मिला।",
+        "SALARY_COMPONENT_NAME_TAKEN": "इस नाम का वेतन घटक पहले से मौजूद है।",
+        "PAYROLL_RUN_NOT_FOUND": "पेरोल रन नहीं मिला।",
+        "PAYROLL_PERIOD_EXISTS": "इस माह और वर्ष के लिए पेरोल रन पहले से मौजूद है।",
+        "PAYROLL_RUN_INVALID_STATE": "वर्तमान स्थिति में इस पेरोल रन पर यह क्रिया नहीं की जा सकती।",
+        "PAYROLL_NO_ELIGIBLE_EMPLOYEES": "इस अवधि के लिए प्रभावी वेतन वाले कोई सक्रिय कर्मचारी नहीं मिले।",
+        "PAYSLIP_NOT_FOUND": "वेतन पर्ची नहीं मिली।",
+        "VALIDATION_ERROR": "कृपया चिह्नित फ़ील्ड जाँचें और फिर प्रयास करें।",
+        "FORBIDDEN": "आपको यह क्रिया करने की अनुमति नहीं है।",
+        "FEATURE_NOT_AVAILABLE": "यह सुविधा आपके वर्तमान प्लान में उपलब्ध नहीं है।",
         "UNAUTHORIZED": "आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।"
       }
     }

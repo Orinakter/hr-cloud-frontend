@@ -95,6 +95,10 @@
       "leaveBalances": {
         "title": "Leave balances",
         "description": "Review and manage employee leave entitlements, used days and remaining balances for each leave year."
+      },
+      "payroll": {
+        "title": "Payroll",
+        "description": "Review payroll totals, configure salary components, manage employee salaries and view your own salary and payslips."
       }
     }
   },
@@ -2785,6 +2789,296 @@
         "LEAVE_TYPE_NOT_FOUND": "The selected leave type could not be found.",
         "LEAVE_BALANCE_BELOW_USED": "Allocated days cannot be lower than the already used days.",
         "EMPLOYEE_PROFILE_REQUIRED": "An employee profile is required for this action.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again."
+      }
+    }
+  },
+  "payroll": {
+    "header": {
+      "eyebrow": "Payroll",
+      "title": "Payroll",
+      "description": "Review payroll totals, configure salary components, manage employee salaries and view your own salary and payslips."
+    },
+    "loading": "Loading payroll",
+    "access": {
+      "title": "Payroll access required",
+      "description": "You need payroll access permission to view and manage payroll information.",
+      "action": "Go to dashboard",
+      "featureTitle": "Payroll requires the Payroll module",
+      "featureDescription": "Upgrade your plan to include payroll management and process salaries for your organization.",
+      "featureAction": "View plans"
+    },
+    "tabs": {
+      "label": "Payroll sections",
+      "overview": "Overview",
+      "components": "Salary components",
+      "salaries": "Employee salaries",
+      "my": "My payroll"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "statusFilter": {
+      "all": "All statuses",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "overview": {
+      "title": "Payroll overview",
+      "description": "Totals for non-cancelled payroll runs in the selected period.",
+      "filtersLabel": "Payroll overview filters",
+      "yearLabel": "Payroll year",
+      "yearAll": "All years",
+      "loading": "Loading payroll summary",
+      "errorTitle": "We couldn't load the payroll summary",
+      "cards": {
+        "loadingLabel": "Loading summary",
+        "gross": "Total gross",
+        "deductions": "Total deductions",
+        "net": "Total net",
+        "runs": "Payroll runs",
+        "employees": "Employees covered"
+      },
+      "currencyNote": "Amounts shown in {currency}.",
+      "totalsHint": "Based on non-cancelled payroll runs.",
+      "emptyTitle": "No payroll runs yet",
+      "emptyDescription": "Once payroll runs are created, their totals and status breakdown will appear here.",
+      "byStatus": {
+        "title": "Runs by status",
+        "description": "Payroll run counts for the selected period.",
+        "DRAFT": "Draft",
+        "PROCESSED": "Processed",
+        "PAID": "Paid",
+        "CANCELLED": "Cancelled"
+      }
+    },
+    "components": {
+      "title": "Salary components",
+      "description": "Define earnings and deductions used to calculate payroll for your organization.",
+      "add": "Add component",
+      "caption": "Salary components in this organization",
+      "errorTitle": "We couldn't load salary components",
+      "searchLabel": "Search salary components",
+      "searchPlaceholder": "Search components by name",
+      "clearFilters": "Clear filters",
+      "filtersLabel": "Salary component filters",
+      "typeLabel": "Component type",
+      "typeAll": "All types",
+      "typeEarning": "Earning",
+      "typeDeduction": "Deduction",
+      "statusLabel": "Active status",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "name": "Component name",
+        "createdAt": "Created date",
+        "updatedAt": "Updated date"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "columns": {
+        "name": "Component",
+        "type": "Type",
+        "value": "Value",
+        "status": "Status",
+        "updated": "Last updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "edit": "Edit {name}",
+        "delete": "Delete {name}"
+      },
+      "emptyTitle": "No salary components yet",
+      "emptyDescription": "Add your first earning or deduction component to build payroll calculations.",
+      "noMatchesTitle": "No salary components match your filters",
+      "noMatchesDescription": "Try a different search or clear your filters."
+    },
+    "componentForm": {
+      "createTitle": "Add salary component",
+      "createDescription": "Create an earning or deduction component. Percentage components are calculated from basic salary.",
+      "editTitle": "Edit salary component",
+      "editDescription": "Update the configuration for {name}.",
+      "nameLabel": "Component name",
+      "namePlaceholder": "e.g. House Rent Allowance",
+      "typeLabel": "Component type",
+      "typePlaceholder": "Select type",
+      "calculationTypeLabel": "Calculation type",
+      "calculationTypePlaceholder": "Select calculation",
+      "calculationFixed": "Fixed amount",
+      "calculationPercentage": "Percentage of basic salary",
+      "fixedAmountLabel": "Fixed amount",
+      "fixedAmountPlaceholder": "e.g. 500.00",
+      "fixedAmountHint": "Enter the amount in major currency units, with up to 2 decimal places (maximum {max}).",
+      "percentageLabel": "Percentage",
+      "percentagePlaceholder": "e.g. 10",
+      "percentageHint": "Enter a percentage between {min} and {max}, with up to 2 decimal places.",
+      "activeLabel": "Active component",
+      "activeHint": "Inactive components are ignored when payroll runs are created.",
+      "activeOn": "Active",
+      "activeOff": "Inactive",
+      "saveErrorTitle": "We couldn't save the salary component",
+      "submitCreate": "Save component",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "created": "Salary component created",
+      "updated": "Salary component updated"
+    },
+    "deleteComponent": {
+      "title": "Delete salary component?",
+      "description": "Delete \"{name}\"? This cannot be undone.",
+      "confirm": "Delete component",
+      "working": "Deleting…",
+      "deleted": "Salary component deleted",
+      "errorTitle": "We couldn't delete the salary component"
+    },
+    "salaries": {
+      "title": "Employee salaries",
+      "description": "Review employee base salaries, currencies and effective dates, and upsert salary details when needed.",
+      "add": "Add salary",
+      "caption": "Employee salaries in this organization",
+      "errorTitle": "We couldn't load employee salaries",
+      "searchLabel": "Search employee salaries",
+      "searchPlaceholder": "Search employees by name, code or email",
+      "clearFilters": "Clear filters",
+      "filtersLabel": "Employee salary filters",
+      "departmentLabel": "Department",
+      "departmentPlaceholder": "Select department",
+      "departmentAll": "All departments",
+      "statusLabel": "Active status",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "effectiveFrom": "Effective date",
+        "baseSalaryCents": "Base salary",
+        "createdAt": "Created date"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "noDepartment": "No department",
+      "columns": {
+        "employee": "Employee",
+        "department": "Department",
+        "baseSalary": "Base salary",
+        "effectiveFrom": "Effective from",
+        "status": "Status",
+        "updated": "Last updated",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "edit": "Edit salary for {name}"
+      },
+      "emptyTitle": "No salaries yet",
+      "emptyDescription": "Add a base salary for an employee to include them in payroll runs.",
+      "noMatchesTitle": "No employee salaries match your filters",
+      "noMatchesDescription": "Try a different search or clear your filters."
+    },
+    "salaryForm": {
+      "createTitle": "Add employee salary",
+      "createDescription": "Set the base salary, currency and effective date for an employee. Existing salaries for the same employee are updated.",
+      "editTitle": "Edit employee salary",
+      "editDescription": "Update salary details for {name}.",
+      "editLockedNotice": "The employee cannot be changed for an existing salary record.",
+      "employeeLabel": "Employee",
+      "employeePlaceholder": "Select employee",
+      "employeeOption": "{name} ({code})",
+      "baseSalaryLabel": "Base salary",
+      "baseSalaryPlaceholder": "e.g. 4500.00",
+      "baseSalaryHint": "Enter the salary in major currency units, with up to 2 decimal places (maximum {max}).",
+      "currencyLabel": "Currency",
+      "currencyPlaceholder": "USD",
+      "currencyHint": "Enter a 3-letter ISO currency code, e.g. USD.",
+      "effectiveFromLabel": "Effective from",
+      "effectiveFromHint": "The date this salary becomes effective (YYYY-MM-DD).",
+      "activeLabel": "Active salary",
+      "activeHint": "Inactive salaries are ignored when payroll runs are created.",
+      "saveErrorTitle": "We couldn't save the salary",
+      "submitCreate": "Save salary",
+      "submitEdit": "Save changes",
+      "saving": "Saving…",
+      "saved": "Salary saved"
+    },
+    "my": {
+      "salaryTitle": "My salary",
+      "salaryDescription": "Your current base salary details as recorded by your organization.",
+      "salaryLoading": "Loading your salary",
+      "salaryProfileTitle": "Employee profile required",
+      "salaryProfileDescription": "An employee profile is required to view salary details. Contact your HR administrator.",
+      "salaryEmptyTitle": "No salary information yet",
+      "salaryEmptyDescription": "Your organization has not added salary details for your profile yet.",
+      "salaryErrorTitle": "We couldn't load your salary",
+      "baseSalary": "Base salary",
+      "effectiveFrom": "Effective from",
+      "currency": "Currency",
+      "updated": "Last updated",
+      "payslipsTitle": "My payslips",
+      "payslipsDescription": "View issued and paid payslips for your employment.",
+      "filtersLabel": "Payslip filters",
+      "yearLabel": "Payslip year",
+      "yearAll": "All years",
+      "monthLabel": "Payslip month",
+      "monthAll": "All months",
+      "clearFilters": "Clear filters",
+      "payslipsCaption": "My payslips",
+      "payslipsErrorTitle": "We couldn't load your payslips",
+      "payslipsEmptyTitle": "No payslips yet",
+      "payslipsEmptyDescription": "Your issued and paid payslips will appear here once payroll is processed.",
+      "payslipsNoMatchesTitle": "No payslips match your filters",
+      "payslipsNoMatchesDescription": "Try a different period or clear your filters.",
+      "columns": {
+        "period": "Period",
+        "gross": "Gross",
+        "deductions": "Deductions",
+        "net": "Net pay",
+        "status": "Status",
+        "issued": "Issued",
+        "paid": "Paid"
+      }
+    },
+    "payslipStatus": {
+      "DRAFT": "Draft",
+      "ISSUED": "Issued",
+      "PAID": "Paid"
+    },
+    "validation": {
+      "nameRequired": "Component name is required",
+      "nameTooShort": "Component name must be at least {min} characters",
+      "nameTooLong": "Component name must be at most {max} characters",
+      "typeRequired": "Component type is required",
+      "calculationTypeRequired": "Calculation type is required",
+      "fixedAmountRequired": "Fixed amount is required",
+      "fixedAmountInvalid": "Fixed amount must be between {min} and {max}, with up to 2 decimal places",
+      "percentageRequired": "Percentage is required",
+      "percentageInvalid": "Percentage must be between {min} and {max}, with up to 2 decimal places",
+      "employeeRequired": "Employee is required",
+      "baseSalaryRequired": "Base salary is required",
+      "baseSalaryInvalid": "Base salary must be between {min} and {max}, with up to 2 decimal places",
+      "currencyRequired": "Currency is required",
+      "currencyInvalid": "Currency must be a 3-letter ISO code (e.g. USD)",
+      "effectiveFromRequired": "Effective date is required",
+      "effectiveFromInvalid": "Effective date must be a valid date in YYYY-MM-DD format"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "codes": {
+        "EMPLOYEE_NOT_FOUND": "The selected employee could not be found.",
+        "SALARY_NOT_FOUND": "Salary information has not been added for this employee.",
+        "EMPLOYEE_PROFILE_REQUIRED": "An employee profile is required for this action.",
+        "SALARY_COMPONENT_NOT_FOUND": "The salary component could not be found.",
+        "SALARY_COMPONENT_NAME_TAKEN": "A salary component with this name already exists.",
+        "PAYROLL_RUN_NOT_FOUND": "The payroll run could not be found.",
+        "PAYROLL_PERIOD_EXISTS": "A payroll run already exists for this month and year.",
+        "PAYROLL_RUN_INVALID_STATE": "This payroll run cannot perform that action in its current status.",
+        "PAYROLL_NO_ELIGIBLE_EMPLOYEES": "No active employees with an effective salary were found for this period.",
+        "PAYSLIP_NOT_FOUND": "The payslip could not be found.",
         "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
         "FORBIDDEN": "You don't have permission to perform this action.",
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",

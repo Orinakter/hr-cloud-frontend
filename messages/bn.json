@@ -95,6 +95,10 @@
       "leaveBalances": {
         "title": "ছুটির ব্যালেন্স",
         "description": "প্রতিটি ছুটির বছরের জন্য কর্মচারীর ছুটির এনটাইটেলমেন্ট, ব্যবহৃত দিন ও অবশিষ্ট ব্যালেন্স পর্যালোচনা ও পরিচালনা করুন।"
+      },
+      "payroll": {
+        "title": "পেরোল",
+        "description": "পেরোল মোট দেখুন, বেতন উপাদান কনফিগার করুন, কর্মচারীর বেতন পরিচালনা করুন এবং নিজের বেতন ও পে-স্লিপ দেখুন।"
       }
     }
   },
@@ -2789,6 +2793,296 @@
         "FORBIDDEN": "এই কাজটি করার অনুমতি আপনার নেই।",
         "FEATURE_NOT_AVAILABLE": "এই বৈশিষ্ট্যটি আপনার বর্তমান প্ল্যানে উপলব্ধ নয়।",
         "UNAUTHORIZED": "আপনার সেশন মেয়াদোত্তীর্ণ হয়েছে। অনুগ্রহ করে আবার সাইন ইন করুন।"
+      }
+    }
+  },
+  "payroll": {
+    "header": {
+      "eyebrow": "পেরোল",
+      "title": "পেরোল",
+      "description": "পেরোল মোট দেখুন, বেতন উপাদান কনফিগার করুন, কর্মচারীর বেতন পরিচালনা করুন এবং নিজের বেতন ও পে-স্লিপ দেখুন।"
+    },
+    "loading": "পেরোল লোড হচ্ছে",
+    "access": {
+      "title": "পেরোল অ্যাক্সেস প্রয়োজন",
+      "description": "পেরোল তথ্য দেখতে ও পরিচালনা করতে আপনার পেরোল অ্যাক্সেস অনুমতি প্রয়োজন।",
+      "action": "ড্যাশবোর্ডে যান",
+      "featureTitle": "পেরোলের জন্য পেরোল মডিউল প্রয়োজন",
+      "featureDescription": "পেরোল ব্যবস্থাপনা অন্তর্ভুক্ত করতে আপনার প্ল্যান আপগ্রেড করুন এবং আপনার প্রতিষ্ঠানের বেতন প্রক্রিয়া করুন।",
+      "featureAction": "প্ল্যান দেখুন"
+    },
+    "tabs": {
+      "label": "পেরোল বিভাগসমূহ",
+      "overview": "সারসংক্ষেপ",
+      "components": "বেতন উপাদান",
+      "salaries": "কর্মচারীর বেতন",
+      "my": "আমার পেরোল"
+    },
+    "status": {
+      "active": "সক্রিয়",
+      "inactive": "নিষ্ক্রিয়"
+    },
+    "statusFilter": {
+      "all": "সব অবস্থা",
+      "active": "সক্রিয়",
+      "inactive": "নিষ্ক্রিয়"
+    },
+    "overview": {
+      "title": "পেরোল সারসংক্ষেপ",
+      "description": "নির্বাচিত সময়ের বাতিল নয় এমন পেরোল রানের মোট।",
+      "filtersLabel": "পেরোল সারসংক্ষেপ ফিল্টার",
+      "yearLabel": "পেরোল বছর",
+      "yearAll": "সব বছর",
+      "loading": "পেরোল সারসংক্ষেপ লোড হচ্ছে",
+      "errorTitle": "পেরোল সারসংক্ষেপ লোড করা যায়নি",
+      "cards": {
+        "loadingLabel": "সারসংক্ষেপ লোড হচ্ছে",
+        "gross": "মোট গ্রস",
+        "deductions": "মোট কর্তন",
+        "net": "মোট নেট",
+        "runs": "পেরোল রান",
+        "employees": "অন্তর্ভুক্ত কর্মচারী"
+      },
+      "currencyNote": "পরিমাণ {currency}-এ দেখানো হয়েছে।",
+      "totalsHint": "বাতিল নয় এমন পেরোল রানের ভিত্তিতে।",
+      "emptyTitle": "এখনো কোনো পেরোল রান নেই",
+      "emptyDescription": "পেরোল রান তৈরি হলে তাদের মোট ও স্ট্যাটাস বিভাজন এখানে দেখা যাবে।",
+      "byStatus": {
+        "title": "স্ট্যাটাস অনুযায়ী রান",
+        "description": "নির্বাচিত সময়ের পেরোল রান গণনা।",
+        "DRAFT": "খসড়া",
+        "PROCESSED": "প্রক্রিয়াকৃত",
+        "PAID": "পরিশোধিত",
+        "CANCELLED": "বাতিল"
+      }
+    },
+    "components": {
+      "title": "বেতন উপাদান",
+      "description": "আপনার প্রতিষ্ঠানের পেরোল গণনার জন্য ব্যবহৃত আয় ও কর্তন সংজ্ঞায়িত করুন।",
+      "add": "উপাদান যোগ করুন",
+      "caption": "এই প্রতিষ্ঠানের বেতন উপাদান",
+      "errorTitle": "বেতন উপাদান লোড করা যায়নি",
+      "searchLabel": "বেতন উপাদান খুঁজুন",
+      "searchPlaceholder": "নাম দিয়ে উপাদান খুঁজুন",
+      "clearFilters": "ফিল্টার মুছুন",
+      "filtersLabel": "বেতন উপাদান ফিল্টার",
+      "typeLabel": "উপাদানের ধরন",
+      "typeAll": "সব ধরন",
+      "typeEarning": "আয়",
+      "typeDeduction": "কর্তন",
+      "statusLabel": "সক্রিয় অবস্থা",
+      "sortByLabel": "সাজান",
+      "sortOrderLabel": "সাজানোর ক্রম",
+      "sort": {
+        "name": "উপাদানের নাম",
+        "createdAt": "তৈরির তারিখ",
+        "updatedAt": "হালনাগাদের তারিখ"
+      },
+      "order": {
+        "ascending": "ঊর্ধ্বক্রম",
+        "descending": "নিম্নক্রম"
+      },
+      "columns": {
+        "name": "উপাদান",
+        "type": "ধরন",
+        "value": "মান",
+        "status": "অবস্থা",
+        "updated": "শেষ হালনাগাদ",
+        "actions": "কার্যক্রম"
+      },
+      "rowActions": {
+        "edit": "সম্পাদনা {name}",
+        "delete": "{name} মুছুন"
+      },
+      "emptyTitle": "এখনো কোনো বেতন উপাদান নেই",
+      "emptyDescription": "পেরোল গণনা তৈরি করতে আপনার প্রথম আয় বা কর্তন উপাদান যোগ করুন।",
+      "noMatchesTitle": "আপনার ফিল্টারের সাথে কোনো বেতন উপাদান মেলে না",
+      "noMatchesDescription": "অন্য কিছু খুঁজুন বা ফিল্টার মুছুন।"
+    },
+    "componentForm": {
+      "createTitle": "বেতন উপাদান যোগ করুন",
+      "createDescription": "একটি আয় বা কর্তন উপাদান তৈরি করুন। শতাংশ উপাদান মূল বেতনের ভিত্তিতে গণনা করা হয়।",
+      "editTitle": "বেতন উপাদান সম্পাদনা করুন",
+      "editDescription": "{name}-এর কনফিগারেশন হালনাগাদ করুন।",
+      "nameLabel": "উপাদানের নাম",
+      "namePlaceholder": "যেমন: বাড়ি ভাড়া ভাতা",
+      "typeLabel": "উপাদানের ধরন",
+      "typePlaceholder": "ধরন নির্বাচন করুন",
+      "calculationTypeLabel": "গণনার ধরন",
+      "calculationTypePlaceholder": "গণনা নির্বাচন করুন",
+      "calculationFixed": "নির্দিষ্ট পরিমাণ",
+      "calculationPercentage": "মূল বেতনের শতাংশ",
+      "fixedAmountLabel": "নির্দিষ্ট পরিমাণ",
+      "fixedAmountPlaceholder": "যেমন: 500.00",
+      "fixedAmountHint": "প্রধান মুদ্রা এককে পরিমাণ লিখুন, সর্বোচ্চ ২ দশমিক স্থান (সর্বোচ্চ {max})।",
+      "percentageLabel": "শতাংশ",
+      "percentagePlaceholder": "যেমন: 10",
+      "percentageHint": "{min} থেকে {max}-এর মধ্যে শতাংশ লিখুন, সর্বোচ্চ ২ দশমিক স্থান।",
+      "activeLabel": "সক্রিয় উপাদান",
+      "activeHint": "পেরোল রান তৈরি করার সময় নিষ্ক্রিয় উপাদান উপেক্ষা করা হয়।",
+      "activeOn": "সক্রিয়",
+      "activeOff": "নিষ্ক্রিয়",
+      "saveErrorTitle": "বেতন উপাদান সংরক্ষণ করা যায়নি",
+      "submitCreate": "উপাদান সংরক্ষণ করুন",
+      "submitEdit": "পরিবর্তন সংরক্ষণ করুন",
+      "saving": "সংরক্ষণ হচ্ছে…",
+      "created": "বেতন উপাদান তৈরি হয়েছে",
+      "updated": "বেতন উপাদান হালনাগাদ হয়েছে"
+    },
+    "deleteComponent": {
+      "title": "বেতন উপাদান মুছবেন?",
+      "description": "\"{name}\" মুছবেন? এটি ফিরিয়ে আনা যাবে না।",
+      "confirm": "উপাদান মুছুন",
+      "working": "মুছে ফেলা হচ্ছে…",
+      "deleted": "বেতন উপাদান মুছে ফেলা হয়েছে",
+      "errorTitle": "বেতন উপাদান মুছে ফেলা যায়নি"
+    },
+    "salaries": {
+      "title": "কর্মচারীর বেতন",
+      "description": "কর্মচারীর মূল বেতন, মুদ্রা ও কার্যকর তারিখ দেখুন এবং প্রয়োজনে বেতনের তথ্য সংরক্ষণ করুন।",
+      "add": "বেতন যোগ করুন",
+      "caption": "এই প্রতিষ্ঠানের কর্মচারীদের বেতন",
+      "errorTitle": "কর্মচারীদের বেতন লোড করা যায়নি",
+      "searchLabel": "কর্মচারীদের বেতন খুঁজুন",
+      "searchPlaceholder": "নাম, কোড বা ইমেইল দিয়ে কর্মচারী খুঁজুন",
+      "clearFilters": "ফিল্টার মুছুন",
+      "filtersLabel": "কর্মচারীর বেতন ফিল্টার",
+      "departmentLabel": "বিভাগ",
+      "departmentPlaceholder": "বিভাগ নির্বাচন করুন",
+      "departmentAll": "সব বিভাগ",
+      "statusLabel": "সক্রিয় অবস্থা",
+      "sortByLabel": "সাজান",
+      "sortOrderLabel": "সাজানোর ক্রম",
+      "sort": {
+        "effectiveFrom": "কার্যকর তারিখ",
+        "baseSalaryCents": "মূল বেতন",
+        "createdAt": "তৈরির তারিখ"
+      },
+      "order": {
+        "ascending": "ঊর্ধ্বক্রম",
+        "descending": "নিম্নক্রম"
+      },
+      "noDepartment": "কোনো বিভাগ নেই",
+      "columns": {
+        "employee": "কর্মচারী",
+        "department": "বিভাগ",
+        "baseSalary": "মূল বেতন",
+        "effectiveFrom": "কার্যকর তারিখ",
+        "status": "অবস্থা",
+        "updated": "শেষ হালনাগাদ",
+        "actions": "কার্যক্রম"
+      },
+      "rowActions": {
+        "edit": "{name}-এর বেতন সম্পাদনা করুন"
+      },
+      "emptyTitle": "এখনো কোনো বেতন নেই",
+      "emptyDescription": "কর্মচারীকে পেরোল রানে অন্তর্ভুক্ত করতে একটি মূল বেতন যোগ করুন।",
+      "noMatchesTitle": "আপনার ফিল্টারের সাথে কোনো বেতন মেলে না",
+      "noMatchesDescription": "অন্য কিছু খুঁজুন বা ফিল্টার মুছুন।"
+    },
+    "salaryForm": {
+      "createTitle": "কর্মচারীর বেতন যোগ করুন",
+      "createDescription": "একজন কর্মচারীর মূল বেতন, মুদ্রা ও কার্যকর তারিখ নির্ধারণ করুন। একই কর্মচারীর বিদ্যমান বেতন হালনাগাদ হবে।",
+      "editTitle": "কর্মচারীর বেতন সম্পাদনা করুন",
+      "editDescription": "{name}-এর বেতনের তথ্য হালনাগাদ করুন।",
+      "editLockedNotice": "বিদ্যমান বেতন রেকর্ডের জন্য কর্মচারী পরিবর্তন করা যাবে না।",
+      "employeeLabel": "কর্মচারী",
+      "employeePlaceholder": "কর্মচারী নির্বাচন করুন",
+      "employeeOption": "{name} ({code})",
+      "baseSalaryLabel": "মূল বেতন",
+      "baseSalaryPlaceholder": "যেমন: 4500.00",
+      "baseSalaryHint": "প্রধান মুদ্রা এককে বেতন লিখুন, সর্বোচ্চ ২ দশমিক স্থান (সর্বোচ্চ {max})।",
+      "currencyLabel": "মুদ্রা",
+      "currencyPlaceholder": "USD",
+      "currencyHint": "৩ অক্ষরের ISO মুদ্রা কোড লিখুন, যেমন USD।",
+      "effectiveFromLabel": "কার্যকর তারিখ",
+      "effectiveFromHint": "এই বেতন যে তারিখ থেকে কার্যকর হবে (YYYY-MM-DD)।",
+      "activeLabel": "সক্রিয় বেতন",
+      "activeHint": "পেরোল রান তৈরি করার সময় নিষ্ক্রিয় বেতন উপেক্ষা করা হয়।",
+      "saveErrorTitle": "বেতন সংরক্ষণ করা যায়নি",
+      "submitCreate": "বেতন সংরক্ষণ করুন",
+      "submitEdit": "পরিবর্তন সংরক্ষণ করুন",
+      "saving": "সংরক্ষণ হচ্ছে…",
+      "saved": "বেতন সংরক্ষিত হয়েছে"
+    },
+    "my": {
+      "salaryTitle": "আমার বেতন",
+      "salaryDescription": "আপনার প্রতিষ্ঠানের নথিভুক্ত বর্তমান মূল বেতনের তথ্য।",
+      "salaryLoading": "আপনার বেতন লোড হচ্ছে",
+      "salaryProfileTitle": "কর্মচারী প্রোফাইল প্রয়োজন",
+      "salaryProfileDescription": "বেতনের তথ্য দেখতে একটি কর্মচারী প্রোফাইল প্রয়োজন। আপনার এইচআর প্রশাসকের সাথে যোগাযোগ করুন।",
+      "salaryEmptyTitle": "এখনো কোনো বেতনের তথ্য নেই",
+      "salaryEmptyDescription": "আপনার প্রতিষ্ঠান এখনো আপনার প্রোফাইলের জন্য বেতনের তথ্য যোগ করেনি।",
+      "salaryErrorTitle": "আপনার বেতন লোড করা যায়নি",
+      "baseSalary": "মূল বেতন",
+      "effectiveFrom": "কার্যকর তারিখ",
+      "currency": "মুদ্রা",
+      "updated": "শেষ হালনাগাদ",
+      "payslipsTitle": "আমার পে-স্লিপ",
+      "payslipsDescription": "আপনার চাকরির ইস্যুকৃত ও পরিশোধিত পে-স্লিপ দেখুন।",
+      "filtersLabel": "পে-স্লিপ ফিল্টার",
+      "yearLabel": "পে-স্লিপ বছর",
+      "yearAll": "সব বছর",
+      "monthLabel": "পে-স্লিপ মাস",
+      "monthAll": "সব মাস",
+      "clearFilters": "ফিল্টার মুছুন",
+      "payslipsCaption": "আমার পে-স্লিপ",
+      "payslipsErrorTitle": "আপনার পে-স্লিপ লোড করা যায়নি",
+      "payslipsEmptyTitle": "এখনো কোনো পে-স্লিপ নেই",
+      "payslipsEmptyDescription": "পেরোল প্রক্রিয়া হলে আপনার ইস্যুকৃত ও পরিশোধিত পে-স্লিপ এখানে দেখা যাবে।",
+      "payslipsNoMatchesTitle": "আপনার ফিল্টারের সাথে কোনো পে-স্লিপ মেলে না",
+      "payslipsNoMatchesDescription": "অন্য সময়কাল নির্বাচন করুন বা ফিল্টার মুছুন।",
+      "columns": {
+        "period": "সময়কাল",
+        "gross": "গ্রস",
+        "deductions": "কর্তন",
+        "net": "নেট বেতন",
+        "status": "অবস্থা",
+        "issued": "ইস্যুর তারিখ",
+        "paid": "পরিশোধের তারিখ"
+      }
+    },
+    "payslipStatus": {
+      "DRAFT": "খসড়া",
+      "ISSUED": "ইস্যুকৃত",
+      "PAID": "পরিশোধিত"
+    },
+    "validation": {
+      "nameRequired": "উপাদানের নাম প্রয়োজন",
+      "nameTooShort": "উপাদানের নাম কমপক্ষে {min} অক্ষরের হতে হবে",
+      "nameTooLong": "উপাদানের নাম সর্বোচ্চ {max} অক্ষরের হতে হবে",
+      "typeRequired": "উপাদানের ধরন প্রয়োজন",
+      "calculationTypeRequired": "গণনার ধরন প্রয়োজন",
+      "fixedAmountRequired": "নির্দিষ্ট পরিমাণ প্রয়োজন",
+      "fixedAmountInvalid": "নির্দিষ্ট পরিমাণ {min} থেকে {max}-এর মধ্যে হতে হবে, সর্বোচ্চ ২ দশমিক স্থানসহ",
+      "percentageRequired": "শতাংশ প্রয়োজন",
+      "percentageInvalid": "শতাংশ {min} থেকে {max}-এর মধ্যে হতে হবে, সর্বোচ্চ ২ দশমিক স্থানসহ",
+      "employeeRequired": "কর্মচারী প্রয়োজন",
+      "baseSalaryRequired": "মূল বেতন প্রয়োজন",
+      "baseSalaryInvalid": "মূল বেতন {min} থেকে {max}-এর মধ্যে হতে হবে, সর্বোচ্চ ২ দশমিক স্থানসহ",
+      "currencyRequired": "মুদ্রা প্রয়োজন",
+      "currencyInvalid": "মুদ্রা ৩ অক্ষরের ISO কোড হতে হবে (যেমন USD)",
+      "effectiveFromRequired": "কার্যকর তারিখ প্রয়োজন",
+      "effectiveFromInvalid": "কার্যকর তারিখ YYYY-MM-DD ফরম্যাটে বৈধ তারিখ হতে হবে"
+    },
+    "errors": {
+      "network": "সার্ভারে পৌঁছানো যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+      "generic": "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+      "codes": {
+        "EMPLOYEE_NOT_FOUND": "নির্বাচিত কর্মচারী পাওয়া যায়নি।",
+        "SALARY_NOT_FOUND": "এই কর্মচারীর জন্য বেতনের তথ্য যোগ করা হয়নি।",
+        "EMPLOYEE_PROFILE_REQUIRED": "এই কাজটির জন্য কর্মচারী প্রোফাইল প্রয়োজন।",
+        "SALARY_COMPONENT_NOT_FOUND": "বেতন উপাদান পাওয়া যায়নি।",
+        "SALARY_COMPONENT_NAME_TAKEN": "এই নামের একটি বেতন উপাদান ইতিমধ্যে বিদ্যমান।",
+        "PAYROLL_RUN_NOT_FOUND": "পেরোল রান পাওয়া যায়নি।",
+        "PAYROLL_PERIOD_EXISTS": "এই মাস ও বছরের জন্য একটি পেরোল রান ইতিমধ্যে বিদ্যমান।",
+        "PAYROLL_RUN_INVALID_STATE": "বর্তমান অবস্থায় এই পেরোল রানে সেই কাজটি করা যাবে না।",
+        "PAYROLL_NO_ELIGIBLE_EMPLOYEES": "এই সময়ের জন্য কার্যকর বেতনসহ কোনো সক্রিয় কর্মচারী পাওয়া যায়নি।",
+        "PAYSLIP_NOT_FOUND": "পে-স্লিপ পাওয়া যায়নি।",
+        "VALIDATION_ERROR": "চিহ্নিত ঘরগুলো পরীক্ষা করে আবার চেষ্টা করুন।",
+        "FORBIDDEN": "এই কাজটি করার অনুমতি আপনার নেই।",
+        "FEATURE_NOT_AVAILABLE": "এই ফিচারটি আপনার বর্তমান প্ল্যানে নেই।",
+        "UNAUTHORIZED": "আপনার সেশন শেষ হয়েছে। আবার সাইন ইন করুন।"
       }
     }
   }
