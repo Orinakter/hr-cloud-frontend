@@ -149,6 +149,22 @@
       "reports": {
         "title": "Reports",
         "description": "Generate headcount, attendance and leave reports with filters, charts, tables and CSV export."
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Manage your account, workspace access and team accounts."
+      },
+      "settingsProfile": {
+        "title": "Profile & security",
+        "description": "Manage your personal details, language preference and active sessions."
+      },
+      "settingsUsers": {
+        "title": "Users",
+        "description": "Invite teammates and manage their roles and account status."
+      },
+      "settingsRoles": {
+        "title": "Roles & permissions",
+        "description": "Review the permissions granted to each role in your organization."
       }
     }
   },
@@ -5448,6 +5464,297 @@
         "utilization": "Utilization",
         "department": "Department"
       }
+    }
+  },
+  "settings": {
+    "hub": {
+      "eyebrow": "Settings",
+      "title": "Settings",
+      "description": "Manage your account, workspace access and team accounts.",
+      "roleLabel": "Role",
+      "workspaceLabel": "Workspace",
+      "noOrganization": "Personal account",
+      "openCard": "Open {title}",
+      "cards": {
+        "profile": {
+          "title": "Profile & security",
+          "description": "Update your photo, language preference, active sessions and sign out of devices."
+        },
+        "users": {
+          "title": "Users",
+          "description": "Invite teammates, update roles and manage account access."
+        },
+        "roles": {
+          "title": "Roles & permissions",
+          "description": "Review the access granted to each role in your organization.",
+          "readOnly": "Read-only"
+        },
+        "organization": {
+          "title": "Organization",
+          "description": "Manage organization details and workplace settings."
+        },
+        "subscription": {
+          "title": "Subscription & billing",
+          "description": "Review your plan, usage and billing details."
+        },
+        "platform": {
+          "title": "Platform console",
+          "description": "Manage plans, pricing and subscriptions across organizations."
+        }
+      }
+    },
+    "profile": {
+      "eyebrow": "Profile",
+      "title": "Profile & security",
+      "description": "Manage your personal details, language preference and active sessions.",
+      "account": {
+        "title": "Account details",
+        "description": "Your account information is managed by your organization.",
+        "nameLabel": "Full name",
+        "emailLabel": "Email address",
+        "roleLabel": "Role",
+        "organizationLabel": "Organization",
+        "memberSinceLabel": "Member since",
+        "emailVerified": "Email verified",
+        "emailUnverified": "Email not verified",
+        "active": "Active account",
+        "inactive": "Inactive account",
+        "noOrganization": "No organization"
+      },
+      "locale": {
+        "title": "Language",
+        "description": "Choose the language used across your workspace. This preference is saved to your account.",
+        "label": "Interface language",
+        "hint": "The interface changes immediately and your preference is saved for future visits.",
+        "saving": "Updating language...",
+        "updated": "Language preference updated"
+      },
+      "sessions": {
+        "title": "Active sessions",
+        "description": "Review devices signed in to your account and revoke access you don't recognize.",
+        "signOutAll": "Sign out all devices",
+        "signOutAllTitle": "Sign out of all devices?",
+        "signOutAllDescription": "Every active session, including this device, will be signed out immediately.",
+        "signOutAllConfirm": "Sign out all devices",
+        "signOutAllWorking": "Signing out...",
+        "loading": "Loading active sessions",
+        "errorTitle": "We couldn't load your sessions",
+        "emptyTitle": "No active sessions",
+        "emptyDescription": "There are no active sessions to display.",
+        "currentBadge": "This device",
+        "unknownDevice": "Unknown device",
+        "unknownIp": "IP address unavailable",
+        "signedInLabel": "Signed in",
+        "expiresLabel": "Expires",
+        "signOutCurrent": "Sign out",
+        "signOutCurrentTitle": "Sign out of this device?",
+        "signOutCurrentDescription": "You'll need to sign in again to access your workspace.",
+        "signOutCurrentConfirm": "Sign out",
+        "signOutCurrentWorking": "Signing out...",
+        "revoke": "Revoke",
+        "revokeAria": "Revoke session from {device}",
+        "revokeTitle": "Revoke this session?",
+        "revokeDescription": "The device signed in from {device} will need to sign in again.",
+        "revokeConfirm": "Revoke session",
+        "revokeWorking": "Revoking...",
+        "revoked": "Session revoked",
+        "revokeErrorTitle": "We couldn't revoke the session"
+      }
+    },
+    "users": {
+      "eyebrow": "User management",
+      "title": "Users",
+      "description": "Invite teammates and manage their roles and account status.",
+      "access": {
+        "title": "Users are restricted",
+        "description": "You need permission to view user accounts in this organization.",
+        "action": "Back to dashboard"
+      },
+      "directory": {
+        "searchPlaceholder": "Search by name or email",
+        "searchLabel": "Search users",
+        "filtersLabel": "User filters",
+        "roleLabel": "Role",
+        "statusLabel": "Account status",
+        "sortByLabel": "Sort by",
+        "sortOrderLabel": "Sort order",
+        "allRoles": "All roles",
+        "allStatuses": "All statuses",
+        "statusActive": "Active",
+        "statusInactive": "Inactive",
+        "sort": {
+          "createdAt": "Created date",
+          "name": "Name",
+          "email": "Email",
+          "role": "Role"
+        },
+        "order": {
+          "ascending": "Ascending",
+          "descending": "Descending"
+        },
+        "clearFilters": "Clear filters",
+        "invite": "Invite user",
+        "filtersLabelShort": "Filters",
+        "columns": {
+          "user": "User",
+          "role": "Role",
+          "status": "Status",
+          "created": "Created",
+          "actions": "Actions"
+        },
+        "verified": "Email verified",
+        "unverified": "Email not verified",
+        "active": "Active",
+        "inactive": "Inactive",
+        "you": "You",
+        "rowActions": {
+          "edit": "Edit {name}",
+          "deactivate": "Deactivate {name}",
+          "reactivate": "Reactivate {name}"
+        },
+        "emptyTitle": "No users yet",
+        "emptyDescription": "Invite your first teammate to give them access to the workspace.",
+        "noMatchesTitle": "No users match your filters",
+        "noMatchesDescription": "Try a different search term or clear the filters to see more users.",
+        "errorTitle": "We couldn't load users",
+        "caption": "Organization users",
+        "deactivateTitle": "Deactivate {name}?",
+        "deactivateDescription": "The user will lose access immediately and their active sessions will be revoked.",
+        "deactivateConfirm": "Deactivate user",
+        "deactivateWorking": "Deactivating...",
+        "deactivated": "User deactivated",
+        "reactivated": "User reactivated",
+        "actionErrorTitle": "We couldn't update the user"
+      },
+      "invite": {
+        "title": "Invite user",
+        "description": "Create an account for a teammate and choose their initial role.",
+        "nameLabel": "Full name",
+        "namePlaceholder": "Bob Smith",
+        "emailLabel": "Work email",
+        "emailPlaceholder": "bob@company.com",
+        "roleLabel": "Role",
+        "roleHint": "Role permissions can be reviewed in the roles reference.",
+        "submit": "Send invitation",
+        "submitting": "Sending invitation...",
+        "successTitle": "Invitation created",
+        "successDescription": "The account for {email} is ready. Share the invitation link if they don't receive an email.",
+        "devTokenLabel": "Development invitation token",
+        "devTokenHint": "Only shown in development mode. Use this token to complete the invited user's setup.",
+        "copyToken": "Copy token",
+        "tokenCopied": "Invitation token copied",
+        "copyFailed": "We couldn't copy the token. Select and copy it manually.",
+        "done": "Done",
+        "saveErrorTitle": "We couldn't invite this user"
+      },
+      "edit": {
+        "title": "Edit user",
+        "description": "Update {name}'s profile, role and account status.",
+        "nameLabel": "Full name",
+        "roleLabel": "Role",
+        "activeLabel": "Active account",
+        "activeHint": "Inactive users cannot sign in and their sessions are revoked.",
+        "selfHint": "You can't change your own role or active status.",
+        "submit": "Save changes",
+        "submitting": "Saving...",
+        "saveErrorTitle": "We couldn't update this user",
+        "updated": "User updated"
+      }
+    },
+    "validation": {
+      "nameRequired": "Name is required",
+      "nameTooShort": "Name must be at least 2 characters",
+      "nameTooLong": "Name must be 100 characters or fewer",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "emailTooLong": "Email must be 255 characters or fewer",
+      "roleInvalid": "Choose a valid role"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "codes": {
+        "USER_EMAIL_TAKEN": "A user with this email already exists.",
+        "USER_NOT_FOUND": "The user could not be found. Refresh the page and try again.",
+        "USER_SELF_MODIFICATION": "You can't deactivate your own account or change your own role.",
+        "USER_LAST_ADMIN": "At least one active administrator is required.",
+        "SESSION_NOT_FOUND": "This session was already revoked or has expired.",
+        "PLAN_LIMIT_REACHED": "Your plan's administrator seat limit has been reached. Upgrade your plan to add more administrators.",
+        "VALIDATION_ERROR": "Please review the highlighted fields and try again.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+        "AUTH_REQUIRED": "Your session has expired. Please sign in again.",
+        "RATE_LIMITED": "Too many requests. Please wait a moment and try again."
+      }
+    },
+    "roles": {
+      "eyebrow": "Access control",
+      "title": "Roles & permissions",
+      "description": "Review the permissions granted to each role in your organization.",
+      "readOnlyTitle": "Read-only reference",
+      "readOnlyDescription": "Roles and permissions are defined by the platform. Contact support if you need a custom access model.",
+      "permissionCount": "{count} permissions",
+      "yourRole": "Your role",
+      "accessTitle": "Roles are restricted",
+      "accessDescription": "You need permission to view roles and permissions.",
+      "accessAction": "Back to dashboard",
+      "tabsLabel": "Select a role",
+      "permissionsHeading": "Permissions",
+      "noPermissions": "This role has no permissions.",
+      "roleDescriptions": {
+        "PLATFORM_OWNER": "Manages platform plans, pricing and subscriptions across organizations.",
+        "COMPANY_ADMIN": "Full access to organization settings, people, operations, billing and reports.",
+        "HR_MANAGER": "Manages people operations, time, leave, payroll, hiring, performance and reports without billing control.",
+        "DEPARTMENT_MANAGER": "Leads a team with read access to people data and approval access for leave and performance.",
+        "EMPLOYEE": "Self-service access for personal profile, attendance, leave, documents and notifications."
+      },
+      "groups": {
+        "organization": "Organization & settings",
+        "people": "People & structure",
+        "time": "Time & leave",
+        "work": "Talent, payroll & documents",
+        "insights": "Notifications, audit & insights",
+        "platform": "Platform & billing"
+      },
+      "resources": {
+        "org": "Organization",
+        "settings": "Settings",
+        "user": "Users",
+        "employee": "Employees",
+        "department": "Departments",
+        "designation": "Designations",
+        "shift": "Shifts",
+        "holiday": "Holidays",
+        "attendance": "Attendance",
+        "leave-type": "Leave types",
+        "leave": "Leave",
+        "leave-balance": "Leave balances",
+        "workflow": "Workflows",
+        "payroll": "Payroll",
+        "recruitment": "Recruitment",
+        "performance": "Performance",
+        "document": "Documents",
+        "notification": "Notifications",
+        "audit": "Audit logs",
+        "analytics": "Analytics",
+        "reports": "Reports",
+        "subscription": "Subscription",
+        "billing": "Billing",
+        "platform": "Platform"
+      },
+      "actions": {
+        "read": "View",
+        "update": "Edit",
+        "manage": "Manage",
+        "self": "Self-service",
+        "apply": "Apply",
+        "approve": "Approve",
+        "upload": "Upload",
+        "delete": "Delete",
+        "view": "View",
+        "advanced": "Advanced"
+      },
+      "permissionLabel": "{resource}: {action}"
     }
   }
 }

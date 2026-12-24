@@ -5,7 +5,6 @@ import type {
   UpdateUserInput,
   UserListQuery,
   UserRecord,
-  DeletedFlag,
 } from "@/types/api";
 import { apiDelete, apiGet, apiGetWithMeta, apiPatch, apiPost } from "./client";
 
@@ -25,6 +24,6 @@ export function updateUser(id: string, input: UpdateUserInput): Promise<UserReco
   return apiPatch<UserRecord>(`/users/${encodeURIComponent(id)}`, input);
 }
 
-export function deactivateUser(id: string): Promise<DeletedFlag> {
-  return apiDelete<DeletedFlag>(`/users/${encodeURIComponent(id)}`);
+export function deactivateUser(id: string): Promise<UserRecord> {
+  return apiDelete<UserRecord>(`/users/${encodeURIComponent(id)}`);
 }
