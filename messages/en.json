@@ -165,6 +165,10 @@
       "settingsRoles": {
         "title": "Roles & permissions",
         "description": "Review the permissions granted to each role in your organization."
+      },
+      "settingsSubscription": {
+        "title": "Subscription & billing",
+        "description": "Review your plan, usage and billing details and manage your subscription."
       }
     }
   },
@@ -1007,7 +1011,8 @@
       "errorDescription": "Subscription plans are unavailable right now. Please try again.",
       "emptyTitle": "No plans are available",
       "emptyDescription": "No subscription plans have been published yet. Please try again later.",
-      "selectErrorTitle": "We couldn't start checkout"
+      "selectErrorTitle": "We couldn't start checkout",
+      "invalidRedirect": "The billing provider returned an unexpected link, so we did not redirect you. Please try again."
     },
     "complete": {
       "title": "You're all set",
@@ -5755,6 +5760,190 @@
         "advanced": "Advanced"
       },
       "permissionLabel": "{resource}: {action}"
+    }
+  },
+  "subscription": {
+    "eyebrow": "Billing & subscription",
+    "title": "Subscription & billing",
+    "description": "Review your plan, monitor usage, compare available plans and manage billing for your organization.",
+    "loading": "Loading subscription details...",
+    "actions": {
+      "retry": "Try again",
+      "working": "Working...",
+      "manageBilling": "Manage billing",
+      "refreshStatus": "Refresh status"
+    },
+    "access": {
+      "forbiddenTitle": "You don't have access to billing",
+      "forbiddenDescription": "Your role does not include permission to view subscription and billing details. Ask a workspace administrator if you need access.",
+      "platformTitle": "Billing is managed per workspace",
+      "platformDescription": "The platform owner console does not belong to an organization subscription. Sign in to an organization workspace to view subscription and billing.",
+      "noOrganizationTitle": "No workspace found",
+      "noOrganizationDescription": "Your account isn't attached to an organization workspace, so there is no subscription to display.",
+      "action": "Back to dashboard"
+    },
+    "feedback": {
+      "successConfirmedTitle": "Payment confirmed",
+      "successConfirmedDescription": "Your subscription was refreshed from the server and your paid plan is active.",
+      "successPendingTitle": "Confirming your payment",
+      "successPendingDescription": "Stripe has returned you to HR Cloud. We refreshed your subscription from the server; your new plan may take a moment to appear while payment is confirmed.",
+      "cancelledTitle": "Checkout cancelled",
+      "cancelledDescription": "No changes were made to your subscription. You can choose a plan whenever you're ready."
+    },
+    "overview": {
+      "title": "Current subscription",
+      "description": "Plan, status and billing details reported by the server.",
+      "planLabel": "Plan",
+      "statusLabel": "Status",
+      "cycleLabel": "Billing cycle",
+      "currencyLabel": "Currency",
+      "periodLabel": "Current billing period",
+      "periodValue": "{start} – {end}",
+      "noPeriod": "No billing period on record",
+      "trialEndsLabel": "Trial ends",
+      "graceEndsLabel": "Grace period ends",
+      "canceledAtLabel": "Cancelled on",
+      "fallbackNoticeTitle": "Workspace is on the Free plan",
+      "fallbackNoticeDescription": "Your paid subscription is no longer active, so your workspace has fallen back to the Free plan.",
+      "cancelScheduledTitle": "Subscription scheduled to cancel",
+      "cancelScheduledDescription": "Your plan stays active until {date}. Resume the subscription to keep it renewing.",
+      "pastDueTitle": "Payment needs attention",
+      "pastDueDescription": "Your last payment failed. Update your payment method in the billing portal to keep your plan active.",
+      "trialNoticeTitle": "Trial in progress",
+      "trialNoticeDescription": "Your trial ends on {date}.",
+      "periodEndUnknown": "the end of the current billing period",
+      "readOnly": "You have read-only access to billing. Changes require the billing management permission.",
+      "actions": {
+        "portal": "Manage billing",
+        "cancel": "Cancel subscription",
+        "resume": "Resume subscription"
+      },
+      "status": {
+        "TRIALING": "Trialing",
+        "ACTIVE": "Active",
+        "PAST_DUE": "Past due",
+        "CANCELED": "Cancelled",
+        "EXPIRED": "Expired"
+      },
+      "cycles": {
+        "MONTHLY": "Monthly",
+        "YEARLY": "Yearly",
+        "NONE": "Not set"
+      },
+      "reasons": {
+        "ACTIVE_SUBSCRIPTION": "Active subscription",
+        "TRIALING": "Trial period",
+        "PAST_DUE_GRACE": "Past-due grace period",
+        "FALLBACK_FREE": "Fallback to Free plan",
+        "DEFAULT_FREE": "Default Free plan"
+      },
+      "statusNone": "Not subscribed"
+    },
+    "usage": {
+      "title": "Usage",
+      "description": "Current usage against your plan limits.",
+      "unlimited": "Unlimited",
+      "of": "{current} of {limit}",
+      "ofUnlimited": "{current} of Unlimited",
+      "remaining": "{remaining} remaining",
+      "overLimit": "Over limit",
+      "progressLabel": "{label} usage",
+      "employees": {
+        "label": "Employees",
+        "description": "Active employees counted toward your plan limit."
+      },
+      "adminSeats": {
+        "label": "Admin seats",
+        "description": "Active administrators and HR managers."
+      },
+      "storage": {
+        "label": "Storage",
+        "description": "Documents and files stored in your workspace."
+      }
+    },
+    "plans": {
+      "title": "Compare plans",
+      "description": "Prices come live from the server. Changes are confirmed by the backend and your subscription is refreshed afterward.",
+      "billingLabel": "Billing cycle",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "currencyLabel": "Currency",
+      "perMonth": "/ month",
+      "perYear": "/ year",
+      "customPricing": "Custom pricing",
+      "currentPlan": "Current plan",
+      "mostPopular": "Most popular",
+      "limitsTitle": "Plan limits",
+      "included": "Included features",
+      "loading": "Loading plans...",
+      "errorTitle": "Couldn't load plans",
+      "errorDescription": "We couldn't retrieve the latest plans from the server. Check your connection and try again.",
+      "emptyTitle": "No plans available",
+      "emptyDescription": "Subscription plans are not published right now. Please check back later.",
+      "unavailableCycle": "Unavailable for this billing cycle",
+      "unavailableCycleHint": "This plan does not have an active price for the selected billing cycle and currency.",
+      "freePlanNote": "The Free plan applies automatically when no paid subscription is active.",
+      "downgradeNote": "To move to the Free plan, cancel your paid subscription and let it end.",
+      "readOnly": "You can compare plans, but changing them requires the billing management permission.",
+      "checkoutNote": "You will be redirected to secure Stripe checkout provided by HR Cloud.",
+      "actions": {
+        "checkout": "Choose {plan}",
+        "change": "Change to {plan}",
+        "contactSales": "Contact sales",
+        "current": "Current plan",
+        "unavailable": "Unavailable",
+        "free": "Free plan",
+        "managerOnly": "Billing manager required"
+      },
+      "changeDialog": {
+        "title": "Change to {plan}?",
+        "description": "Your subscription will switch to the {plan} plan billed {cycle} in {currency}. Any prorated adjustment is handled by Stripe and appears on your next invoice.",
+        "confirm": "Change plan",
+        "cancel": "Keep current plan"
+      }
+    },
+    "cancelDialog": {
+      "title": "Cancel subscription?",
+      "descriptionScheduled": "Your plan stays active until the end of the current billing period and then moves to Free. You can resume before then.",
+      "descriptionImmediate": "Your subscription and paid features end immediately. Your workspace moves to the Free plan right away.",
+      "immediateLabel": "Cancel immediately",
+      "immediateHint": "End paid access now instead of at the end of the billing period.",
+      "confirmScheduled": "Cancel at period end",
+      "confirmImmediate": "Cancel immediately",
+      "keep": "Keep subscription",
+      "working": "Cancelling..."
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "loadTitle": "Couldn't load your subscription",
+      "actionTitle": "Billing action failed",
+      "invalidRedirect": "The billing provider returned an unexpected link, so we did not redirect you. Please try again.",
+      "codes": {
+        "PLAN_NOT_FOUND": "The selected plan is no longer available. Refresh the page and try again.",
+        "BILLING_PLAN_NOT_PURCHASABLE": "This plan cannot be purchased through checkout. Choose another plan or contact sales.",
+        "BILLING_PRICE_UNAVAILABLE": "No active price is available for this plan, billing cycle and currency.",
+        "BILLING_PRICE_NOT_SYNCED": "This price is not ready for checkout yet. Please try again later or contact support.",
+        "SUBSCRIPTION_ALREADY_ACTIVE": "Your organization already has an active paid subscription. Change your plan or manage billing instead.",
+        "SUBSCRIPTION_NOT_ACTIVE": "An active paid subscription is required for this action. Start a new subscription or manage billing.",
+        "SUBSCRIPTION_NOT_CANCELING": "This subscription is not scheduled for cancellation.",
+        "BILLING_CUSTOMER_NOT_FOUND": "No billing customer exists for your organization yet. Complete a checkout first.",
+        "SUBSCRIPTION_NOT_FOUND": "No subscription was found for your organization. Refresh the page and try again.",
+        "ORGANIZATION_NOT_FOUND": "Your organization could not be found. Refresh the page and try again.",
+        "PLAN_NOT_CONFIGURED": "Subscription plans are not configured on the server. Please contact support.",
+        "STRIPE_ERROR": "The payment provider could not complete this request. Please try again later.",
+        "FORBIDDEN": "You don't have permission to perform this action.",
+        "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+        "AUTH_REQUIRED": "Your session has expired. Please sign in again.",
+        "RATE_LIMITED": "Too many requests. Please wait a moment and try again.",
+        "VALIDATION_ERROR": "Please review your selection and try again."
+      }
+    },
+    "toasts": {
+      "planChanged": "Your plan was updated.",
+      "cancelScheduled": "Your subscription will cancel at the end of the billing period.",
+      "canceled": "Your subscription was cancelled.",
+      "resumed": "Your subscription was resumed."
     }
   }
 }

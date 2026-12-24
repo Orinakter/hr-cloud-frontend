@@ -50,9 +50,10 @@ vi.mock("@/lib/api/billing", () => ({
   createCheckoutSession: vi.fn(),
 }));
 
-vi.mock("@/lib/utils/redirect", () => ({
-  redirectToExternal: vi.fn(),
-}));
+vi.mock("@/lib/utils/redirect", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/utils/redirect")>();
+  return { ...actual, redirectToExternal: vi.fn() };
+});
 
 vi.mock("@/lib/auth/auth-context", () => ({
   useAuth: () => ({

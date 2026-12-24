@@ -35,7 +35,7 @@ import {
   resolvePlanPrice,
   sortPlans,
 } from "@/lib/utils/plans";
-import { redirectToExternal } from "@/lib/utils/redirect";
+import { isSafeExternalRedirectUrl, redirectToExternal } from "@/lib/utils/redirect";
 import { resolveOnboardingError } from "./onboarding-errors";
 import type { BillingCycle, CheckoutSessionInput, FeatureKey, PublicPlan } from "@/types/api";
 
@@ -113,6 +113,10 @@ export function PlanStep({ initialPlanCode, canCheckout, onBack, onComplete }: P
   const mutation = useMutation({
     mutationFn: (input: CheckoutSessionInput) => createCheckoutSession(input),
     onSuccess: (session) => {
+      if (!isSafeExternalRedirectUrl(session.url)) {
+        setCheckoutError(t("plan.invalidRedirect"));
+        return;
+      }
       redirectToExternal(session.url);
     },
     onError: (error) => {
