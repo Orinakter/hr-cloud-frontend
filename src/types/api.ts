@@ -1451,8 +1451,8 @@ export interface PerformanceAnalytics {
 export interface HeadcountReport {
   asOf: string;
   totalEmployees: number;
-  byStatus: Record<string, number>;
-  byEmploymentType: Record<string, number>;
+  byStatus: Record<EmploymentStatus, number>;
+  byEmploymentType: Record<EmploymentType, number>;
   byDepartment: Array<{
     departmentId: string | null;
     departmentName: string;

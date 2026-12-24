@@ -145,6 +145,10 @@
       "analytics": {
         "title": "विश्लेषण",
         "description": "हेडकाउंट, उपस्थिति, अवकाश, पेरोल, भर्ती और प्रदर्शन में उन्नत वर्कफ़ोर्स विश्लेषण देखें।"
+      },
+      "reports": {
+        "title": "रिपोर्ट",
+        "description": "फ़िल्टर, चार्ट, टेबल और CSV निर्यात के साथ हेडकाउंट, उपस्थिति और अवकाश रिपोर्ट बनाएँ।"
       }
     }
   },
@@ -5193,6 +5197,257 @@
       },
       "emptyTitle": "इस अवधि के लिए प्रदर्शन डेटा नहीं है",
       "emptyDescription": "{from} और {to} के बीच कोई समीक्षा, लक्ष्य या फ़ीडबैक नहीं मिला।"
+    }
+  },
+  "reports": {
+    "header": {
+      "eyebrow": "इनसाइट्स",
+      "title": "रिपोर्ट",
+      "description": "फ़िल्टर, चार्ट, टेबल और CSV निर्यात के साथ हेडकाउंट, उपस्थिति और अवकाश रिपोर्ट बनाएँ।"
+    },
+    "loading": "रिपोर्ट लोड हो रही हैं...",
+    "access": {
+      "title": "रिपोर्ट पहुँच आवश्यक",
+      "description": "आपकी भूमिका में रिपोर्ट की पहुँच नहीं है। पहुँच चाहिए तो अपने प्रशासक से संपर्क करें।",
+      "action": "डैशबोर्ड पर वापस जाएँ",
+      "featureTitle": "रिपोर्ट",
+      "featureDescription": "रिपोर्ट के लिए प्लान अपग्रेड आवश्यक है। CSV निर्यात के साथ हेडकाउंट, उपस्थिति और अवकाश रिपोर्ट अनलॉक करने के लिए प्लान की तुलना करें।",
+      "featureAction": "प्लान देखें",
+      "forbiddenTitle": "रिपोर्ट उपलब्ध नहीं",
+      "forbiddenDescription": "आपको यह रिपोर्ट देखने की अनुमति नहीं है।"
+    },
+    "tabs": {
+      "headcount": "हेडकाउंट",
+      "attendance": "उपस्थिति",
+      "leave": "अवकाश"
+    },
+    "filters": {
+      "filtersLabel": "रिपोर्ट फ़िल्टर",
+      "apply": "फ़िल्टर लागू करें",
+      "reset": "फ़िल्टर रीसेट करें",
+      "asOfLabel": "तिथि के अनुसार",
+      "fromLabel": "से",
+      "toLabel": "तक",
+      "departmentLabel": "विभाग",
+      "allDepartments": "सभी विभाग",
+      "designationLabel": "पदनाम",
+      "allDesignations": "सभी पदनाम",
+      "employmentStatusLabel": "रोज़गार स्थिति",
+      "allStatuses": "सभी स्थितियाँ",
+      "yearLabel": "बैलेंस वर्ष",
+      "errors": {
+        "invalidDate": "मान्य तिथि दर्ज करें।",
+        "invalid": "मान्य प्रारंभ और समाप्ति तिथियाँ दर्ज करें।",
+        "order": "प्रारंभ तिथि समाप्ति तिथि के बराबर या पहले होनी चाहिए।",
+        "tooLong": "तिथि अवधि अधिकतम {days} दिन की हो सकती है।"
+      }
+    },
+    "errors": {
+      "title": "रिपोर्ट लोड नहीं हो सकी",
+      "network": "हम सर्वर तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर प्रयास करें।",
+      "generic": "कुछ गलत हो गया। कृपया फिर प्रयास करें।",
+      "codes": {
+        "FEATURE_NOT_AVAILABLE": "यह रिपोर्ट आपके वर्तमान प्लान में शामिल नहीं है।",
+        "FORBIDDEN": "आपको यह रिपोर्ट देखने की अनुमति नहीं है।",
+        "VALIDATION_ERROR": "हाइलाइट किए गए फ़िल्टर जाँचें और फिर प्रयास करें।",
+        "RATE_LIMITED": "बहुत अधिक अनुरोध। कृपया थोड़ी देर प्रतीक्षा करें और फिर प्रयास करें।"
+      }
+    },
+    "lockedAction": "प्लान देखें",
+    "export": {
+      "button": "CSV निर्यात",
+      "ariaLabel": "{report} को CSV के रूप में निर्यात करें"
+    },
+    "headcount": {
+      "title": "हेडकाउंट रिपोर्ट",
+      "description": "चुनी गई तिथि के अनुसार कर्मचारी हेडकाउंट, स्थिति, रोज़गार प्रकार, विभाग और पदनाम के अनुसार विभाजित।",
+      "lockedTitle": "हेडकाउंट रिपोर्ट",
+      "lockedDescription": "हेडकाउंट रिपोर्ट के लिए बेसिक रिपोर्ट वाला प्लान आवश्यक है।",
+      "asOfSummary": "{date} के अनुसार हेडकाउंट।",
+      "cards": {
+        "total": "कुल कर्मचारी",
+        "active": "सक्रिय",
+        "onLeave": "अवकाश पर",
+        "departments": "विभाग"
+      },
+      "statusTitle": "स्थिति के अनुसार हेडकाउंट",
+      "statusDescription": "{date} के अनुसार रोज़गार स्थिति के अनुसार कर्मचारी।",
+      "statusSummary": "{date} के अनुसार {total} कर्मचारी: {active} सक्रिय, {inactive} निष्क्रिय, {terminated} समाप्त और {onLeave} अवकाश पर।",
+      "statusTotalLabel": "कर्मचारी",
+      "statusEmptyTitle": "स्थिति विवरण नहीं",
+      "statusEmptyDescription": "चुने गए फ़िल्टर के लिए कोई कर्मचारी नहीं मिला।",
+      "typeTitle": "रोज़गार प्रकार के अनुसार हेडकाउंट",
+      "typeDescription": "{date} के अनुसार रोज़गार प्रकार के अनुसार कर्मचारी।",
+      "typeSummary": "{date} के अनुसार {total} कर्मचारी: {fullTime} पूर्णकालिक, {partTime} अंशकालिक, {contract} अनुबंध और {intern} इंटर्न।",
+      "typeEmptyTitle": "रोज़गार प्रकार विवरण नहीं",
+      "typeEmptyDescription": "चुने गए फ़िल्टर के लिए कोई कर्मचारी नहीं मिला।",
+      "departmentTableTitle": "विभाग के अनुसार हेडकाउंट",
+      "departmentTableDescription": "{date} के अनुसार प्रत्येक विभाग के कर्मचारी।",
+      "designationTableTitle": "पदनाम के अनुसार हेडकाउंट",
+      "designationTableDescription": "{date} के अनुसार प्रत्येक पदनाम के कर्मचारी।",
+      "tableEmptyTitle": "विवरण डेटा नहीं",
+      "tableEmptyDescription": "चुने गए फ़िल्टर के लिए कोई कर्मचारी नहीं मिला।",
+      "columns": {
+        "department": "विभाग",
+        "designation": "पदनाम",
+        "employees": "कर्मचारी",
+        "share": "हिस्सा",
+        "status": "स्थिति",
+        "employmentType": "रोज़गार प्रकार",
+        "count": "कर्मचारी"
+      },
+      "emptyTitle": "हेडकाउंट डेटा नहीं",
+      "emptyDescription": "चुने गए फ़िल्टर के लिए {date} के अनुसार कोई कर्मचारी नहीं मिला।",
+      "export": {
+        "section": "अनुभाग",
+        "label": "लेबल",
+        "value": "मान",
+        "summary": "सारांश",
+        "asOf": "तिथि के अनुसार",
+        "totalEmployees": "कुल कर्मचारी",
+        "byStatus": "स्थिति के अनुसार",
+        "byEmploymentType": "रोज़गार प्रकार के अनुसार",
+        "byDepartment": "विभाग के अनुसार",
+        "byDesignation": "पदनाम के अनुसार"
+      }
+    },
+    "attendance": {
+      "title": "उपस्थिति रिपोर्ट",
+      "description": "रिपोर्टिंग अवधि के लिए उपस्थिति दरें, दैनिक रिकॉर्ड और विभागवार विवरण।",
+      "lockedTitle": "उपस्थिति रिपोर्ट",
+      "lockedDescription": "उपस्थिति रिपोर्ट के लिए बेसिक रिपोर्ट और आपके प्लान में उपस्थिति मॉड्यूल आवश्यक है।",
+      "cards": {
+        "rate": "उपस्थिति दर",
+        "present": "उपस्थित",
+        "late": "देर से",
+        "absent": "अनुपस्थित"
+      },
+      "lineTitle": "दैनिक उपस्थिति दरें",
+      "lineDescription": "{from} और {to} के बीच उपस्थिति और समयपालन दरें।",
+      "lineSummary": "{days} रिकॉर्डेड दिनों में उपस्थिति दर {rate} और समयपालन {punctuality} रहा।",
+      "lineEmptyTitle": "दैनिक उपस्थिति दरें नहीं हैं",
+      "lineEmptyDescription": "दैनिक उपस्थिति दरें देखने के लिए दूसरी तिथि अवधि चुनें।",
+      "departmentTitle": "विभाग अनुसार उपस्थिति",
+      "departmentDescription": "{from} और {to} के बीच प्रत्येक विभाग की उपस्थिति दर।",
+      "departmentSummary": "विभागीय उपस्थिति दरें {lowest} से {highest} तक हैं।",
+      "departmentEmptyTitle": "विभागवार विवरण नहीं",
+      "departmentEmptyDescription": "इस अवधि के लिए कोई विभागीय उपस्थिति डेटा उपलब्ध नहीं है।",
+      "dailyTableTitle": "दैनिक उपस्थिति रिकॉर्ड",
+      "dailyTableDescription": "{from} और {to} के बीच प्रत्येक रिकॉर्डेड दिन के उपस्थिति कुल।",
+      "departmentTableTitle": "विभागीय उपस्थिति टेबल",
+      "departmentTableDescription": "{from} और {to} के बीच प्रत्येक विभाग के उपस्थिति कुल।",
+      "tableEmptyTitle": "उपस्थिति रिकॉर्ड नहीं",
+      "tableEmptyDescription": "चुने गए फ़िल्टर के लिए कोई उपस्थिति रिकॉर्ड नहीं मिला।",
+      "columns": {
+        "date": "तिथि",
+        "attendanceRate": "उपस्थिति दर",
+        "punctualityRate": "समयपालन दर",
+        "present": "उपस्थित",
+        "late": "देर से",
+        "absent": "अनुपस्थित",
+        "halfDay": "आधा दिन",
+        "onLeave": "अवकाश पर",
+        "holiday": "छुट्टी",
+        "records": "रिकॉर्ड",
+        "department": "विभाग"
+      },
+      "series": {
+        "attendanceRate": "उपस्थिति दर",
+        "punctualityRate": "समयपालन दर",
+        "department": "उपस्थिति दर"
+      },
+      "emptyTitle": "इस अवधि के लिए उपस्थिति डेटा नहीं है",
+      "emptyDescription": "{from} और {to} के बीच कोई उपस्थिति रिकॉर्ड नहीं मिला। दूसरी तिथि अवधि चुनें।",
+      "export": {
+        "scope": "दायरा",
+        "name": "नाम",
+        "summary": "सारांश",
+        "total": "कुल",
+        "daily": "दैनिक",
+        "department": "विभाग",
+        "attendanceRate": "उपस्थिति दर",
+        "punctualityRate": "समयपालन दर",
+        "present": "उपस्थित",
+        "late": "देर से",
+        "absent": "अनुपस्थित",
+        "halfDay": "आधा दिन",
+        "onLeave": "अवकाश पर",
+        "holiday": "छुट्टी",
+        "records": "रिकॉर्ड"
+      }
+    },
+    "leave": {
+      "title": "अवकाश रिपोर्ट",
+      "description": "रिपोर्टिंग अवधि के लिए अवकाश अनुरोध परिणाम, बैलेंस उपयोग और विभागवार विवरण।",
+      "lockedTitle": "अवकाश रिपोर्ट",
+      "lockedDescription": "अवकाश रिपोर्ट के लिए बेसिक रिपोर्ट और आपके प्लान में अवकाश मॉड्यूल आवश्यक है।",
+      "cards": {
+        "total": "कुल अनुरोध",
+        "approved": "स्वीकृत",
+        "pending": "लंबित",
+        "totalDays": "कुल दिन"
+      },
+      "statusTitle": "अवकाश अनुरोध स्थिति",
+      "statusDescription": "{from} और {to} के बीच अवकाश अनुरोध।",
+      "statusSummary": "{total} अवकाश अनुरोध: {approved} स्वीकृत, {pending} लंबित, {rejected} अस्वीकृत और {cancelled} रद्द।",
+      "statusTotalLabel": "अनुरोध",
+      "statusEmptyTitle": "अवकाश अनुरोध नहीं",
+      "statusEmptyDescription": "इस अवधि के लिए कोई अवकाश अनुरोध रिकॉर्ड नहीं हुआ।",
+      "status": {
+        "pending": "लंबित",
+        "approved": "स्वीकृत",
+        "rejected": "अस्वीकृत",
+        "cancelled": "रद्द"
+      },
+      "utilizationTitle": "प्रकार अनुसार अवकाश उपयोग",
+      "utilizationDescription": "{year} के लिए अवकाश प्रकार अनुसार उपयोग किए गए और शेष अवकाश बैलेंस दिन।",
+      "utilizationSummary": "{types} अवकाश प्रकारों में {allocated} आवंटित दिनों में से {used} उपयोग किए गए दिन और {remaining} शेष दिन हैं।",
+      "utilizationEmptyTitle": "अवकाश उपयोग डेटा नहीं",
+      "utilizationEmptyDescription": "{year} के लिए कोई अवकाश बैलेंस या स्वीकृत अवकाश नहीं मिला।",
+      "utilizationSeries": {
+        "usedDays": "उपयोग किए गए दिन",
+        "remainingDays": "शेष दिन"
+      },
+      "departmentTitle": "विभाग अनुसार अवकाश",
+      "departmentDescription": "{from} और {to} के बीच प्रत्येक विभाग के स्वीकृत अवकाश अनुरोध और दिन।",
+      "departmentSummary": "{departments} विभागों में {requests} स्वीकृत अनुरोध और {days} स्वीकृत दिन रिकॉर्ड हुए।",
+      "departmentEmptyTitle": "विभागवार विवरण नहीं",
+      "departmentEmptyDescription": "इस अवधि के लिए विभाग अनुसार कोई स्वीकृत अवकाश रिकॉर्ड नहीं हुआ।",
+      "utilizationTableTitle": "अवकाश उपयोग टेबल",
+      "utilizationTableDescription": "{year} के लिए प्रकार अनुसार अवकाश बैलेंस और स्वीकृत अवकाश।",
+      "departmentTableTitle": "विभागीय अवकाश टेबल",
+      "departmentTableDescription": "{from} और {to} के बीच प्रत्येक विभाग के स्वीकृत अवकाश अनुरोध और दिन।",
+      "tableEmptyTitle": "अवकाश रिकॉर्ड नहीं",
+      "tableEmptyDescription": "चुने गए फ़िल्टर के लिए कोई अवकाश रिकॉर्ड नहीं मिला।",
+      "columns": {
+        "status": "स्थिति",
+        "requests": "अनुरोध",
+        "leaveType": "अवकाश प्रकार",
+        "allocatedDays": "आवंटित दिन",
+        "usedDays": "उपयोग किए गए दिन",
+        "remainingDays": "शेष दिन",
+        "utilizationRate": "उपयोग दर",
+        "approvedDays": "स्वीकृत दिन",
+        "department": "विभाग"
+      },
+      "emptyTitle": "इस अवधि के लिए अवकाश डेटा नहीं है",
+      "emptyDescription": "{from} और {to} के बीच कोई अवकाश अनुरोध या बैलेंस नहीं मिला। दूसरी तिथि अवधि चुनें।",
+      "export": {
+        "scope": "दायरा",
+        "name": "नाम",
+        "requests": "अनुरोध",
+        "days": "दिन",
+        "allocatedDays": "आवंटित दिन",
+        "usedDays": "उपयोग किए गए दिन",
+        "remainingDays": "शेष दिन",
+        "utilizationRate": "उपयोग दर",
+        "summary": "सारांश",
+        "totalRequests": "कुल अनुरोध",
+        "totalDays": "कुल दिन",
+        "status": "स्थिति",
+        "utilization": "उपयोग",
+        "department": "विभाग"
+      }
     }
   }
 }

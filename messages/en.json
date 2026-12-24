@@ -145,6 +145,10 @@
       "analytics": {
         "title": "Analytics",
         "description": "Explore advanced workforce analytics across headcount, attendance, leave, payroll, recruitment and performance."
+      },
+      "reports": {
+        "title": "Reports",
+        "description": "Generate headcount, attendance and leave reports with filters, charts, tables and CSV export."
       }
     }
   },
@@ -5193,6 +5197,257 @@
       },
       "emptyTitle": "No performance data for this range",
       "emptyDescription": "No reviews, goals or feedback were found between {from} and {to}."
+    }
+  },
+  "reports": {
+    "header": {
+      "eyebrow": "Insights",
+      "title": "Reports",
+      "description": "Generate headcount, attendance and leave reports with filters, charts, tables and CSV export."
+    },
+    "loading": "Loading reports...",
+    "access": {
+      "title": "Reports access required",
+      "description": "Your role does not include access to reports. Contact your administrator if you need access.",
+      "action": "Back to dashboard",
+      "featureTitle": "Reports",
+      "featureDescription": "Reports require a plan upgrade. Compare plans to unlock headcount, attendance and leave reports with CSV export.",
+      "featureAction": "View plans",
+      "forbiddenTitle": "Report unavailable",
+      "forbiddenDescription": "You do not have permission to view this report."
+    },
+    "tabs": {
+      "headcount": "Headcount",
+      "attendance": "Attendance",
+      "leave": "Leave"
+    },
+    "filters": {
+      "filtersLabel": "Report filters",
+      "apply": "Apply filters",
+      "reset": "Reset filters",
+      "asOfLabel": "As of date",
+      "fromLabel": "From",
+      "toLabel": "To",
+      "departmentLabel": "Department",
+      "allDepartments": "All departments",
+      "designationLabel": "Designation",
+      "allDesignations": "All designations",
+      "employmentStatusLabel": "Employment status",
+      "allStatuses": "All statuses",
+      "yearLabel": "Balance year",
+      "errors": {
+        "invalidDate": "Enter a valid as-of date.",
+        "invalid": "Enter valid start and end dates.",
+        "order": "The start date must be on or before the end date.",
+        "tooLong": "The date range can be at most {days} days."
+      }
+    },
+    "errors": {
+      "title": "Couldn't load report",
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "codes": {
+        "FEATURE_NOT_AVAILABLE": "This report is not included in your current plan.",
+        "FORBIDDEN": "You don't have permission to view this report.",
+        "VALIDATION_ERROR": "Please review the highlighted filters and try again.",
+        "RATE_LIMITED": "Too many requests. Please wait a moment and try again."
+      }
+    },
+    "lockedAction": "View plans",
+    "export": {
+      "button": "Export CSV",
+      "ariaLabel": "Export {report} as CSV"
+    },
+    "headcount": {
+      "title": "Headcount report",
+      "description": "Employee headcount as of a chosen date, broken down by status, employment type, department and designation.",
+      "lockedTitle": "Headcount report",
+      "lockedDescription": "Headcount reports require a plan with basic reports.",
+      "asOfSummary": "Headcount as of {date}.",
+      "cards": {
+        "total": "Total employees",
+        "active": "Active",
+        "onLeave": "On leave",
+        "departments": "Departments"
+      },
+      "statusTitle": "Headcount by status",
+      "statusDescription": "Employees by employment status as of {date}.",
+      "statusSummary": "{total} employees as of {date}: {active} active, {inactive} inactive, {terminated} terminated and {onLeave} on leave.",
+      "statusTotalLabel": "employees",
+      "statusEmptyTitle": "No status breakdown",
+      "statusEmptyDescription": "No employees were found for the selected filters.",
+      "typeTitle": "Headcount by employment type",
+      "typeDescription": "Employees by employment type as of {date}.",
+      "typeSummary": "{total} employees as of {date}: {fullTime} full time, {partTime} part time, {contract} contract and {intern} intern.",
+      "typeEmptyTitle": "No employment type breakdown",
+      "typeEmptyDescription": "No employees were found for the selected filters.",
+      "departmentTableTitle": "Headcount by department",
+      "departmentTableDescription": "Employees per department as of {date}.",
+      "designationTableTitle": "Headcount by designation",
+      "designationTableDescription": "Employees per designation as of {date}.",
+      "tableEmptyTitle": "No breakdown data",
+      "tableEmptyDescription": "No employees were found for the selected filters.",
+      "columns": {
+        "department": "Department",
+        "designation": "Designation",
+        "employees": "Employees",
+        "share": "Share",
+        "status": "Status",
+        "employmentType": "Employment type",
+        "count": "Employees"
+      },
+      "emptyTitle": "No headcount data",
+      "emptyDescription": "No employees were found as of {date} for the selected filters.",
+      "export": {
+        "section": "Section",
+        "label": "Label",
+        "value": "Value",
+        "summary": "Summary",
+        "asOf": "As of date",
+        "totalEmployees": "Total employees",
+        "byStatus": "By status",
+        "byEmploymentType": "By employment type",
+        "byDepartment": "By department",
+        "byDesignation": "By designation"
+      }
+    },
+    "attendance": {
+      "title": "Attendance report",
+      "description": "Attendance rates, daily records and department breakdown for a reporting range.",
+      "lockedTitle": "Attendance report",
+      "lockedDescription": "Attendance reports require basic reports and the attendance module on your plan.",
+      "cards": {
+        "rate": "Attendance rate",
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent"
+      },
+      "lineTitle": "Daily attendance rates",
+      "lineDescription": "Attendance and punctuality rates between {from} and {to}.",
+      "lineSummary": "Attendance rate was {rate} with {punctuality} punctuality across {days} recorded days.",
+      "lineEmptyTitle": "No daily attendance rates",
+      "lineEmptyDescription": "Choose another date range to see daily attendance rates.",
+      "departmentTitle": "Attendance by department",
+      "departmentDescription": "Attendance rate per department between {from} and {to}.",
+      "departmentSummary": "Department attendance rates range from {lowest} to {highest}.",
+      "departmentEmptyTitle": "No department breakdown",
+      "departmentEmptyDescription": "No department attendance data is available for this range.",
+      "dailyTableTitle": "Daily attendance records",
+      "dailyTableDescription": "Attendance totals for each recorded day between {from} and {to}.",
+      "departmentTableTitle": "Department attendance table",
+      "departmentTableDescription": "Attendance totals per department between {from} and {to}.",
+      "tableEmptyTitle": "No attendance records",
+      "tableEmptyDescription": "No attendance records were found for the selected filters.",
+      "columns": {
+        "date": "Date",
+        "attendanceRate": "Attendance rate",
+        "punctualityRate": "Punctuality rate",
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "halfDay": "Half day",
+        "onLeave": "On leave",
+        "holiday": "Holiday",
+        "records": "Records",
+        "department": "Department"
+      },
+      "series": {
+        "attendanceRate": "Attendance rate",
+        "punctualityRate": "Punctuality rate",
+        "department": "Attendance rate"
+      },
+      "emptyTitle": "No attendance data for this range",
+      "emptyDescription": "No attendance records were found between {from} and {to}. Choose another date range.",
+      "export": {
+        "scope": "Scope",
+        "name": "Name",
+        "summary": "Summary",
+        "total": "Total",
+        "daily": "Daily",
+        "department": "Department",
+        "attendanceRate": "Attendance rate",
+        "punctualityRate": "Punctuality rate",
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "halfDay": "Half day",
+        "onLeave": "On leave",
+        "holiday": "Holiday",
+        "records": "Records"
+      }
+    },
+    "leave": {
+      "title": "Leave report",
+      "description": "Leave request outcomes, balance utilization and department breakdown for a reporting range.",
+      "lockedTitle": "Leave report",
+      "lockedDescription": "Leave reports require basic reports and the leave module on your plan.",
+      "cards": {
+        "total": "Total requests",
+        "approved": "Approved",
+        "pending": "Pending",
+        "totalDays": "Total days"
+      },
+      "statusTitle": "Leave request status",
+      "statusDescription": "Leave requests between {from} and {to}.",
+      "statusSummary": "{total} leave requests: {approved} approved, {pending} pending, {rejected} rejected and {cancelled} cancelled.",
+      "statusTotalLabel": "requests",
+      "statusEmptyTitle": "No leave requests",
+      "statusEmptyDescription": "No leave requests were recorded for this range.",
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "utilizationTitle": "Leave utilization by type",
+      "utilizationDescription": "Used and remaining leave balance days by leave type for {year}.",
+      "utilizationSummary": "{types} leave types have {used} used days and {remaining} remaining days out of {allocated} allocated days.",
+      "utilizationEmptyTitle": "No leave utilization data",
+      "utilizationEmptyDescription": "No leave balances or approved leave were found for {year}.",
+      "utilizationSeries": {
+        "usedDays": "Used days",
+        "remainingDays": "Remaining days"
+      },
+      "departmentTitle": "Leave by department",
+      "departmentDescription": "Approved leave requests and days per department between {from} and {to}.",
+      "departmentSummary": "{departments} departments recorded {requests} approved requests and {days} approved days.",
+      "departmentEmptyTitle": "No department breakdown",
+      "departmentEmptyDescription": "No approved leave was recorded per department for this range.",
+      "utilizationTableTitle": "Leave utilization table",
+      "utilizationTableDescription": "Leave balances and approved leave by type for {year}.",
+      "departmentTableTitle": "Department leave table",
+      "departmentTableDescription": "Approved leave requests and days per department between {from} and {to}.",
+      "tableEmptyTitle": "No leave records",
+      "tableEmptyDescription": "No leave records were found for the selected filters.",
+      "columns": {
+        "status": "Status",
+        "requests": "Requests",
+        "leaveType": "Leave type",
+        "allocatedDays": "Allocated days",
+        "usedDays": "Used days",
+        "remainingDays": "Remaining days",
+        "utilizationRate": "Utilization rate",
+        "approvedDays": "Approved days",
+        "department": "Department"
+      },
+      "emptyTitle": "No leave data for this range",
+      "emptyDescription": "No leave requests or balances were found between {from} and {to}. Choose another date range.",
+      "export": {
+        "scope": "Scope",
+        "name": "Name",
+        "requests": "Requests",
+        "days": "Days",
+        "allocatedDays": "Allocated days",
+        "usedDays": "Used days",
+        "remainingDays": "Remaining days",
+        "utilizationRate": "Utilization rate",
+        "summary": "Summary",
+        "totalRequests": "Total requests",
+        "totalDays": "Total days",
+        "status": "Status",
+        "utilization": "Utilization",
+        "department": "Department"
+      }
     }
   }
 }

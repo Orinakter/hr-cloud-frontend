@@ -1,6 +1,7 @@
 import type {
   AttendanceAnalytics,
   DashboardMetrics,
+  EmploymentStatus,
   HeadcountGrowthAnalytics,
   HeadcountReport,
   LeaveAnalytics,
@@ -66,7 +67,7 @@ export interface HeadcountReportQuery {
   asOf?: string;
   departmentId?: string;
   designationId?: string;
-  employmentStatus?: string;
+  employmentStatus?: EmploymentStatus;
 }
 
 export function getHeadcountReport(query?: HeadcountReportQuery): Promise<HeadcountReport> {
