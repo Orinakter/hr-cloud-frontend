@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "smoke:api": "node scripts/smoke-api.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.22",

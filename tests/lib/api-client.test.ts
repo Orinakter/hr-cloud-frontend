@@ -4,6 +4,7 @@ import {
   apiGet,
   apiGetWithMeta,
   apiRequest,
+  apiUpload,
   buildQueryString,
   buildUrl,
 } from "@/lib/api/client";
@@ -197,5 +198,201 @@ describe("API client session refresh", () => {
       apiRequest("/auth/login", { method: "POST", body: { email: "a@b.com", password: "x" } }),
     ).rejects.toMatchObject({ code: "INVALID_CREDENTIALS" });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+interface UploadOutcome {
+  status: number;
+  body: unknown;
+  progress?: Array<[number, number]>;
+  networkError?: boolean;
+}
+
+interface RecordedUpload {
+  method: string;
+  url: string;
+  withCredentials: boolean;
+  headers: Record<string, string>;
+  body: unknown;
+}
+
+const uploadOutcomes: UploadOutcome[] = [];
+const uploadRequests: RecordedUpload[] = [];
+
+class FakeXMLHttpRequest {
+  method = "";
+  url = "";
+  withCredentials = false;
+  status = 0;
+  responseText = "";
+  headers: Record<string, string> = {};
+  upload: { onprogress: ((event: ProgressEvent) => void) | null } = { onprogress: null };
+  onerror: (() => void) | null = null;
+  onabort: (() => void) | null = null;
+  onload: (() => void) | null = null;
+
+  open(method: string, url: string) {
+    this.method = method;
+    this.url = url;
+  }
+
+  setRequestHeader(name: string, value: string) {
+    this.headers[name] = value;
+  }
+
+  abort() {
+    this.onabort?.();
+  }
+
+  send(body: unknown) {
+    uploadRequests.push({
+      method: this.method,
+      url: this.url,
+      withCredentials: this.withCredentials,
+      headers: this.headers,
+      body,
+    });
+    const outcome = uploadOutcomes.shift();
+    if (!outcome) {
+      throw new Error("No upload outcome queued");
+    }
+    queueMicrotask(() => {
+      if (outcome.networkError) {
+        this.onerror?.();
+        return;
+      }
+      for (const [loaded, total] of outcome.progress ?? []) {
+        this.upload.onprogress?.({
+          lengthComputable: true,
+          loaded,
+          total,
+        } as ProgressEvent);
+      }
+      this.status = outcome.status;
+      this.responseText =
+        typeof outcome.body === "string"
+          ? outcome.body
+          : outcome.body === undefined
+            ? ""
+            : JSON.stringify(outcome.body);
+      this.onload?.();
+    });
+  }
+}
+
+describe("API client uploads", () => {
+  beforeEach(() => {
+    uploadOutcomes.length = 0;
+    uploadRequests.length = 0;
+    vi.stubGlobal("XMLHttpRequest", FakeXMLHttpRequest);
+  });
+
+  it("uploads multipart form data with progress and returns envelope data", async () => {
+    const onProgress = vi.fn();
+    uploadOutcomes.push({
+      status: 201,
+      body: {
+        success: true,
+        statusCode: 201,
+        message: "Document uploaded",
+        code: "DOCUMENT_UPLOADED",
+        data: { id: "doc1" },
+      },
+      progress: [
+        [5, 10],
+        [10, 10],
+      ],
+    });
+    const file = new File(["hello"], "cv.pdf", { type: "application/pdf" });
+
+    const result = await apiUpload<{ id: string }>("/documents/upload", {
+      file,
+      fields: { title: "CV" },
+      onProgress,
+    });
+
+    expect(result).toEqual({ id: "doc1" });
+    expect(onProgress.mock.calls).toEqual([[50], [100]]);
+    expect(uploadRequests).toHaveLength(1);
+    const recorded = uploadRequests[0];
+    expect(recorded?.url).toMatch(/\/api\/v1\/documents\/upload$/);
+    expect(recorded?.method).toBe("POST");
+    expect(recorded?.withCredentials).toBe(true);
+    expect(recorded?.headers.Accept).toBe("application/json");
+    expect(recorded?.body).toBeInstanceOf(FormData);
+    const form = recorded?.body as FormData;
+    expect(form.get("title")).toBe("CV");
+    expect(form.get("file")).toBe(file);
+  });
+
+  it("refreshes once and retries an upload on 401", async () => {
+    uploadOutcomes.push(
+      {
+        status: 401,
+        body: { success: false, statusCode: 401, code: "TOKEN_EXPIRED", message: "Expired" },
+      },
+      {
+        status: 200,
+        body: {
+          success: true,
+          statusCode: 200,
+          message: "Uploaded",
+          code: "DOCUMENT_UPLOADED",
+          data: { id: "doc2" },
+        },
+      },
+    );
+    fetchMock.mockResolvedValueOnce(success({ refreshed: true }));
+
+    const result = await apiUpload<{ id: string }>("/documents/upload", {
+      file: new File(["hello"], "cv.pdf", { type: "application/pdf" }),
+    });
+
+    expect(result).toEqual({ id: "doc2" });
+    expect(uploadRequests).toHaveLength(2);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toMatch(/\/api\/v1\/auth\/refresh$/);
+  });
+
+  it("throws ApiError from upload error envelopes", async () => {
+    uploadOutcomes.push({
+      status: 403,
+      body: {
+        success: false,
+        statusCode: 403,
+        code: "FEATURE_NOT_AVAILABLE",
+        message: "Upgrade required",
+      },
+    });
+
+    await expect(
+      apiUpload("/documents/upload", {
+        file: new File(["hello"], "cv.pdf", { type: "application/pdf" }),
+      }),
+    ).rejects.toMatchObject({
+      status: 403,
+      code: "FEATURE_NOT_AVAILABLE",
+      message: "Upgrade required",
+    });
+  });
+
+  it("throws INVALID_RESPONSE for malformed upload payloads", async () => {
+    uploadOutcomes.push({ status: 200, body: { hello: "world" } });
+
+    await expect(
+      apiUpload("/documents/upload", {
+        file: new File(["hello"], "cv.pdf", { type: "application/pdf" }),
+      }),
+    ).rejects.toMatchObject({ code: "INVALID_RESPONSE" });
+  });
+
+  it("throws NetworkError when the upload transport fails", async () => {
+    uploadOutcomes.push({ status: 0, body: undefined, networkError: true });
+
+    await expect(
+      apiUpload("/documents/upload", {
+        file: new File(["hello"], "cv.pdf", { type: "application/pdf" }),
+      }),
+    ).rejects.toBeInstanceOf(NetworkError);
   });
 });
