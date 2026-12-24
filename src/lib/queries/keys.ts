@@ -125,7 +125,10 @@ export const queryKeys = {
     unreadCount: ["notifications", "unread-count"] as const,
   },
   auditLogs: {
+    all: ["audit-logs"] as const,
+    listAll: ["audit-logs", "list"] as const,
     list: (params: unknown) => ["audit-logs", "list", params] as const,
+    detail: (id: string) => ["audit-logs", "detail", id] as const,
   },
   analytics: {
     dashboard: ["analytics", "dashboard"] as const,

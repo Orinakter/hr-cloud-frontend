@@ -137,6 +137,10 @@
       "notifications": {
         "title": "Notifications",
         "description": "Review your notifications, filter by unread status, type or date, and mark or remove updates."
+      },
+      "auditLogs": {
+        "title": "Audit logs",
+        "description": "Review security and activity audit logs, filter by action, entity, actor or date, and inspect recorded metadata."
       }
     }
   },
@@ -4819,6 +4823,112 @@
       "codes": {
         "NOTIFICATION_NOT_FOUND": "This notification no longer exists. Refresh the list to see current notifications.",
         "FORBIDDEN": "You don't have permission to access notifications.",
+        "VALIDATION_ERROR": "Please review the highlighted filters and try again.",
+        "RATE_LIMITED": "Too many requests. Please wait a moment and try again."
+      }
+    }
+  },
+  "auditLogs": {
+    "header": {
+      "eyebrow": "Governance",
+      "title": "Audit logs",
+      "description": "Review recorded activity across your organization, filter by action, entity, actor, or date, and inspect entry metadata."
+    },
+    "loading": "Loading audit logs...",
+    "access": {
+      "title": "Audit log access required",
+      "description": "You need the audit read permission to view audit logs in this organization.",
+      "action": "Go to dashboard",
+      "featureTitle": "Audit logs are not included in your plan",
+      "featureDescription": "Upgrade to a plan with audit logs to review organization activity, security events, and recorded changes.",
+      "featureAction": "View plans"
+    },
+    "directory": {
+      "searchLabel": "Search audit logs",
+      "searchPlaceholder": "Search action, entity, actor or user agent",
+      "filtersLabel": "Audit log filters",
+      "actionLabel": "Action",
+      "actionPlaceholder": "e.g. EMPLOYEE_CREATED",
+      "entityTypeLabel": "Entity type",
+      "entityTypePlaceholder": "e.g. Employee",
+      "entityIdLabel": "Entity ID",
+      "entityIdPlaceholder": "e.g. emp_01",
+      "actorLabel": "Actor user ID",
+      "actorPlaceholder": "e.g. usr_01",
+      "fromLabel": "From date",
+      "toLabel": "To date",
+      "applyFilters": "Apply filters",
+      "clearFilters": "Clear filters",
+      "sortLabel": "Audit log sorting",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "createdAt": "Created date",
+        "action": "Action",
+        "entityType": "Entity type"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "columns": {
+        "createdAt": "Timestamp",
+        "action": "Action",
+        "entity": "Entity",
+        "actor": "Actor",
+        "ip": "IP address",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "view": "View audit log \"{action}\""
+      },
+      "caption": "Organization audit logs",
+      "errorTitle": "Couldn't load audit logs",
+      "emptyTitle": "No audit logs yet",
+      "emptyDescription": "Recorded organization activity such as employee, leave, payroll, and security changes will appear here.",
+      "noMatchesTitle": "No audit logs match your filters",
+      "noMatchesDescription": "Try adjusting your search, action, entity, actor, or date range.",
+      "noEntityId": "No entity ID",
+      "systemActor": "System"
+    },
+    "detail": {
+      "title": "Audit log entry",
+      "description": "Detailed information recorded for this organization activity.",
+      "loading": "Loading audit log entry...",
+      "errorTitle": "Couldn't load audit log entry",
+      "notFoundTitle": "Audit log entry not found",
+      "notFoundDescription": "This audit log entry no longer exists or is outside your organization.",
+      "summaryTitle": "Entry details",
+      "metadataTitle": "Metadata",
+      "metadataLabel": "Audit log metadata JSON",
+      "noMetadata": "No metadata was recorded for this entry.",
+      "notAvailable": "Not recorded",
+      "fields": {
+        "action": "Action",
+        "createdAt": "Timestamp",
+        "entityType": "Entity type",
+        "entityId": "Entity ID",
+        "actor": "Actor",
+        "actorUserId": "Actor user ID",
+        "ip": "IP address",
+        "userAgent": "User agent"
+      }
+    },
+    "validation": {
+      "dateInvalid": "Enter a valid date in YYYY-MM-DD format",
+      "actionTooLong": "Action must be {max} characters or fewer",
+      "entityTypeTooLong": "Entity type must be {max} characters or fewer",
+      "entityIdTooLong": "Entity ID must be {max} characters or fewer",
+      "actorUserIdTooLong": "Actor user ID must be {max} characters or fewer",
+      "fromAfterTo": "End date cannot be before start date"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong while loading audit logs. Please try again.",
+      "codes": {
+        "AUDIT_LOG_NOT_FOUND": "This audit log entry no longer exists. Refresh the list to see current activity.",
+        "FORBIDDEN": "You don't have permission to access audit logs.",
+        "FEATURE_NOT_AVAILABLE": "Audit logs are not included in your current plan.",
         "VALIDATION_ERROR": "Please review the highlighted filters and try again.",
         "RATE_LIMITED": "Too many requests. Please wait a moment and try again."
       }
