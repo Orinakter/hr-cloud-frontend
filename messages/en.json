@@ -169,6 +169,34 @@
       "settingsSubscription": {
         "title": "Subscription & billing",
         "description": "Review your plan, usage and billing details and manage your subscription."
+      },
+      "platform": {
+        "title": "Platform console",
+        "description": "Manage plans, pricing, and organization subscriptions across HR Cloud.",
+        "plans": {
+          "title": "Plans & pricing",
+          "description": "Create and maintain plans, limits, features, and prices."
+        },
+        "subscriptions": {
+          "title": "Organization subscriptions",
+          "description": "Browse organization subscriptions and assign or override plans."
+        },
+        "assign": {
+          "title": "Assign subscription",
+          "description": "Assign or override an organization's subscription plan."
+        }
+      },
+      "platformPlans": {
+        "title": "Plans & pricing",
+        "description": "Create and maintain plans, limits, features, and prices."
+      },
+      "platformSubscriptions": {
+        "title": "Organization subscriptions",
+        "description": "Browse organization subscriptions and assign or override plans."
+      },
+      "platformAssign": {
+        "title": "Assign subscription",
+        "description": "Assign or override an organization's subscription plan."
       }
     }
   },
@@ -1083,7 +1111,269 @@
   },
   "platform": {
     "title": "Platform console",
-    "description": "Reserved for platform-level administration of plans, pricing, and organization subscriptions."
+    "description": "Manage plans, pricing, and organization subscriptions across HR Cloud.",
+    "nav": {
+      "label": "Platform console sections",
+      "overview": "Overview",
+      "plans": "Plans & pricing",
+      "subscriptions": "Subscriptions"
+    },
+    "overview": {
+      "eyebrow": "Platform administration",
+      "plansTitle": "Plans & pricing",
+      "plansDescription": "Create plans, define limits and features, and maintain monthly or yearly prices.",
+      "plansAction": "Manage plans",
+      "subscriptionsTitle": "Organization subscriptions",
+      "subscriptionsDescription": "Review organization subscriptions and assign or override a plan for any organization.",
+      "subscriptionsAction": "View subscriptions",
+      "noteTitle": "Platform-level access",
+      "noteDescription": "Only platform owners can view or change this data. All changes are validated and recorded by the API."
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "actionTitle": "Action failed",
+      "codes": {
+        "PLAN_NOT_FOUND": "The selected plan was not found. Refresh the page and try again.",
+        "PLAN_IN_USE": "This plan has active subscriptions and cannot be deleted. Deactivate it instead.",
+        "PRICE_NOT_FOUND": "The price was not found. Refresh the page and try again.",
+        "PRICE_ALREADY_EXISTS": "A price already exists for this plan, billing cycle and currency.",
+        "STRIPE_PRICE_ID_TAKEN": "This Stripe price ID is already linked to another price.",
+        "ORGANIZATION_NOT_FOUND": "The organization was not found. Check the organization ID.",
+        "FORBIDDEN": "You do not have permission to perform this action."
+      }
+    },
+    "plans": {
+      "eyebrow": "Plans",
+      "title": "Plans & pricing",
+      "description": "Create and maintain plans, limits, features, and prices offered to organizations.",
+      "create": "New plan",
+      "emptyTitle": "No plans yet",
+      "emptyDescription": "Create the first plan to start offering it to organizations.",
+      "errorTitle": "Couldn't load plans",
+      "active": "Active",
+      "inactive": "Inactive",
+      "public": "Public",
+      "private": "Private",
+      "contactSales": "Contact sales",
+      "selfService": "Self-service",
+      "noDescription": "No description provided.",
+      "sortOrder": "Sort order: {order}",
+      "subscriptionCount": "Subscriptions: {count}",
+      "limits": {
+        "employees": "{count} employees",
+        "employeesUnlimited": "Unlimited employees",
+        "storage": "{count} MB storage",
+        "storageUnlimited": "Unlimited storage",
+        "admins": "{count} admin seats",
+        "adminsUnlimited": "Unlimited admin seats"
+      },
+      "featuresLabel": "Included features",
+      "noFeatures": "No features selected for this plan.",
+      "pricesTitle": "Prices",
+      "noPrices": "No prices configured yet.",
+      "addPrice": "Add price",
+      "rowActions": {
+        "editPlan": "Edit plan {name}",
+        "deletePlan": "Delete plan {name}",
+        "addPrice": "Add price to {name}",
+        "editPrice": "Edit {cycle} {currency} price for {name}",
+        "deletePrice": "Delete {cycle} {currency} price for {name}"
+      },
+      "cycles": {
+        "MONTHLY": "Monthly",
+        "YEARLY": "Yearly"
+      },
+      "priceActive": "Active",
+      "priceInactive": "Inactive",
+      "stripePriceIdLabel": "Stripe price ID",
+      "stripePriceUnlinked": "Not linked",
+      "deletePlanTitle": "Delete {name}?",
+      "deletePlanDescription": "This permanently deletes the plan and its prices. Plans with subscriptions cannot be deleted.",
+      "deletePriceTitle": "Delete {cycle} {currency} price?",
+      "deletePriceDescription": "This permanently removes the {amount} price from {plan}.",
+      "deleteConfirm": "Delete",
+      "deleteWorking": "Deleting...",
+      "deletedPlan": "Plan deleted.",
+      "deletedPrice": "Price deleted.",
+      "createdPlan": "Plan created.",
+      "updatedPlan": "Plan saved.",
+      "createdPrice": "Price added.",
+      "updatedPrice": "Price saved.",
+      "form": {
+        "createTitle": "New plan",
+        "createDescription": "Define plan details, limits, features, and availability.",
+        "editTitle": "Edit plan",
+        "editDescription": "Update {name} ({code}). Plan codes cannot be changed.",
+        "codeLabel": "Plan code",
+        "codeHint": "2–30 characters: uppercase letters, numbers, or underscores, starting with a letter.",
+        "codeLockedHint": "Plan codes are permanent and cannot be changed.",
+        "nameLabel": "Plan name",
+        "descriptionLabel": "Description",
+        "limitsTitle": "Plan limits",
+        "limitHint": "Leave blank for unlimited.",
+        "maxEmployeesLabel": "Maximum employees",
+        "maxStorageMbLabel": "Maximum storage (MB)",
+        "maxAdminSeatsLabel": "Maximum admin seats",
+        "sortOrderLabel": "Sort order",
+        "sortOrderHint": "Lower values appear first (0–10000).",
+        "featuresLabel": "Included features",
+        "featuresHint": "Select every feature included in this plan.",
+        "availabilityTitle": "Availability",
+        "activeLabel": "Active",
+        "activeHint": "Inactive plans are hidden from checkout and cannot be newly assigned.",
+        "publicLabel": "Public",
+        "publicHint": "Public plans appear on the pricing page.",
+        "contactSalesLabel": "Contact sales",
+        "contactSalesHint": "Require prospective customers to contact sales instead of checking out.",
+        "submitCreate": "Create plan",
+        "submitEdit": "Save plan",
+        "submitting": "Saving...",
+        "saveErrorTitle": "Couldn't save plan"
+      },
+      "validation": {
+        "codeRequired": "Enter a plan code.",
+        "codeInvalid": "Use {min}–{max} uppercase letters, numbers, or underscores, starting with a letter.",
+        "nameRequired": "Enter a plan name.",
+        "nameTooShort": "Plan name must be at least {min} characters.",
+        "nameTooLong": "Plan name must be at most {max} characters.",
+        "descriptionTooLong": "Description must be at most {max} characters.",
+        "limitInvalid": "Enter a whole number between 1 and 100000000, or leave blank for unlimited.",
+        "sortOrderInvalid": "Enter a whole number between 0 and 10000.",
+        "featuresInvalid": "Select only valid plan features."
+      },
+      "priceForm": {
+        "createTitle": "Add price",
+        "createDescription": "Add a price for {plan}.",
+        "editTitle": "Edit price",
+        "editDescription": "Update the {cycle} {currency} price for {plan}.",
+        "cycleLabel": "Billing cycle",
+        "currencyLabel": "Currency",
+        "currencyHint": "Three-letter ISO currency code, such as USD.",
+        "amountLabel": "Amount",
+        "amountHint": "Enter the price in major units, such as 49.00.",
+        "stripePriceIdLabel": "Stripe price ID",
+        "stripePriceIdHint": "Optional. Leave blank to unlink Stripe.",
+        "activeLabel": "Active",
+        "activeHint": "Inactive prices are not offered to customers.",
+        "cycleLockedHint": "Billing cycle and currency cannot be changed after creation.",
+        "submitCreate": "Add price",
+        "submitEdit": "Save price",
+        "submitting": "Saving...",
+        "saveErrorTitle": "Couldn't save price"
+      },
+      "priceValidation": {
+        "cycleInvalid": "Select a valid billing cycle.",
+        "currencyInvalid": "Enter a three-letter ISO currency code, such as USD.",
+        "amountInvalid": "Enter an amount between 0.00 and 1000000.00 with up to 2 decimals.",
+        "stripePriceIdTooLong": "Stripe price ID must be at most {max} characters."
+      }
+    },
+    "subscriptions": {
+      "eyebrow": "Subscriptions",
+      "title": "Organization subscriptions",
+      "description": "Browse organization subscriptions and assign or override plans for organizations.",
+      "filtersLabel": "Subscription filters",
+      "statusLabel": "Status",
+      "statusAll": "All statuses",
+      "planCodeLabel": "Plan code",
+      "planCodePlaceholder": "e.g. GROWTH",
+      "clearFilters": "Clear filters",
+      "manualTitle": "Assign by organization ID",
+      "manualDescription": "There is no organization directory API available, so enter the organization ID from your records to open its subscription form.",
+      "manualLabel": "Organization ID",
+      "manualPlaceholder": "Enter organization ID",
+      "manualSubmit": "Open assignment",
+      "manualValidation": "Enter a valid organization ID using letters, numbers, hyphens, or underscores.",
+      "columns": {
+        "organization": "Organization",
+        "plan": "Plan",
+        "status": "Status",
+        "cycle": "Billing cycle",
+        "period": "Current period",
+        "cancellation": "Cancellation",
+        "actions": "Actions"
+      },
+      "caption": "Organization subscriptions",
+      "noCycle": "Not set",
+      "noPeriod": "No period on record",
+      "periodRange": "{start} – {end}",
+      "cancelsAtPeriodEnd": "Cancels at period end",
+      "canceledOn": "Cancelled on {date}",
+      "renewsAutomatically": "Renews automatically",
+      "manage": "Manage",
+      "manageAria": "Manage subscription for {organization}",
+      "statuses": {
+        "TRIALING": "Trialing",
+        "ACTIVE": "Active",
+        "PAST_DUE": "Past due",
+        "CANCELED": "Cancelled",
+        "EXPIRED": "Expired"
+      },
+      "cycles": {
+        "MONTHLY": "Monthly",
+        "YEARLY": "Yearly"
+      },
+      "noMatchesTitle": "No matching subscriptions",
+      "noMatchesDescription": "No organization subscriptions match the current filters.",
+      "emptyTitle": "No subscriptions yet",
+      "emptyDescription": "No organization subscriptions exist yet. Assign a plan using an organization ID above.",
+      "errorTitle": "Couldn't load subscriptions"
+    },
+    "assign": {
+      "eyebrow": "Subscriptions",
+      "title": "Assign subscription",
+      "description": "Assign or override the subscription for organization {organizationId}.",
+      "backToSubscriptions": "Back to subscriptions",
+      "organizationLabel": "Organization ID",
+      "planLabel": "Plan",
+      "planPlaceholder": "Select a plan",
+      "planHint": "Choose the plan to assign to this organization.",
+      "statusLabel": "Status",
+      "cycleLabel": "Billing cycle",
+      "cycleNone": "Not set",
+      "datesTitle": "Billing dates",
+      "datesDescription": "Optional. Dates are stored as UTC midnight using the YYYY-MM-DD value you select.",
+      "currentPeriodStartLabel": "Current period start",
+      "currentPeriodEndLabel": "Current period end",
+      "trialEndsAtLabel": "Trial ends",
+      "gracePeriodEndsAtLabel": "Grace period ends",
+      "cancelAtPeriodEndLabel": "Cancel at period end",
+      "cancelAtPeriodEndHint": "Keep the plan active until the end of the current period, then cancel.",
+      "canceledHint": "Setting the status to Cancelled records a cancellation timestamp on the server.",
+      "submit": "Assign subscription",
+      "submitting": "Assigning...",
+      "saveErrorTitle": "Couldn't assign subscription",
+      "assigned": "Subscription assigned.",
+      "noPlansTitle": "No plans available",
+      "noPlansDescription": "Create a plan before assigning a subscription to an organization.",
+      "createPlan": "Create a plan",
+      "resultTitle": "Subscription assigned",
+      "resultDescription": "The organization subscription was updated successfully.",
+      "assignAnother": "Assign another",
+      "result": {
+        "organization": "Organization",
+        "plan": "Plan",
+        "status": "Status",
+        "cycle": "Billing cycle",
+        "currency": "Currency",
+        "period": "Current period",
+        "trialEnds": "Trial ends",
+        "graceEnds": "Grace period ends",
+        "cancelAtPeriodEnd": "Cancels at period end",
+        "canceledAt": "Cancelled on",
+        "notRecorded": "Not recorded",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "validation": {
+        "planRequired": "Select a plan.",
+        "statusInvalid": "Select a valid subscription status.",
+        "cycleInvalid": "Select a valid billing cycle.",
+        "dateInvalid": "Enter a valid date in YYYY-MM-DD format.",
+        "periodOrder": "Current period end must be on or after the start date."
+      }
+    }
   },
   "dashboard": {
     "platform": {

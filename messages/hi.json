@@ -169,6 +169,34 @@
       "settingsSubscription": {
         "title": "सदस्यता और बिलिंग",
         "description": "अपनी योजना, उपयोग, सीमाएँ और बिलिंग विवरण देखें तथा अपनी सदस्यता प्रबंधित करें।"
+      },
+      "platform": {
+        "title": "प्लेटफ़ॉर्म कंसोल",
+        "description": "HR Cloud में योजनाएँ, मूल्य और संगठन सदस्यताएँ प्रबंधित करें।",
+        "plans": {
+          "title": "योजनाएँ और मूल्य",
+          "description": "योजनाएँ, सीमाएँ, सुविधाएँ और मूल्य बनाएँ और बनाए रखें।"
+        },
+        "subscriptions": {
+          "title": "संगठन सदस्यताएँ",
+          "description": "संगठन सदस्यताएँ देखें और योजनाएँ निर्दिष्ट या ओवरराइड करें।"
+        },
+        "assign": {
+          "title": "सदस्यता निर्दिष्ट करें",
+          "description": "किसी संगठन की सदस्यता योजना निर्दिष्ट या ओवरराइड करें।"
+        }
+      },
+      "platformPlans": {
+        "title": "योजनाएँ और मूल्य",
+        "description": "योजनाएँ, सीमाएँ, सुविधाएँ और मूल्य बनाएँ और बनाए रखें।"
+      },
+      "platformSubscriptions": {
+        "title": "संगठन सदस्यताएँ",
+        "description": "संगठन सदस्यताएँ देखें और योजनाएँ निर्दिष्ट या ओवरराइड करें।"
+      },
+      "platformAssign": {
+        "title": "सदस्यता निर्दिष्ट करें",
+        "description": "किसी संगठन की सदस्यता योजना निर्दिष्ट या ओवरराइड करें।"
       }
     }
   },
@@ -1083,7 +1111,269 @@
   },
   "platform": {
     "title": "प्लेटफ़ॉर्म कंसोल",
-    "description": "प्लान, मूल्य निर्धारण और संगठन सदस्यताओं के प्लेटफ़ॉर्म-स्तरीय प्रशासन के लिए आरक्षित।"
+    "description": "HR Cloud में योजनाएँ, मूल्य निर्धारण और संगठन सदस्यताएँ प्रबंधित करें।",
+    "nav": {
+      "label": "प्लेटफ़ॉर्म कंसोल अनुभाग",
+      "overview": "अवलोकन",
+      "plans": "योजनाएँ और मूल्य",
+      "subscriptions": "सदस्यताएँ"
+    },
+    "overview": {
+      "eyebrow": "प्लेटफ़ॉर्म प्रशासन",
+      "plansTitle": "योजनाएँ और मूल्य",
+      "plansDescription": "योजनाएँ बनाएँ, सीमाएँ और सुविधाएँ परिभाषित करें, और मासिक या वार्षिक मूल्य बनाए रखें।",
+      "plansAction": "योजनाएँ प्रबंधित करें",
+      "subscriptionsTitle": "संगठन सदस्यताएँ",
+      "subscriptionsDescription": "संगठन सदस्यताएँ देखें और किसी भी संगठन के लिए योजना निर्दिष्ट या ओवरराइड करें।",
+      "subscriptionsAction": "सदस्यताएँ देखें",
+      "noteTitle": "प्लेटफ़ॉर्म-स्तरीय पहुँच",
+      "noteDescription": "केवल प्लेटफ़ॉर्म स्वामी ही यह डेटा देख या बदल सकते हैं। सभी बदलाव API द्वारा जाँचे और दर्ज किए जाते हैं।"
+    },
+    "errors": {
+      "network": "सर्वर तक नहीं पहुँच सके। कनेक्शन जाँचकर पुनः प्रयास करें।",
+      "generic": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
+      "actionTitle": "कार्रवाई विफल रही",
+      "codes": {
+        "PLAN_NOT_FOUND": "चयनित योजना नहीं मिली। पृष्ठ रीफ़्रेश करके पुनः प्रयास करें।",
+        "PLAN_IN_USE": "इस योजना में सक्रिय सदस्यताएँ हैं और इसे हटाया नहीं जा सकता। इसके बजाय निष्क्रिय करें।",
+        "PRICE_NOT_FOUND": "मूल्य नहीं मिला। पृष्ठ रीफ़्रेश करके पुनः प्रयास करें।",
+        "PRICE_ALREADY_EXISTS": "इस योजना, बिलिंग चक्र और मुद्रा के लिए मूल्य पहले से मौजूद है।",
+        "STRIPE_PRICE_ID_TAKEN": "यह Stripe मूल्य आईडी पहले से किसी अन्य मूल्य से जुड़ी है।",
+        "ORGANIZATION_NOT_FOUND": "संगठन नहीं मिला। संगठन आईडी जाँचें।",
+        "FORBIDDEN": "इस कार्रवाई की अनुमति आपके पास नहीं है।"
+      }
+    },
+    "plans": {
+      "eyebrow": "योजनाएँ",
+      "title": "योजनाएँ और मूल्य",
+      "description": "संगठनों को दी जाने वाली योजनाएँ, सीमाएँ, सुविधाएँ और मूल्य बनाएँ और बनाए रखें।",
+      "create": "नई योजना",
+      "emptyTitle": "अभी कोई योजना नहीं",
+      "emptyDescription": "संगठनों को देना शुरू करने के लिए पहली योजना बनाएँ।",
+      "errorTitle": "योजनाएँ लोड नहीं हो सकीं",
+      "active": "सक्रिय",
+      "inactive": "निष्क्रिय",
+      "public": "सार्वजनिक",
+      "private": "निजी",
+      "contactSales": "बिक्री टीम से संपर्क",
+      "selfService": "स्व-सेवा",
+      "noDescription": "कोई विवरण नहीं दिया गया।",
+      "sortOrder": "क्रम संख्या: {order}",
+      "subscriptionCount": "सदस्यताएँ: {count}",
+      "limits": {
+        "employees": "{count} कर्मचारी",
+        "employeesUnlimited": "असीमित कर्मचारी",
+        "storage": "{count} MB संग्रहण",
+        "storageUnlimited": "असीमित संग्रहण",
+        "admins": "{count} एडमिन सीटें",
+        "adminsUnlimited": "असीमित एडमिन सीटें"
+      },
+      "featuresLabel": "शामिल सुविधाएँ",
+      "noFeatures": "इस योजना के लिए कोई सुविधा चयनित नहीं है।",
+      "pricesTitle": "मूल्य",
+      "noPrices": "अभी कोई मूल्य कॉन्फ़िगर नहीं किया गया।",
+      "addPrice": "मूल्य जोड़ें",
+      "rowActions": {
+        "editPlan": "योजना {name} संपादित करें",
+        "deletePlan": "योजना {name} हटाएँ",
+        "addPrice": "{name} में मूल्य जोड़ें",
+        "editPrice": "{name} का {cycle} {currency} मूल्य संपादित करें",
+        "deletePrice": "{name} का {cycle} {currency} मूल्य हटाएँ"
+      },
+      "cycles": {
+        "MONTHLY": "मासिक",
+        "YEARLY": "वार्षिक"
+      },
+      "priceActive": "सक्रिय",
+      "priceInactive": "निष्क्रिय",
+      "stripePriceIdLabel": "Stripe मूल्य आईडी",
+      "stripePriceUnlinked": "जुड़ी नहीं",
+      "deletePlanTitle": "{name} हटाएँ?",
+      "deletePlanDescription": "यह योजना और उसके सभी मूल्य स्थायी रूप से हटा देगा। सदस्यताओं वाली योजनाएँ हटाई नहीं जा सकतीं।",
+      "deletePriceTitle": "{cycle} {currency} मूल्य हटाएँ?",
+      "deletePriceDescription": "यह {plan} से {amount} मूल्य स्थायी रूप से हटा देगा।",
+      "deleteConfirm": "हटाएँ",
+      "deleteWorking": "हटाया जा रहा है...",
+      "deletedPlan": "योजना हटाई गई।",
+      "deletedPrice": "मूल्य हटाया गया।",
+      "createdPlan": "योजना बनाई गई।",
+      "updatedPlan": "योजना सहेजी गई।",
+      "createdPrice": "मूल्य जोड़ा गया।",
+      "updatedPrice": "मूल्य सहेजा गया।",
+      "form": {
+        "createTitle": "नई योजना",
+        "createDescription": "योजना का विवरण, सीमाएँ, सुविधाएँ और उपलब्धता तय करें।",
+        "editTitle": "योजना संपादित करें",
+        "editDescription": "{name} ({code}) अपडेट करें। योजना कोड बदले नहीं जा सकते।",
+        "codeLabel": "योजना कोड",
+        "codeHint": "2–30 वर्ण: बड़े अक्षर, संख्याएँ या अंडरस्कोर, शुरुआत एक अक्षर से।",
+        "codeLockedHint": "योजना कोड स्थायी हैं और बदले नहीं जा सकते।",
+        "nameLabel": "योजना का नाम",
+        "descriptionLabel": "विवरण",
+        "limitsTitle": "योजना सीमाएँ",
+        "limitHint": "असीमित रखने के लिए खाली छोड़ें।",
+        "maxEmployeesLabel": "अधिकतम कर्मचारी",
+        "maxStorageMbLabel": "अधिकतम संग्रहण (MB)",
+        "maxAdminSeatsLabel": "अधिकतम एडमिन सीटें",
+        "sortOrderLabel": "क्रम संख्या",
+        "sortOrderHint": "छोटे मान पहले दिखते हैं (0–10000)।",
+        "featuresLabel": "शामिल सुविधाएँ",
+        "featuresHint": "इस योजना में शामिल हर सुविधा चुनें।",
+        "availabilityTitle": "उपलब्धता",
+        "activeLabel": "सक्रिय",
+        "activeHint": "निष्क्रिय योजनाएँ चेकआउट में नहीं दिखतीं और नई निर्दिष्ट नहीं की जा सकतीं।",
+        "publicLabel": "सार्वजनिक",
+        "publicHint": "सार्वजनिक योजनाएँ मूल्य पृष्ठ पर दिखती हैं।",
+        "contactSalesLabel": "बिक्री टीम से संपर्क",
+        "contactSalesHint": "संभावित ग्राहकों को चेकआउट के बजाय बिक्री टीम से संपर्क करने के लिए कहें।",
+        "submitCreate": "योजना बनाएँ",
+        "submitEdit": "योजना सहेजें",
+        "submitting": "सहेजा जा रहा है...",
+        "saveErrorTitle": "योजना सहेजी नहीं जा सकी"
+      },
+      "validation": {
+        "codeRequired": "योजना कोड दर्ज करें।",
+        "codeInvalid": "{min}–{max} बड़े अक्षर, संख्याएँ या अंडरस्कोर इस्तेमाल करें, शुरुआत एक अक्षर से।",
+        "nameRequired": "योजना का नाम दर्ज करें।",
+        "nameTooShort": "योजना का नाम कम से कम {min} वर्णों का होना चाहिए।",
+        "nameTooLong": "योजना का नाम अधिकतम {max} वर्णों का हो सकता है।",
+        "descriptionTooLong": "विवरण अधिकतम {max} वर्णों का हो सकता है।",
+        "limitInvalid": "1 से 100000000 के बीच पूर्ण संख्या दर्ज करें, या असीमित के लिए खाली छोड़ें।",
+        "sortOrderInvalid": "0 से 10000 के बीच पूर्ण संख्या दर्ज करें।",
+        "featuresInvalid": "केवल मान्य योजना सुविधाएँ चुनें।"
+      },
+      "priceForm": {
+        "createTitle": "मूल्य जोड़ें",
+        "createDescription": "{plan} के लिए मूल्य जोड़ें।",
+        "editTitle": "मूल्य संपादित करें",
+        "editDescription": "{plan} का {cycle} {currency} मूल्य अपडेट करें।",
+        "cycleLabel": "बिलिंग चक्र",
+        "currencyLabel": "मुद्रा",
+        "currencyHint": "तीन अक्षरों का ISO मुद्रा कोड, जैसे USD।",
+        "amountLabel": "राशि",
+        "amountHint": "मुख्य इकाई में मूल्य दर्ज करें, जैसे 49.00।",
+        "stripePriceIdLabel": "Stripe मूल्य आईडी",
+        "stripePriceIdHint": "वैकल्पिक। Stripe से अनलिंक करने के लिए खाली छोड़ें।",
+        "activeLabel": "सक्रिय",
+        "activeHint": "निष्क्रिय मूल्य ग्राहकों को नहीं दिए जाते।",
+        "cycleLockedHint": "बनाने के बाद बिलिंग चक्र और मुद्रा बदले नहीं जा सकते।",
+        "submitCreate": "मूल्य जोड़ें",
+        "submitEdit": "मूल्य सहेजें",
+        "submitting": "सहेजा जा रहा है...",
+        "saveErrorTitle": "मूल्य सहेजा नहीं जा सका"
+      },
+      "priceValidation": {
+        "cycleInvalid": "मान्य बिलिंग चक्र चुनें।",
+        "currencyInvalid": "तीन अक्षरों का ISO मुद्रा कोड दर्ज करें, जैसे USD।",
+        "amountInvalid": "0.00 से 1000000.00 के बीच अधिकतम 2 दशमलव तक राशि दर्ज करें।",
+        "stripePriceIdTooLong": "Stripe मूल्य आईडी अधिकतम {max} वर्णों की हो सकती है।"
+      }
+    },
+    "subscriptions": {
+      "eyebrow": "सदस्यताएँ",
+      "title": "संगठन सदस्यताएँ",
+      "description": "संगठन सदस्यताएँ देखें और संगठनों के लिए योजनाएँ निर्दिष्ट या ओवरराइड करें।",
+      "filtersLabel": "सदस्यता फ़िल्टर",
+      "statusLabel": "स्थिति",
+      "statusAll": "सभी स्थितियाँ",
+      "planCodeLabel": "योजना कोड",
+      "planCodePlaceholder": "जैसे GROWTH",
+      "clearFilters": "फ़िल्टर हटाएँ",
+      "manualTitle": "संगठन आईडी से निर्दिष्ट करें",
+      "manualDescription": "संगठन निर्देशिका API उपलब्ध नहीं है, इसलिए उसका सदस्यता फ़ॉर्म खोलने के लिए रिकॉर्ड से संगठन आईडी दर्ज करें।",
+      "manualLabel": "संगठन आईडी",
+      "manualPlaceholder": "संगठन आईडी दर्ज करें",
+      "manualSubmit": "निर्दिष्टीकरण खोलें",
+      "manualValidation": "अक्षर, संख्याएँ, हाइफ़न या अंडरस्कोर इस्तेमाल करके मान्य संगठन आईडी दर्ज करें।",
+      "columns": {
+        "organization": "संगठन",
+        "plan": "योजना",
+        "status": "स्थिति",
+        "cycle": "बिलिंग चक्र",
+        "period": "वर्तमान अवधि",
+        "cancellation": "रद्दीकरण",
+        "actions": "कार्रवाइयाँ"
+      },
+      "caption": "संगठन सदस्यताएँ",
+      "noCycle": "सेट नहीं",
+      "noPeriod": "कोई अवधि दर्ज नहीं",
+      "periodRange": "{start} – {end}",
+      "cancelsAtPeriodEnd": "अवधि के अंत में रद्द होगी",
+      "canceledOn": "{date} को रद्द",
+      "renewsAutomatically": "स्वतः नवीनीकृत होती है",
+      "manage": "प्रबंधित करें",
+      "manageAria": "{organization} की सदस्यता प्रबंधित करें",
+      "statuses": {
+        "TRIALING": "परीक्षण",
+        "ACTIVE": "सक्रिय",
+        "PAST_DUE": "अतिदेय",
+        "CANCELED": "रद्द",
+        "EXPIRED": "समाप्त"
+      },
+      "cycles": {
+        "MONTHLY": "मासिक",
+        "YEARLY": "वार्षिक"
+      },
+      "noMatchesTitle": "कोई मेल खाती सदस्यता नहीं",
+      "noMatchesDescription": "वर्तमान फ़िल्टर से कोई संगठन सदस्यता मेल नहीं खाती।",
+      "emptyTitle": "अभी कोई सदस्यता नहीं",
+      "emptyDescription": "अभी कोई संगठन सदस्यता नहीं है। ऊपर संगठन आईडी से योजना निर्दिष्ट करें।",
+      "errorTitle": "सदस्यताएँ लोड नहीं हो सकीं"
+    },
+    "assign": {
+      "eyebrow": "सदस्यताएँ",
+      "title": "सदस्यता निर्दिष्ट करें",
+      "description": "संगठन {organizationId} की सदस्यता निर्दिष्ट या ओवरराइड करें।",
+      "backToSubscriptions": "सदस्यताओं पर वापस जाएँ",
+      "organizationLabel": "संगठन आईडी",
+      "planLabel": "योजना",
+      "planPlaceholder": "योजना चुनें",
+      "planHint": "इस संगठन को निर्दिष्ट करने के लिए योजना चुनें।",
+      "statusLabel": "स्थिति",
+      "cycleLabel": "बिलिंग चक्र",
+      "cycleNone": "सेट नहीं",
+      "datesTitle": "बिलिंग तिथियाँ",
+      "datesDescription": "वैकल्पिक। आपके चुने गए YYYY-MM-DD मान को UTC मध्यरात्रि के रूप में सहेजा जाता है।",
+      "currentPeriodStartLabel": "वर्तमान अवधि प्रारंभ",
+      "currentPeriodEndLabel": "वर्तमान अवधि समाप्ति",
+      "trialEndsAtLabel": "परीक्षण समाप्ति",
+      "gracePeriodEndsAtLabel": "ग्रेस अवधि समाप्ति",
+      "cancelAtPeriodEndLabel": "अवधि के अंत में रद्द करें",
+      "cancelAtPeriodEndHint": "वर्तमान अवधि के अंत तक योजना सक्रिय रखें, फिर रद्द करें।",
+      "canceledHint": "स्थिति रद्द करने पर सर्वर पर रद्दीकरण की समय-मुहर दर्ज होती है।",
+      "submit": "सदस्यता निर्दिष्ट करें",
+      "submitting": "निर्दिष्ट किया जा रहा है...",
+      "saveErrorTitle": "सदस्यता निर्दिष्ट नहीं हो सकी",
+      "assigned": "सदस्यता निर्दिष्ट की गई।",
+      "noPlansTitle": "कोई योजना उपलब्ध नहीं",
+      "noPlansDescription": "किसी संगठन को सदस्यता देने से पहले एक योजना बनाएँ।",
+      "createPlan": "योजना बनाएँ",
+      "resultTitle": "सदस्यता निर्दिष्ट हुई",
+      "resultDescription": "संगठन की सदस्यता सफलतापूर्वक अपडेट हुई।",
+      "assignAnother": "एक और निर्दिष्ट करें",
+      "result": {
+        "organization": "संगठन",
+        "plan": "योजना",
+        "status": "स्थिति",
+        "cycle": "बिलिंग चक्र",
+        "currency": "मुद्रा",
+        "period": "वर्तमान अवधि",
+        "trialEnds": "परीक्षण समाप्ति",
+        "graceEnds": "ग्रेस अवधि समाप्ति",
+        "cancelAtPeriodEnd": "अवधि के अंत में रद्द",
+        "canceledAt": "रद्द होने की तिथि",
+        "notRecorded": "दर्ज नहीं",
+        "yes": "हाँ",
+        "no": "नहीं"
+      },
+      "validation": {
+        "planRequired": "योजना चुनें।",
+        "statusInvalid": "मान्य सदस्यता स्थिति चुनें।",
+        "cycleInvalid": "मान्य बिलिंग चक्र चुनें।",
+        "dateInvalid": "YYYY-MM-DD प्रारूप में मान्य तिथि दर्ज करें।",
+        "periodOrder": "वर्तमान अवधि समाप्ति प्रारंभ तिथि के बराबर या बाद की होनी चाहिए।"
+      }
+    }
   },
   "dashboard": {
     "platform": {

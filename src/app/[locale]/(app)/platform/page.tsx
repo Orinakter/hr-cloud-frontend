@@ -1,18 +1,25 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { resolveLocale } from "@/i18n/server";
-import { PageHeader } from "@/components/shared/page-header";
+import { normalizeLocale } from "@/i18n/server";
+import { PlatformOverview } from "@/features/platform/platform-overview";
 
-export default async function PlatformPage({
+export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}) {
-  const locale = await resolveLocale(params);
-  const t = await getTranslations({ locale, namespace: "platform" });
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({
+    locale: normalizeLocale(locale),
+    namespace: "meta.pages.platform",
+  });
+  return {
+    title: t("title"),
+    description: t("description"),
+    robots: { index: false, follow: false },
+  };
+}
 
-  return (
-    <div className="flex flex-col gap-6">
-      <PageHeader title={t("title")} description={t("description")} />
-    </div>
-  );
+export default function PlatformRoutePage() {
+  return <PlatformOverview />;
 }

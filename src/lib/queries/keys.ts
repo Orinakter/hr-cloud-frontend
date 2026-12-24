@@ -14,6 +14,7 @@ export const queryKeys = {
   subscription: ["subscription"] as const,
   platform: {
     plans: ["platform", "plans"] as const,
+    subscriptionsAll: ["platform", "subscriptions"] as const,
     subscriptions: (params: unknown) => ["platform", "subscriptions", params] as const,
   },
   users: {
