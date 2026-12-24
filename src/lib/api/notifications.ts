@@ -12,7 +12,7 @@ export function getUnreadNotificationCount(): Promise<UnreadCountResult> {
 }
 
 export interface NotificationReadAllResult {
-  updated: number;
+  updatedCount: number;
 }
 
 export function markAllNotificationsRead(): Promise<NotificationReadAllResult> {

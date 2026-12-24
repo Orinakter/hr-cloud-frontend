@@ -854,7 +854,7 @@ describe("DashboardView", () => {
       isRead: true,
       readAt: "2026-12-20T09:00:00.000Z",
     });
-    mockedMarkAllNotificationsRead.mockResolvedValue({ updated: 1 });
+    mockedMarkAllNotificationsRead.mockResolvedValue({ updatedCount: 1 });
 
     renderDashboard();
 

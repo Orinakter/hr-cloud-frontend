@@ -133,6 +133,10 @@
       "workflows": {
         "title": "Approval workflows",
         "description": "Create and manage ordered approval steps for leave requests."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Review your notifications, filter by unread status, type or date, and mark or remove updates."
       }
     }
   },
@@ -4724,6 +4728,99 @@
         "FEATURE_NOT_AVAILABLE": "This feature isn't available on your current plan.",
         "UNAUTHORIZED": "Your session has expired. Please sign in again.",
         "AUTH_REQUIRED": "Your session has expired. Please sign in again."
+      }
+    }
+  },
+  "notifications": {
+    "header": {
+      "eyebrow": "Inbox",
+      "title": "Notifications",
+      "description": "Review updates assigned to you, filter by unread status, type, or date, and keep your inbox up to date."
+    },
+    "access": {
+      "title": "Notification access required",
+      "description": "You need notification read permission to view notifications in this organization.",
+      "action": "Go to dashboard"
+    },
+    "actions": {
+      "markAllRead": "Mark all as read",
+      "markingAll": "Marking all...",
+      "markedAllRead": "All notifications marked as read",
+      "markedRead": "Notification marked as read",
+      "markReadFailed": "Couldn't update the notification"
+    },
+    "directory": {
+      "searchLabel": "Search notifications",
+      "searchPlaceholder": "Search notifications by title or message",
+      "filtersLabel": "Notification filters",
+      "unreadLabel": "Read status",
+      "unread": {
+        "all": "All notifications",
+        "unread": "Unread",
+        "read": "Read"
+      },
+      "typeLabel": "Notification type",
+      "typePlaceholder": "e.g. LEAVE_APPROVED",
+      "fromLabel": "From date",
+      "toLabel": "To date",
+      "applyFilters": "Apply filters",
+      "clearFilters": "Clear filters",
+      "sortLabel": "Notification sorting",
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sort": {
+        "createdAt": "Created date",
+        "readAt": "Read date",
+        "type": "Type"
+      },
+      "order": {
+        "ascending": "Ascending",
+        "descending": "Descending"
+      },
+      "status": {
+        "unread": "Unread",
+        "read": "Read"
+      },
+      "columns": {
+        "notification": "Notification",
+        "type": "Type",
+        "status": "Status",
+        "created": "Created",
+        "readAt": "Read at",
+        "actions": "Actions"
+      },
+      "rowActions": {
+        "markRead": "Mark \"{title}\" as read",
+        "delete": "Delete \"{title}\""
+      },
+      "caption": "Your notifications",
+      "errorTitle": "Couldn't load notifications",
+      "emptyTitle": "No notifications yet",
+      "emptyDescription": "Updates about leave requests, approvals, and workspace activity will appear here.",
+      "noMatchesTitle": "No notifications match your filters",
+      "noMatchesDescription": "Try adjusting your search, read status, type, or date range."
+    },
+    "delete": {
+      "title": "Delete \"{title}\"?",
+      "description": "This removes the notification from your inbox permanently. This action cannot be undone.",
+      "confirm": "Delete notification",
+      "working": "Deleting...",
+      "deleted": "Notification deleted",
+      "errorTitle": "We couldn't delete the notification"
+    },
+    "validation": {
+      "dateInvalid": "Enter a valid date in YYYY-MM-DD format",
+      "typeTooLong": "Notification type must be {max} characters or fewer",
+      "fromAfterTo": "End date cannot be before start date"
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong while loading notifications. Please try again.",
+      "codes": {
+        "NOTIFICATION_NOT_FOUND": "This notification no longer exists. Refresh the list to see current notifications.",
+        "FORBIDDEN": "You don't have permission to access notifications.",
+        "VALIDATION_ERROR": "Please review the highlighted filters and try again.",
+        "RATE_LIMITED": "Too many requests. Please wait a moment and try again."
       }
     }
   }

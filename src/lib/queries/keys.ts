@@ -119,6 +119,8 @@ export const queryKeys = {
     detail: (id: string) => ["documents", "detail", id] as const,
   },
   notifications: {
+    all: ["notifications"] as const,
+    listAll: ["notifications", "list"] as const,
     list: (params: unknown) => ["notifications", "list", params] as const,
     unreadCount: ["notifications", "unread-count"] as const,
   },

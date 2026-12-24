@@ -17,12 +17,13 @@ import {
   markNotificationRead,
 } from "@/lib/api/notifications";
 import { useAuth } from "@/lib/auth/auth-context";
+import {
+  invalidateNotificationQueries,
+  RECENT_NOTIFICATIONS_QUERY,
+} from "@/lib/notifications";
 import { queryKeys } from "@/lib/queries/keys";
 import { cn } from "@/lib/utils/cn";
 import { formatRelativeTime } from "@/lib/utils/format";
-
-const RECENT_LIMIT = 6;
-const RECENT_PARAMS = { page: 1, limit: RECENT_LIMIT };
 
 export function NotificationsMenu() {
   const t = useTranslations("shell.notifications");
@@ -40,20 +41,15 @@ export function NotificationsMenu() {
   });
 
   const listQuery = useQuery({
-    queryKey: queryKeys.notifications.list(RECENT_PARAMS),
-    queryFn: () => getNotifications(RECENT_PARAMS),
+    queryKey: queryKeys.notifications.list(RECENT_NOTIFICATIONS_QUERY),
+    queryFn: () => getNotifications(RECENT_NOTIFICATIONS_QUERY),
     enabled: isAuthenticated && open,
   });
-
-  function invalidateNotifications() {
-    void queryClient.invalidateQueries({ queryKey: queryKeys.notifications.unreadCount });
-    void queryClient.invalidateQueries({ queryKey: ["notifications", "list"] });
-  }
 
   const markAllMutation = useMutation({
     mutationFn: markAllNotificationsRead,
     onSuccess: () => {
-      invalidateNotifications();
+      void invalidateNotificationQueries(queryClient);
       toast.success(t("markedAllRead"));
     },
     onError: (error) => {
@@ -64,7 +60,7 @@ export function NotificationsMenu() {
   const markOneMutation = useMutation({
     mutationFn: markNotificationRead,
     onSuccess: () => {
-      invalidateNotifications();
+      void invalidateNotificationQueries(queryClient);
       toast.success(t("markedRead"));
     },
     onError: (error) => {

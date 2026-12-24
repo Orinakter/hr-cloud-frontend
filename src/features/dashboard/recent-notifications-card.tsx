@@ -19,11 +19,13 @@ import {
 } from "@/lib/api/notifications";
 import { useAuth } from "@/lib/auth/auth-context";
 import { PERMISSIONS } from "@/lib/auth/permissions";
+import {
+  invalidateNotificationQueries,
+  RECENT_NOTIFICATIONS_QUERY,
+} from "@/lib/notifications";
 import { queryKeys } from "@/lib/queries/keys";
 import { cn } from "@/lib/utils/cn";
 import { formatRelativeTime } from "@/lib/utils/format";
-
-const RECENT_PARAMS = { page: 1, limit: 6 } as const;
 
 export function RecentNotificationsCard({ className }: { className?: string }) {
   const t = useTranslations("dashboard.notifications");
@@ -35,8 +37,8 @@ export function RecentNotificationsCard({ className }: { className?: string }) {
   const canRead = can(PERMISSIONS.NOTIFICATION_READ);
 
   const listQuery = useQuery({
-    queryKey: queryKeys.notifications.list(RECENT_PARAMS),
-    queryFn: () => getNotifications(RECENT_PARAMS),
+    queryKey: queryKeys.notifications.list(RECENT_NOTIFICATIONS_QUERY),
+    queryFn: () => getNotifications(RECENT_NOTIFICATIONS_QUERY),
     enabled: canRead,
     staleTime: 30_000,
   });
@@ -48,15 +50,10 @@ export function RecentNotificationsCard({ className }: { className?: string }) {
     refetchInterval: 60_000,
   });
 
-  function invalidateNotifications() {
-    void queryClient.invalidateQueries({ queryKey: queryKeys.notifications.unreadCount });
-    void queryClient.invalidateQueries({ queryKey: ["notifications", "list"] });
-  }
-
   const markAllMutation = useMutation({
     mutationFn: markAllNotificationsRead,
     onSuccess: () => {
-      invalidateNotifications();
+      void invalidateNotificationQueries(queryClient);
       toast.success(tShell("markedAllRead"));
     },
     onError: (error) => {
@@ -67,7 +64,7 @@ export function RecentNotificationsCard({ className }: { className?: string }) {
   const markOneMutation = useMutation({
     mutationFn: markNotificationRead,
     onSuccess: () => {
-      invalidateNotifications();
+      void invalidateNotificationQueries(queryClient);
       toast.success(tShell("markedRead"));
     },
     onError: (error) => {
