@@ -141,6 +141,10 @@
       "auditLogs": {
         "title": "Audit logs",
         "description": "Review security and activity audit logs, filter by action, entity, actor or date, and inspect recorded metadata."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "description": "Explore advanced workforce analytics across headcount, attendance, leave, payroll, recruitment and performance."
       }
     }
   },
@@ -4932,6 +4936,263 @@
         "VALIDATION_ERROR": "Please review the highlighted filters and try again.",
         "RATE_LIMITED": "Too many requests. Please wait a moment and try again."
       }
+    }
+  },
+  "analytics": {
+    "header": {
+      "eyebrow": "Insights",
+      "title": "Analytics",
+      "description": "Explore advanced workforce analytics across headcount, attendance, leave, payroll, recruitment and performance."
+    },
+    "loading": "Loading analytics...",
+    "access": {
+      "title": "Analytics access required",
+      "description": "Your role does not include access to advanced analytics. Contact your administrator if you need access.",
+      "action": "Back to dashboard",
+      "featureTitle": "Advanced analytics",
+      "featureDescription": "Advanced analytics requires a plan upgrade. Compare plans to unlock headcount, attendance, leave, payroll, recruitment and performance analytics.",
+      "featureAction": "View plans",
+      "forbiddenTitle": "Analytics section unavailable",
+      "forbiddenDescription": "You do not have permission to view this analytics section."
+    },
+    "range": {
+      "title": "Reporting range",
+      "description": "Choose a preset or set a custom range (up to {days} days). Every analytics section below uses the same range.",
+      "presetsLabel": "Date range presets",
+      "presets": {
+        "last30": "Last 30 days",
+        "last90": "Last 90 days",
+        "last6m": "Last 6 months",
+        "last12m": "Last 12 months",
+        "ytd": "Year to date"
+      },
+      "customLabel": "Custom range",
+      "fromLabel": "From",
+      "toLabel": "To",
+      "apply": "Apply range",
+      "applied": "Showing data from {from} to {to}.",
+      "errors": {
+        "invalid": "Enter valid start and end dates.",
+        "order": "The start date must be on or before the end date.",
+        "tooLong": "The date range can be at most {days} days."
+      }
+    },
+    "errors": {
+      "title": "Couldn't load analytics",
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "lockedAction": "View plans",
+    "notAvailable": "Not available",
+    "headcount": {
+      "title": "Headcount growth",
+      "description": "Opening and closing headcount with monthly hires and exits.",
+      "lockedTitle": "Headcount growth",
+      "lockedDescription": "Headcount growth analytics requires a plan with advanced analytics.",
+      "chartDescription": "Monthly headcount, hires and exits between {from} and {to}.",
+      "summary": "Headcount moved from {opening} to {closing}, with {hires} hires and {exits} exits.",
+      "cards": {
+        "opening": "Opening headcount",
+        "closing": "Closing headcount",
+        "hires": "Hires",
+        "exits": "Exits"
+      },
+      "series": {
+        "hires": "Hires",
+        "exits": "Exits",
+        "headcount": "Headcount"
+      },
+      "columns": {
+        "period": "Month",
+        "hires": "Hires",
+        "exits": "Exits",
+        "headcount": "Headcount"
+      },
+      "emptyTitle": "No headcount data for this range",
+      "emptyDescription": "Choose a different date range to see monthly headcount movement."
+    },
+    "attendance": {
+      "title": "Attendance analytics",
+      "description": "Daily attendance rates, calendar patterns and department breakdown.",
+      "lockedTitle": "Attendance analytics",
+      "lockedDescription": "Attendance analytics requires advanced analytics and the attendance module on your plan.",
+      "lineTitle": "Daily attendance rates",
+      "lineDescription": "Attendance and punctuality rates between {from} and {to}.",
+      "lineSummary": "Attendance rate was {rate} with {punctuality} punctuality across {days} recorded days.",
+      "lineEmptyTitle": "No daily attendance rates",
+      "lineEmptyDescription": "Choose another date range to see daily attendance rates.",
+      "heatmapTitle": "Attendance calendar",
+      "heatmapDescription": "Daily attendance rate between {from} and {to}.",
+      "heatmapSummary": "Attendance calendar from {from} to {to}: overall attendance rate {rate} across {records} records.",
+      "heatmapEmptyTitle": "No daily attendance data",
+      "heatmapEmptyDescription": "Choose another date range to see the attendance calendar.",
+      "heatmapLow": "Lower rate",
+      "heatmapHigh": "Higher rate",
+      "departmentTitle": "Attendance by department",
+      "departmentDescription": "Attendance rate per department between {from} and {to}.",
+      "departmentSummary": "Department attendance rates range from {lowest} to {highest}.",
+      "departmentEmptyTitle": "No department breakdown",
+      "departmentEmptyDescription": "No department attendance data is available for this range.",
+      "cards": {
+        "rate": "Attendance rate",
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent"
+      },
+      "series": {
+        "attendanceRate": "Attendance rate",
+        "punctualityRate": "Punctuality rate",
+        "department": "Attendance rate"
+      },
+      "columns": {
+        "date": "Date",
+        "attendanceRate": "Attendance rate",
+        "punctualityRate": "Punctuality rate",
+        "department": "Department",
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent"
+      },
+      "emptyTitle": "No attendance data for this range",
+      "emptyDescription": "No attendance records were found between {from} and {to}. Choose another date range."
+    },
+    "leave": {
+      "title": "Leave analytics",
+      "description": "Leave request outcomes and leave type utilization.",
+      "lockedTitle": "Leave analytics",
+      "lockedDescription": "Leave analytics requires advanced analytics and the leave module on your plan.",
+      "cards": {
+        "total": "Total requests",
+        "approved": "Approved",
+        "pending": "Pending",
+        "totalDays": "Total days"
+      },
+      "statusTitle": "Leave request status",
+      "statusDescription": "Leave requests between {from} and {to}.",
+      "statusSummary": "{total} leave requests: {approved} approved, {pending} pending, {rejected} rejected and {cancelled} cancelled.",
+      "statusTotalLabel": "requests",
+      "statusEmptyTitle": "No leave requests",
+      "statusEmptyDescription": "No leave requests were recorded for this range.",
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "utilizationTitle": "Leave utilization by type",
+      "utilizationDescription": "Used and remaining leave balance days by leave type for {year}.",
+      "utilizationSummary": "{types} leave types have {used} used days and {remaining} remaining days out of {allocated} allocated days.",
+      "utilizationEmptyTitle": "No leave utilization data",
+      "utilizationEmptyDescription": "No leave balances or approved leave were found for {year}.",
+      "utilizationSeries": {
+        "usedDays": "Used days",
+        "remainingDays": "Remaining days"
+      },
+      "columns": {
+        "leaveType": "Leave type",
+        "usedDays": "Used days",
+        "remainingDays": "Remaining days",
+        "status": "Status",
+        "requests": "Requests"
+      },
+      "emptyTitle": "No leave data for this range",
+      "emptyDescription": "No leave requests or balances were found between {from} and {to}. Choose another date range."
+    },
+    "payroll": {
+      "title": "Payroll analytics",
+      "description": "Monthly payroll cost trend across processed and paid runs.",
+      "lockedTitle": "Payroll analytics",
+      "lockedDescription": "Payroll analytics requires advanced analytics and the payroll module on your plan.",
+      "chartTitle": "Payroll cost trend",
+      "chartDescription": "Gross, deductions and net payroll between {from} and {to}.",
+      "summary": "Payroll totals: {gross} gross, {deductions} deductions and {net} net across {runs} runs for {employees} employees.",
+      "currencyNote": "Payroll amounts are shown in {currency}.",
+      "cards": {
+        "gross": "Gross payroll",
+        "deductions": "Deductions",
+        "net": "Net payroll",
+        "runs": "Runs",
+        "employees": "Employees"
+      },
+      "series": {
+        "gross": "Gross",
+        "deductions": "Deductions",
+        "net": "Net"
+      },
+      "columns": {
+        "period": "Month",
+        "gross": "Gross",
+        "deductions": "Deductions",
+        "net": "Net",
+        "employees": "Employees"
+      },
+      "emptyTitle": "No payroll runs for this range",
+      "emptyDescription": "No payroll runs were recorded between {from} and {to}. Choose another date range or create a payroll run."
+    },
+    "recruitment": {
+      "title": "Recruitment analytics",
+      "description": "Hiring funnel, openings and time to hire.",
+      "lockedTitle": "Recruitment analytics",
+      "lockedDescription": "Recruitment analytics requires advanced analytics and the recruitment module on your plan.",
+      "funnelTitle": "Applicant funnel",
+      "funnelDescription": "Applicant stages between {from} and {to}.",
+      "funnelSummary": "{applicants} applicants across {stages} hiring stages with {hires} hires ({hireRate} hire rate). Average time to hire: {avg}.",
+      "funnelEmptyTitle": "No applicant funnel data",
+      "funnelEmptyDescription": "No applicants were recorded between {from} and {to}.",
+      "cards": {
+        "openings": "Open openings",
+        "applicants": "Applicants",
+        "hires": "Hires",
+        "timeToHire": "Avg. time to hire"
+      },
+      "openingsHint": "{open} of {total} job openings are open",
+      "hiresHint": "{rate} of applicants were hired",
+      "timeToHireValue": "{days} days",
+      "timeToHireHint": "Average across hired applicants",
+      "columns": {
+        "stage": "Stage",
+        "applicants": "Applicants"
+      },
+      "emptyTitle": "No recruitment data for this range",
+      "emptyDescription": "No job openings or applicants were found between {from} and {to}."
+    },
+    "performance": {
+      "title": "Performance analytics",
+      "description": "Review completion, goal progress and feedback mix.",
+      "lockedTitle": "Performance analytics",
+      "lockedDescription": "Performance analytics requires advanced analytics and the performance module on your plan.",
+      "cards": {
+        "reviews": "Reviews",
+        "rating": "Average rating",
+        "goals": "Goals",
+        "feedback": "Feedback"
+      },
+      "reviewsHint": "{rate} completed",
+      "goalsHint": "Average progress {rate}",
+      "reviewsChartTitle": "Reviews by status",
+      "reviewsChartDescription": "Performance reviews between {from} and {to}.",
+      "reviewsSummary": "{total} reviews: {draft} draft, {submitted} submitted and {completed} completed.",
+      "reviewsEmptyTitle": "No performance reviews",
+      "reviewsEmptyDescription": "No performance reviews were recorded for this range.",
+      "goalsChartTitle": "Goals by status",
+      "goalsChartDescription": "Goals created between {from} and {to}.",
+      "goalsSummary": "{total} goals: {notStarted} not started, {inProgress} in progress, {completed} completed and {cancelled} cancelled.",
+      "goalsEmptyTitle": "No goals",
+      "goalsEmptyDescription": "No goals were created for this range.",
+      "feedbackChartTitle": "Feedback by type",
+      "feedbackChartDescription": "Feedback recorded between {from} and {to}.",
+      "feedbackSummary": "{total} feedback entries: {praise} praise, {constructive} constructive and {general} general.",
+      "feedbackTotalLabel": "entries",
+      "feedbackEmptyTitle": "No feedback",
+      "feedbackEmptyDescription": "No feedback was recorded for this range.",
+      "columns": {
+        "status": "Status",
+        "count": "Count",
+        "feedbackType": "Feedback type",
+        "entries": "Entries"
+      },
+      "emptyTitle": "No performance data for this range",
+      "emptyDescription": "No reviews, goals or feedback were found between {from} and {to}."
     }
   }
 }

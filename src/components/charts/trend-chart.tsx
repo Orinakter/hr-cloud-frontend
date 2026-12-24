@@ -15,6 +15,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import { formatNumber } from "@/lib/utils/format";
 import { ChartFrame } from "./chart-frame";
+import { ChartLegend } from "./chart-legend";
 import { ChartTooltip } from "./chart-tooltip";
 import { CHART_AXIS_COLOR, CHART_GRID_COLOR, CHART_PALETTE } from "./chart-theme";
 
@@ -98,25 +99,14 @@ export function TrendChart({
   }
 
   const legend = (
-    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-      {series.map((entry, index) => {
-        const color = entry.color ?? CHART_PALETTE[index % CHART_PALETTE.length];
-        return (
-          <li key={entry.key} className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span
-              aria-hidden="true"
-              className={
-                entry.kind === "line"
-                  ? "h-0.5 w-4 rounded-full"
-                  : "size-2.5 rounded-sm"
-              }
-              style={{ backgroundColor: color }}
-            />
-            <span>{entry.label}</span>
-          </li>
-        );
-      })}
-    </ul>
+    <ChartLegend
+      items={series.map((entry, index) => ({
+        key: entry.key,
+        label: entry.label,
+        color: entry.color ?? CHART_PALETTE[index % CHART_PALETTE.length],
+        kind: entry.kind,
+      }))}
+    />
   );
 
   return (

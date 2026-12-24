@@ -141,6 +141,10 @@
       "auditLogs": {
         "title": "ऑडिट लॉग",
         "description": "सुरक्षा और गतिविधि के ऑडिट लॉग देखें, क्रिया, इकाई, कर्ता या तिथि से फ़िल्टर करें और दर्ज मेटाडेटा की जाँच करें।"
+      },
+      "analytics": {
+        "title": "विश्लेषण",
+        "description": "हेडकाउंट, उपस्थिति, अवकाश, पेरोल, भर्ती और प्रदर्शन में उन्नत वर्कफ़ोर्स विश्लेषण देखें।"
       }
     }
   },
@@ -4932,6 +4936,263 @@
         "VALIDATION_ERROR": "हाइलाइट किए गए फ़िल्टर जाँचें और फिर प्रयास करें।",
         "RATE_LIMITED": "बहुत अधिक अनुरोध। कृपया थोड़ी देर प्रतीक्षा करें और फिर प्रयास करें।"
       }
+    }
+  },
+  "analytics": {
+    "header": {
+      "eyebrow": "इनसाइट्स",
+      "title": "विश्लेषण",
+      "description": "हेडकाउंट, उपस्थिति, अवकाश, पेरोल, भर्ती और प्रदर्शन में उन्नत वर्कफ़ोर्स विश्लेषण देखें।"
+    },
+    "loading": "विश्लेषण लोड हो रहा है...",
+    "access": {
+      "title": "विश्लेषण पहुँच आवश्यक",
+      "description": "आपकी भूमिका में उन्नत विश्लेषण की पहुँच नहीं है। पहुँच चाहिए तो अपने प्रशासक से संपर्क करें।",
+      "action": "डैशबोर्ड पर वापस जाएँ",
+      "featureTitle": "उन्नत विश्लेषण",
+      "featureDescription": "उन्नत विश्लेषण के लिए प्लान अपग्रेड आवश्यक है। हेडकाउंट, उपस्थिति, अवकाश, पेरोल, भर्ती और प्रदर्शन विश्लेषण अनलॉक करने के लिए प्लान की तुलना करें।",
+      "featureAction": "प्लान देखें",
+      "forbiddenTitle": "विश्लेषण अनुभाग उपलब्ध नहीं",
+      "forbiddenDescription": "इस विश्लेषण अनुभाग को देखने की अनुमति आपके पास नहीं है।"
+    },
+    "range": {
+      "title": "रिपोर्टिंग अवधि",
+      "description": "प्रीसेट चुनें या कस्टम अवधि सेट करें (अधिकतम {days} दिन)। नीचे का प्रत्येक विश्लेषण अनुभाग यही अवधि उपयोग करता है।",
+      "presetsLabel": "तिथि अवधि प्रीसेट",
+      "presets": {
+        "last30": "पिछले 30 दिन",
+        "last90": "पिछले 90 दिन",
+        "last6m": "पिछले 6 महीने",
+        "last12m": "पिछले 12 महीने",
+        "ytd": "वर्ष की शुरुआत से"
+      },
+      "customLabel": "कस्टम अवधि",
+      "fromLabel": "से",
+      "toLabel": "तक",
+      "apply": "अवधि लागू करें",
+      "applied": "{from} से {to} तक का डेटा दिखाया जा रहा है।",
+      "errors": {
+        "invalid": "मान्य प्रारंभ और समाप्ति तिथियाँ दर्ज करें।",
+        "order": "प्रारंभ तिथि समाप्ति तिथि से पहले या उसके बराबर होनी चाहिए।",
+        "tooLong": "तिथि अवधि अधिकतम {days} दिन हो सकती है।"
+      }
+    },
+    "errors": {
+      "title": "विश्लेषण लोड नहीं हो सका",
+      "network": "सर्वर तक पहुँच नहीं हो सकी। अपना कनेक्शन जाँचें और फिर प्रयास करें।",
+      "generic": "कुछ गलत हो गया। कृपया फिर प्रयास करें।"
+    },
+    "lockedAction": "प्लान देखें",
+    "notAvailable": "उपलब्ध नहीं",
+    "headcount": {
+      "title": "हेडकाउंट वृद्धि",
+      "description": "मासिक भर्ती और निकास के साथ प्रारंभिक और अंतिम हेडकाउंट।",
+      "lockedTitle": "हेडकाउंट वृद्धि",
+      "lockedDescription": "हेडकाउंट वृद्धि विश्लेषण के लिए उन्नत विश्लेषण वाला प्लान आवश्यक है।",
+      "chartDescription": "{from} और {to} के बीच मासिक हेडकाउंट, भर्ती और निकास।",
+      "summary": "हेडकाउंट {opening} से बढ़कर {closing} हुआ, जिसमें {hires} भर्ती और {exits} निकास शामिल हैं।",
+      "cards": {
+        "opening": "प्रारंभिक हेडकाउंट",
+        "closing": "अंतिम हेडकाउंट",
+        "hires": "भर्ती",
+        "exits": "निकास"
+      },
+      "series": {
+        "hires": "भर्ती",
+        "exits": "निकास",
+        "headcount": "हेडकाउंट"
+      },
+      "columns": {
+        "period": "महीना",
+        "hires": "भर्ती",
+        "exits": "निकास",
+        "headcount": "हेडकाउंट"
+      },
+      "emptyTitle": "इस अवधि के लिए हेडकाउंट डेटा नहीं है",
+      "emptyDescription": "मासिक हेडकाउंट बदलाव देखने के लिए दूसरी तिथि अवधि चुनें।"
+    },
+    "attendance": {
+      "title": "उपस्थिति विश्लेषण",
+      "description": "दैनिक उपस्थिति दरें, कैलेंडर पैटर्न और विभागवार विवरण।",
+      "lockedTitle": "उपस्थिति विश्लेषण",
+      "lockedDescription": "उपस्थिति विश्लेषण के लिए उन्नत विश्लेषण और आपके प्लान में उपस्थिति मॉड्यूल आवश्यक है।",
+      "lineTitle": "दैनिक उपस्थिति दरें",
+      "lineDescription": "{from} और {to} के बीच उपस्थिति और समयपालन दरें।",
+      "lineSummary": "{days} रिकॉर्डेड दिनों में उपस्थिति दर {rate} और समयपालन {punctuality} रहा।",
+      "lineEmptyTitle": "दैनिक उपस्थिति दरें नहीं हैं",
+      "lineEmptyDescription": "दैनिक उपस्थिति दरें देखने के लिए दूसरी तिथि अवधि चुनें।",
+      "heatmapTitle": "उपस्थिति कैलेंडर",
+      "heatmapDescription": "{from} और {to} के बीच दैनिक उपस्थिति दर।",
+      "heatmapSummary": "{from} से {to} तक उपस्थिति कैलेंडर: {records} रिकॉर्ड में समग्र उपस्थिति दर {rate}।",
+      "heatmapEmptyTitle": "दैनिक उपस्थिति डेटा नहीं है",
+      "heatmapEmptyDescription": "उपस्थिति कैलेंडर देखने के लिए दूसरी तिथि अवधि चुनें।",
+      "heatmapLow": "कम दर",
+      "heatmapHigh": "अधिक दर",
+      "departmentTitle": "विभाग अनुसार उपस्थिति",
+      "departmentDescription": "{from} और {to} के बीच प्रत्येक विभाग की उपस्थिति दर।",
+      "departmentSummary": "विभागीय उपस्थिति दरें {lowest} से {highest} तक हैं।",
+      "departmentEmptyTitle": "विभागवार विवरण नहीं है",
+      "departmentEmptyDescription": "इस अवधि के लिए कोई विभागीय उपस्थिति डेटा उपलब्ध नहीं है।",
+      "cards": {
+        "rate": "उपस्थिति दर",
+        "present": "उपस्थित",
+        "late": "देर से",
+        "absent": "अनुपस्थित"
+      },
+      "series": {
+        "attendanceRate": "उपस्थिति दर",
+        "punctualityRate": "समयपालन दर",
+        "department": "उपस्थिति दर"
+      },
+      "columns": {
+        "date": "तिथि",
+        "attendanceRate": "उपस्थिति दर",
+        "punctualityRate": "समयपालन दर",
+        "department": "विभाग",
+        "present": "उपस्थित",
+        "late": "देर से",
+        "absent": "अनुपस्थित"
+      },
+      "emptyTitle": "इस अवधि के लिए उपस्थिति डेटा नहीं है",
+      "emptyDescription": "{from} और {to} के बीच कोई उपस्थिति रिकॉर्ड नहीं मिला। दूसरी तिथि अवधि चुनें।"
+    },
+    "leave": {
+      "title": "अवकाश विश्लेषण",
+      "description": "अवकाश अनुरोध परिणाम और अवकाश प्रकार अनुसार उपयोग।",
+      "lockedTitle": "अवकाश विश्लेषण",
+      "lockedDescription": "अवकाश विश्लेषण के लिए उन्नत विश्लेषण और आपके प्लान में अवकाश मॉड्यूल आवश्यक है।",
+      "cards": {
+        "total": "कुल अनुरोध",
+        "approved": "स्वीकृत",
+        "pending": "लंबित",
+        "totalDays": "कुल दिन"
+      },
+      "statusTitle": "अवकाश अनुरोध स्थिति",
+      "statusDescription": "{from} और {to} के बीच अवकाश अनुरोध।",
+      "statusSummary": "{total} अवकाश अनुरोध: {approved} स्वीकृत, {pending} लंबित, {rejected} अस्वीकृत और {cancelled} रद्द।",
+      "statusTotalLabel": "अनुरोध",
+      "statusEmptyTitle": "कोई अवकाश अनुरोध नहीं है",
+      "statusEmptyDescription": "इस अवधि में कोई अवकाश अनुरोध दर्ज नहीं हुआ।",
+      "status": {
+        "pending": "लंबित",
+        "approved": "स्वीकृत",
+        "rejected": "अस्वीकृत",
+        "cancelled": "रद्द"
+      },
+      "utilizationTitle": "प्रकार अनुसार अवकाश उपयोग",
+      "utilizationDescription": "{year} के लिए अवकाश प्रकार अनुसार उपयोग किए गए और शेष अवकाश दिन।",
+      "utilizationSummary": "{types} अवकाश प्रकारों में {allocated} आवंटित दिनों में से {used} दिन उपयोग और {remaining} दिन शेष हैं।",
+      "utilizationEmptyTitle": "अवकाश उपयोग डेटा नहीं है",
+      "utilizationEmptyDescription": "{year} के लिए कोई अवकाश शेष या स्वीकृत अवकाश नहीं मिला।",
+      "utilizationSeries": {
+        "usedDays": "उपयोग किए दिन",
+        "remainingDays": "शेष दिन"
+      },
+      "columns": {
+        "leaveType": "अवकाश प्रकार",
+        "usedDays": "उपयोग किए दिन",
+        "remainingDays": "शेष दिन",
+        "status": "स्थिति",
+        "requests": "अनुरोध"
+      },
+      "emptyTitle": "इस अवधि के लिए अवकाश डेटा नहीं है",
+      "emptyDescription": "{from} और {to} के बीच कोई अवकाश अनुरोध या शेष नहीं मिला। दूसरी तिथि अवधि चुनें।"
+    },
+    "payroll": {
+      "title": "पेरोल विश्लेषण",
+      "description": "प्रोसेस्ड और भुगतान किए गए रन में मासिक पेरोल लागत प्रवृत्ति।",
+      "lockedTitle": "पेरोल विश्लेषण",
+      "lockedDescription": "पेरोल विश्लेषण के लिए उन्नत विश्लेषण और आपके प्लान में पेरोल मॉड्यूल आवश्यक है।",
+      "chartTitle": "पेरोल लागत प्रवृत्ति",
+      "chartDescription": "{from} और {to} के बीच सकल, कटौती और शुद्ध पेरोल।",
+      "summary": "पेरोल कुल: {employees} कर्मचारियों के लिए {runs} रन में {gross} सकल, {deductions} कटौती और {net} शुद्ध।",
+      "currencyNote": "पेरोल राशियाँ {currency} में दिखाई गई हैं।",
+      "cards": {
+        "gross": "सकल पेरोल",
+        "deductions": "कटौती",
+        "net": "शुद्ध पेरोल",
+        "runs": "रन",
+        "employees": "कर्मचारी"
+      },
+      "series": {
+        "gross": "सकल",
+        "deductions": "कटौती",
+        "net": "शुद्ध"
+      },
+      "columns": {
+        "period": "महीना",
+        "gross": "सकल",
+        "deductions": "कटौती",
+        "net": "शुद्ध",
+        "employees": "कर्मचारी"
+      },
+      "emptyTitle": "इस अवधि के लिए कोई पेरोल रन नहीं है",
+      "emptyDescription": "{from} और {to} के बीच कोई पेरोल रन दर्ज नहीं हुआ। दूसरी तिथि अवधि चुनें या एक पेरोल रन बनाएँ।"
+    },
+    "recruitment": {
+      "title": "भर्ती विश्लेषण",
+      "description": "हायरिंग फ़नल, रिक्तियाँ और भर्ती में लगा समय।",
+      "lockedTitle": "भर्ती विश्लेषण",
+      "lockedDescription": "भर्ती विश्लेषण के लिए उन्नत विश्लेषण और आपके प्लान में भर्ती मॉड्यूल आवश्यक है।",
+      "funnelTitle": "आवेदक फ़नल",
+      "funnelDescription": "{from} और {to} के बीच आवेदक चरण।",
+      "funnelSummary": "{stages} भर्ती चरणों में {applicants} आवेदक, {hires} भर्तियाँ ({hireRate} भर्ती दर)। भर्ती में औसत समय: {avg}।",
+      "funnelEmptyTitle": "आवेदक फ़नल डेटा नहीं है",
+      "funnelEmptyDescription": "{from} और {to} के बीच कोई आवेदक दर्ज नहीं हुआ।",
+      "cards": {
+        "openings": "खुली रिक्तियाँ",
+        "applicants": "आवेदक",
+        "hires": "भर्तियाँ",
+        "timeToHire": "औसत भर्ती समय"
+      },
+      "openingsHint": "{total} नौकरी रिक्तियों में से {open} खुली हैं",
+      "hiresHint": "आवेदकों में से {rate} को भर्ती किया गया",
+      "timeToHireValue": "{days} दिन",
+      "timeToHireHint": "भर्ती किए गए आवेदकों का औसत",
+      "columns": {
+        "stage": "चरण",
+        "applicants": "आवेदक"
+      },
+      "emptyTitle": "इस अवधि के लिए भर्ती डेटा नहीं है",
+      "emptyDescription": "{from} और {to} के बीच कोई नौकरी रिक्ति या आवेदक नहीं मिला।"
+    },
+    "performance": {
+      "title": "प्रदर्शन विश्लेषण",
+      "description": "समीक्षा पूर्णता, लक्ष्य प्रगति और फ़ीडबैक मिश्रण।",
+      "lockedTitle": "प्रदर्शन विश्लेषण",
+      "lockedDescription": "प्रदर्शन विश्लेषण के लिए उन्नत विश्लेषण और आपके प्लान में प्रदर्शन मॉड्यूल आवश्यक है।",
+      "cards": {
+        "reviews": "समीक्षाएँ",
+        "rating": "औसत रेटिंग",
+        "goals": "लक्ष्य",
+        "feedback": "फ़ीडबैक"
+      },
+      "reviewsHint": "{rate} पूर्ण",
+      "goalsHint": "औसत प्रगति {rate}",
+      "reviewsChartTitle": "स्थिति अनुसार समीक्षाएँ",
+      "reviewsChartDescription": "{from} और {to} के बीच प्रदर्शन समीक्षाएँ।",
+      "reviewsSummary": "{total} समीक्षाएँ: {draft} ड्राफ़्ट, {submitted} जमा और {completed} पूर्ण।",
+      "reviewsEmptyTitle": "कोई प्रदर्शन समीक्षा नहीं है",
+      "reviewsEmptyDescription": "इस अवधि में कोई प्रदर्शन समीक्षा दर्ज नहीं हुई।",
+      "goalsChartTitle": "स्थिति अनुसार लक्ष्य",
+      "goalsChartDescription": "{from} और {to} के बीच बनाए गए लक्ष्य।",
+      "goalsSummary": "{total} लक्ष्य: {notStarted} शुरू नहीं हुए, {inProgress} प्रगति में, {completed} पूर्ण और {cancelled} रद्द।",
+      "goalsEmptyTitle": "कोई लक्ष्य नहीं हैं",
+      "goalsEmptyDescription": "इस अवधि में कोई लक्ष्य नहीं बनाए गए।",
+      "feedbackChartTitle": "प्रकार अनुसार फ़ीडबैक",
+      "feedbackChartDescription": "{from} और {to} के बीच दर्ज फ़ीडबैक।",
+      "feedbackSummary": "{total} फ़ीडबैक प्रविष्टियाँ: {praise} प्रशंसा, {constructive} रचनात्मक और {general} सामान्य।",
+      "feedbackTotalLabel": "प्रविष्टियाँ",
+      "feedbackEmptyTitle": "कोई फ़ीडबैक नहीं है",
+      "feedbackEmptyDescription": "इस अवधि में कोई फ़ीडबैक दर्ज नहीं हुआ।",
+      "columns": {
+        "status": "स्थिति",
+        "count": "संख्या",
+        "feedbackType": "फ़ीडबैक प्रकार",
+        "entries": "प्रविष्टियाँ"
+      },
+      "emptyTitle": "इस अवधि के लिए प्रदर्शन डेटा नहीं है",
+      "emptyDescription": "{from} और {to} के बीच कोई समीक्षा, लक्ष्य या फ़ीडबैक नहीं मिला।"
     }
   }
 }
