@@ -142,6 +142,7 @@ npm run typecheck
 npm run test
 npm run build
 npm run start
+npm run smoke:api   # optional live API smoke; SMOKE_EMAIL/SMOKE_PASSWORD enable auth checks
 ```
 
 ## Git rules
