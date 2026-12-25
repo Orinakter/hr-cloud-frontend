@@ -23,7 +23,7 @@ export default function GlobalError({
       >
         <main style={{ maxWidth: "28rem", padding: "2rem", textAlign: "center" }}>
           <h1 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Something went wrong</h1>
-          <p style={{ color: "#64748b", lineHeight: 1.6 }}>
+          <p style={{ color: "#56667c", lineHeight: 1.6 }}>
             An unexpected error occurred while loading HR Cloud.
             {error.digest ? ` Reference: ${error.digest}` : ""}
           </p>
@@ -35,7 +35,7 @@ export default function GlobalError({
               padding: "0.6rem 1.1rem",
               borderRadius: "0.5rem",
               border: "none",
-              background: "#247ba0",
+              background: "#217496",
               color: "#ffffff",
               fontWeight: 600,
               cursor: "pointer",

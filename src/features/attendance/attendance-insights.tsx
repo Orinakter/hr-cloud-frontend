@@ -36,7 +36,7 @@ const HEATMAP_LEVEL_CLASSES: Record<AttendanceHeatLevel, string> = {
   1: "border-transparent bg-brand-teal/10 text-foreground",
   2: "border-transparent bg-brand-teal/25 text-foreground",
   3: "border-transparent bg-brand-teal/50 text-foreground",
-  4: "border-transparent bg-brand-teal text-white",
+  4: "border-transparent bg-brand-teal-strong text-white",
 };
 
 interface AttendanceInsightsProps {

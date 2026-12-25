@@ -23,12 +23,16 @@ function buildGuardNextPath(locale: string, pathname: string): string {
 
 function FullPageLoader({ label }: { label: string }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="flex min-h-screen items-center justify-center bg-background outline-none"
+    >
       <div className="flex flex-col items-center gap-3 text-muted-foreground" role="status" aria-live="polite">
         <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
         <span className="text-sm">{label}</span>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -52,7 +56,11 @@ export function AuthGuard({ children, requirePlatformOwner = false }: AuthGuardP
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background p-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex min-h-screen items-center justify-center bg-background p-6 outline-none"
+      >
         <div className="w-full max-w-lg rounded-xl border border-border bg-card shadow-card">
           <ErrorState
             title={t("errorTitle")}
@@ -61,7 +69,7 @@ export function AuthGuard({ children, requirePlatformOwner = false }: AuthGuardP
             retryLabel={t("retry")}
           />
         </div>
-      </div>
+      </main>
     );
   }
 

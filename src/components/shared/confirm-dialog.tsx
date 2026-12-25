@@ -64,7 +64,7 @@ export function ConfirmDialog({
             variant={tone === "danger" ? "destructive" : "default"}
             onClick={() => void handleConfirm()}
             disabled={isPending}
-            className={cn(tone === "danger" && "bg-danger hover:bg-danger/90")}
+            className={cn(tone === "danger" && "bg-danger hover:bg-danger-strong")}
           >
             {isPending ? (
               <>

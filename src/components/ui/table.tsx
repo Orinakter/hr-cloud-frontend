@@ -1,8 +1,17 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils/cn";
 
-export function TableWrapper({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("app-scrollbar w-full overflow-x-auto", className)} {...props} />;
+export function TableWrapper({ className, tabIndex = 0, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "app-scrollbar w-full overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+        className,
+      )}
+      tabIndex={tabIndex}
+      {...props}
+    />
+  );
 }
 
 export function Table({ className, ...props }: ComponentProps<"table">) {

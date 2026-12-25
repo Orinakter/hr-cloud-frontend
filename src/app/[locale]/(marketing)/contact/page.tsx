@@ -11,7 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const CHANNELS = [
   { key: "sales", icon: BriefcaseBusiness, tone: "bg-primary-soft text-primary" },
-  { key: "support", icon: LifeBuoy, tone: "bg-brand-teal/12 text-brand-teal" },
+  { key: "support", icon: LifeBuoy, tone: "bg-brand-teal/12 text-brand-teal-ink" },
   { key: "general", icon: MessageCircle, tone: "bg-chart-4/12 text-chart-4" },
 ] as const;
 

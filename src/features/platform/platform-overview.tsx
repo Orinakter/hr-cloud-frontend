@@ -43,7 +43,7 @@ export function PlatformOverview() {
 
         <Card>
           <CardHeader>
-            <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-brand-teal/12 text-brand-teal dark:bg-brand-teal/20">
+            <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-brand-teal/12 text-brand-teal-ink dark:bg-brand-teal/20">
               <Receipt className="size-5" aria-hidden="true" />
             </div>
             <CardTitle>{t("overview.subscriptionsTitle")}</CardTitle>

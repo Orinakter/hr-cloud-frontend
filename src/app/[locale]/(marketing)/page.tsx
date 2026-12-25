@@ -44,7 +44,7 @@ export async function generateMetadata({
 
 const MODULE_CARDS = [
   { key: "people", icon: Users, tone: "bg-primary-soft text-primary" },
-  { key: "time", icon: Clock3, tone: "bg-brand-teal/12 text-brand-teal" },
+  { key: "time", icon: Clock3, tone: "bg-brand-teal/12 text-brand-teal-ink" },
   { key: "leave", icon: CalendarCheck2, tone: "bg-chart-4/12 text-chart-4" },
   { key: "payroll", icon: Wallet, tone: "bg-warning-subtle text-warning-strong" },
   { key: "hiring", icon: BriefcaseBusiness, tone: "bg-info-subtle text-info-strong" },
@@ -53,7 +53,7 @@ const MODULE_CARDS = [
 
 const SECURITY_CARDS = [
   { key: "access", icon: KeyRound, tone: "bg-primary-soft text-primary" },
-  { key: "roles", icon: ShieldCheck, tone: "bg-brand-teal/12 text-brand-teal" },
+  { key: "roles", icon: ShieldCheck, tone: "bg-brand-teal/12 text-brand-teal-ink" },
   { key: "tenant", icon: LockKeyhole, tone: "bg-chart-4/12 text-chart-4" },
   { key: "audit", icon: ScrollText, tone: "bg-warning-subtle text-warning-strong" },
 ] as const;
@@ -116,7 +116,7 @@ export default async function HomePage({
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5">
               {heroPoints.map((point) => (
                 <li key={point} className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <CheckCircle2 className="size-4 shrink-0 text-brand-teal" aria-hidden="true" />
+                  <CheckCircle2 className="size-4 shrink-0 text-brand-teal-ink" aria-hidden="true" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -158,7 +158,7 @@ export default async function HomePage({
               </div>
 
               <div className="absolute -right-2 top-24 hidden items-center gap-2 rounded-xl border border-border bg-surface/95 px-3 py-2 shadow-popover backdrop-blur md:flex">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-brand-teal/12 text-brand-teal">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-brand-teal/12 text-brand-teal-ink">
                   <Clock3 className="size-4" aria-hidden="true" />
                 </span>
                 <span className="text-xs font-semibold text-foreground">{t("hero.chipTime")}</span>
@@ -326,7 +326,7 @@ export default async function HomePage({
               />
             </div>
             <div className="mx-4 -mt-8 relative flex items-start gap-3 rounded-xl border border-border bg-surface px-4 py-3.5 shadow-popover sm:mx-8">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12 text-brand-teal">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12 text-brand-teal-ink">
                 <TrendingUp className="size-5" aria-hidden="true" />
               </span>
               <div>
@@ -384,7 +384,7 @@ export default async function HomePage({
           <ul className="mt-7 flex flex-col gap-3">
             {globalPoints.map((point) => (
               <li key={point} className="flex items-start gap-2.5 text-sm text-foreground">
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-teal" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-teal-ink" aria-hidden="true" />
                 <span className="leading-relaxed">{point}</span>
               </li>
             ))}

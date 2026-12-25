@@ -8,10 +8,10 @@ type ProgressTone = "default" | "success" | "warning" | "danger" | "teal";
 
 const toneClasses: Record<ProgressTone, string> = {
   default: "bg-primary",
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
-  teal: "bg-brand-teal",
+  success: "bg-success-strong",
+  warning: "bg-warning-strong",
+  danger: "bg-danger-strong",
+  teal: "bg-brand-teal-ink",
 };
 
 interface ProgressProps extends ComponentProps<typeof ProgressPrimitive.Root> {

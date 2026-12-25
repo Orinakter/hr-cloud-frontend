@@ -54,6 +54,7 @@ describe("AuthGuard", () => {
     );
 
     expect(screen.getByRole("status")).toHaveTextContent("Loading...");
+    expect(document.getElementById("main-content")).toBeInTheDocument();
     expect(screen.queryByText("Protected content")).not.toBeInTheDocument();
     expect(navigation.router.replace).not.toHaveBeenCalled();
   });
@@ -105,6 +106,7 @@ describe("AuthGuard", () => {
     );
 
     expect(screen.getByRole("alert")).toHaveTextContent("Something went wrong");
+    expect(document.getElementById("main-content")).toBeInTheDocument();
     expect(screen.getByText("Network request failed. Check your connection and try again.")).toBeInTheDocument();
     expect(navigation.router.replace).not.toHaveBeenCalled();
 

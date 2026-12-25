@@ -74,10 +74,10 @@ tests/                       unit/component/integration tests
 
 ## Design system & visual standards
 Official HR Cloud palette (centralized CSS variables in `src/app/globals.css`, mapped through Tailwind v4 `@theme inline`):
-- Brand: Midnight Navy `#142D4E`, Enterprise Blue `#247BA0`, Professional Teal `#16A085`, Deep Slate `#172B4D`.
-- Light: bg `#F4F7FB`, surface `#FFFFFF`, secondary `#EDF2F7`, text `#172B4D`, muted text `#64748B`, border `#E2E8F0`, muted `#94A3B8`.
-- Dark: bg `#0B1220`, surface `#111C2E`, secondary `#18263A`, text `#F1F5F9`, muted text `#A8B5C7`, border `#27364B`.
-- Semantic: success `#16A34A`, warning `#D97706`, danger `#DC2626`, info `#2563EB` (subtle surface + text variants per theme).
+- Brand: Midnight Navy `#142D4E`, Enterprise Blue `#247BA0`, Professional Teal `#16A085`, Deep Slate `#172B4D`. Raw brand tokens are exact and reserved for brand art/charts; use `brand-teal-ink` (`#0F766E` light / `#2DD4BF` dark) for teal text/icons and `brand-teal-strong` (`#0F766E`) for solid fills with white text.
+- Light: bg `#F4F7FB`, surface `#FFFFFF`, secondary `#EDF2F7`, text `#172B4D`, muted text `#56667C`, subtle text `#5F6F85`, border `#E2E8F0`, muted `#EDF2F7`; primary `#217496` (hover `#1B6483`), ring `#217496`.
+- Dark: bg `#0B1220`, surface `#111C2E`, secondary `#18263A`, text `#F1F5F9`, muted text `#A8B5C7`, subtle text `#90A2BA`, border `#27364B`; primary `#3FA3CF` (hover `#4AA8D1`) with light foreground `#06111F`.
+- Semantic: success `#16A34A`, warning `#D97706`, danger `#DC2626`, info `#2563EB` (subtle surface + strong text/solid variants per theme; light status strong `#147A3A`/`#B05008`; solid status foregrounds use dark ink where needed to stay ≥ 4.5:1).
 - Chart palette (fixed order): `#247BA0`, `#16A085`, `#6366F1`, `#8B5CF6`, `#F59E0B`, `#EC4899`, `#0EA5E9`.
 - Typography: **Roboto** primary UI, **Manrope** headings/brand, **Noto Sans Bengali** and **Noto Sans Devanagari** for Bengali/Hindi via `next/font`. Tabular numbers for metrics/money.
 - Tokens: spacing base 4px, radii 6/8/12/16px, soft layered elevation, 2px brand focus ring, z-index scale, motion durations/easing.
@@ -93,11 +93,11 @@ Official HR Cloud palette (centralized CSS variables in `src/app/globals.css`, m
 - Sidebar collapses to drawer below `lg`; topbar remains accessible.
 
 ## Accessibility rules
-- Semantic landmarks (`header`, `nav`, `main`, `footer`), skip-to-content link, one `h1` per page.
-- All controls keyboard reachable with visible `:focus-visible` ring; Radix primitives provide focus trapping/ARIA.
+- Semantic landmarks (`header`, `nav`, `main`, `footer`), skip-to-content link, one `h1` per page. Loading, error, and not-found states also render a single `main#main-content`.
+- All controls keyboard reachable with visible `:focus-visible` ring; Radix primitives provide focus trapping/ARIA. Horizontal table scroll wrappers are keyboard focusable and labelled (as a `group` to avoid duplicate same-named landmarks alongside section regions).
 - Icon-only buttons require `aria-label`; form fields require `<label>`, `aria-invalid`, `aria-describedby` for errors.
 - Charts: `ChartFrame` supplies title/description, `role="img"` summary, and a visually hidden data table/list alternative.
-- Contrast ≥ 4.5:1 for body text; status badges use semantic subtle/foreground pairs.
+- Contrast ≥ 4.5:1 for body, muted, subtle, and brand-ink text, and for status strong/foreground pairs across background/card/secondary surfaces; guard with `tests/lib/theme-contrast.test.ts`. Status badges use semantic subtle/foreground pairs; solid buttons use strong/ink tokens.
 - Respect `prefers-reduced-motion`: `MotionConfig reducedMotion="user"`, CSS media query disabling animations, charts disable animation when reduced.
 
 ## Animation conventions

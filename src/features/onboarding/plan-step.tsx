@@ -386,7 +386,7 @@ export function PlanStep({ initialPlanCode, canCheckout, onBack, onComplete }: P
                           </span>
                         </span>
                         <span className="flex items-center gap-2">
-                          <HardDrive className="size-4 shrink-0 text-brand-teal" aria-hidden="true" />
+                          <HardDrive className="size-4 shrink-0 text-brand-teal-ink" aria-hidden="true" />
                           <span>
                             {plan.maxStorageMb === null
                               ? tPricing("limits.storageUnlimited")
@@ -415,7 +415,7 @@ export function PlanStep({ initialPlanCode, canCheckout, onBack, onComplete }: P
                       <span className="mt-2.5 flex flex-col gap-1.5 text-sm text-foreground">
                         {plan.features.map((feature) => (
                           <span key={feature} className="flex items-start gap-2">
-                            <Check className="mt-0.5 size-4 shrink-0 text-brand-teal" aria-hidden="true" />
+                            <Check className="mt-0.5 size-4 shrink-0 text-brand-teal-ink" aria-hidden="true" />
                             <span className="leading-snug">{featureLabel(feature)}</span>
                           </span>
                         ))}

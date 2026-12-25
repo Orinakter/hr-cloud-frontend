@@ -7,7 +7,7 @@ type StatTone = "primary" | "teal" | "navy" | "success" | "warning" | "danger" |
 
 const toneClasses: Record<StatTone, string> = {
   primary: "bg-primary-soft text-primary",
-  teal: "bg-brand-teal/12 text-brand-teal",
+  teal: "bg-brand-teal/12 text-brand-teal-ink",
   navy: "bg-brand-navy/8 text-brand-navy dark:bg-white/8 dark:text-foreground",
   success: "bg-success-subtle text-success-strong",
   warning: "bg-warning-subtle text-warning-strong",

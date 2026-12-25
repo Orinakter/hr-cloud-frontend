@@ -20,11 +20,15 @@ export default function LocaleError({
   }, [error]);
 
   return (
-    <div
-      role="alert"
-      className="flex min-h-[70vh] items-center justify-center bg-background px-4 py-16"
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="flex min-h-[70vh] items-center justify-center bg-background px-4 py-16 outline-none"
     >
-      <div className="surface-panel w-full max-w-lg p-8 text-center sm:p-10">
+      <div
+        role="alert"
+        className="surface-panel w-full max-w-lg p-8 text-center sm:p-10"
+      >
         <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-danger/20 bg-danger-subtle text-danger-strong">
           <AlertTriangle className="size-7" aria-hidden="true" />
         </div>
@@ -53,6 +57,6 @@ export default function LocaleError({
           </Button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

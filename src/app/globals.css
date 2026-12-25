@@ -14,6 +14,9 @@
   --brand-navy: #142d4e;
   --brand-blue: #247ba0;
   --brand-teal: #16a085;
+  /* Accessible semantic variants of the brand teal for text and solid fills. */
+  --brand-teal-ink: #0f766e;
+  --brand-teal-strong: #0f766e;
   --brand-slate: #172b4d;
 
   /* Surfaces */
@@ -30,12 +33,12 @@
   --overlay: rgba(11, 18, 32, 0.5);
 
   /* Text */
-  --muted-foreground: #64748b;
-  --subtle-foreground: #94a3b8;
+  --muted-foreground: #56667c;
+  --subtle-foreground: #5f6f85;
 
   /* Actions */
-  --primary: #247ba0;
-  --primary-hover: #1e6a8a;
+  --primary: #217496;
+  --primary-hover: #1b6483;
   --primary-foreground: #ffffff;
   --primary-soft: #e6f1f7;
   --secondary: #edf2f7;
@@ -48,17 +51,17 @@
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --input: #cbd5e1;
-  --ring: #247ba0;
+  --ring: #217496;
 
   /* Semantic */
   --success: #16a34a;
-  --success-foreground: #ffffff;
+  --success-foreground: #052e16;
   --success-subtle: #dcfce7;
-  --success-strong: #15803d;
+  --success-strong: #147a3a;
   --warning: #d97706;
-  --warning-foreground: #ffffff;
+  --warning-foreground: #422006;
   --warning-subtle: #fef3c7;
-  --warning-strong: #b45309;
+  --warning-strong: #b05008;
   --danger: #dc2626;
   --danger-foreground: #ffffff;
   --danger-subtle: #fee2e2;
@@ -129,13 +132,15 @@
   --popover-foreground: #f1f5f9;
   --overlay: rgba(2, 6, 14, 0.68);
 
-  --muted-foreground: #a8b5c7;
-  --subtle-foreground: #74869d;
+  --brand-teal-ink: #2dd4bf;
 
-  --primary: #2f8bb4;
-  --primary-hover: #3a9cc8;
-  --primary-foreground: #ffffff;
-  --primary-soft: rgba(47, 139, 180, 0.16);
+  --muted-foreground: #a8b5c7;
+  --subtle-foreground: #90a2ba;
+
+  --primary: #3fa3cf;
+  --primary-hover: #4aa8d1;
+  --primary-foreground: #06111f;
+  --primary-soft: rgba(63, 163, 207, 0.16);
   --secondary: #18263a;
   --secondary-foreground: #f1f5f9;
   --accent: rgba(255, 255, 255, 0.06);
@@ -156,11 +161,11 @@
   --warning-subtle: rgba(245, 158, 11, 0.14);
   --warning-strong: #fbbf24;
   --danger: #ef4444;
-  --danger-foreground: #450a0a;
+  --danger-foreground: #06111f;
   --danger-subtle: rgba(239, 68, 68, 0.14);
   --danger-strong: #f87171;
   --info: #3b82f6;
-  --info-foreground: #eff6ff;
+  --info-foreground: #06111f;
   --info-subtle: rgba(59, 130, 246, 0.15);
   --info-strong: #60a5fa;
 
@@ -216,6 +221,8 @@
   --color-brand-navy: var(--brand-navy);
   --color-brand-blue: var(--brand-blue);
   --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-ink: var(--brand-teal-ink);
+  --color-brand-teal-strong: var(--brand-teal-strong);
   --color-brand-slate: var(--brand-slate);
 
   --color-success: var(--success);

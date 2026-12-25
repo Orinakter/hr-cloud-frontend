@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils/cn";
 import { getPasswordStrength, type PasswordStrengthLevel } from "./password-strength";
 
 const SEGMENT_STYLES: Record<PasswordStrengthLevel, string> = {
-  weak: "bg-danger",
-  fair: "bg-warning",
-  good: "bg-info",
-  strong: "bg-success",
+  weak: "bg-danger-strong",
+  fair: "bg-warning-strong",
+  good: "bg-info-strong",
+  strong: "bg-success-strong",
 };
 
 const TEXT_STYLES: Record<PasswordStrengthLevel, string> = {

@@ -112,7 +112,7 @@ export function BillingUsageCard({ overview }: BillingUsageCardProps) {
         <div className="flex items-start gap-3">
           <span
             aria-hidden="true"
-            className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12 text-brand-teal dark:bg-brand-teal/20"
+            className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12 text-brand-teal-ink dark:bg-brand-teal/20"
           >
             <BarChart3 className="size-5" />
           </span>

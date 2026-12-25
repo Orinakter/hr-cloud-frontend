@@ -30,7 +30,7 @@ interface HubCardDefinition {
 
 const CARD_ICON_CLASSES: Record<HubCardDefinition["tone"], string> = {
   primary: "bg-primary-soft text-primary",
-  teal: "bg-brand-teal/12 text-brand-teal dark:bg-brand-teal/20",
+  teal: "bg-brand-teal/12 text-brand-teal-ink dark:bg-brand-teal/20",
   navy: "bg-brand-navy text-white dark:bg-white/10 dark:text-white",
   info: "bg-info-subtle text-info-strong",
   warning: "bg-warning-subtle text-warning-strong",

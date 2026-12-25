@@ -84,7 +84,10 @@ export function DataTable<T>({
         className,
       )}
     >
-      <TableWrapper>
+      <TableWrapper
+        tabIndex={0}
+        {...(caption ? { role: "group", "aria-label": caption } : {})}
+      >
         <Table className={tableClassName}>
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <TableHeader>

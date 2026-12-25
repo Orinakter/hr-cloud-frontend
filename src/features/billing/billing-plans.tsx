@@ -374,7 +374,7 @@ export function BillingPlans({
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <HardDrive className="size-4 shrink-0 text-brand-teal" aria-hidden="true" />
+                      <HardDrive className="size-4 shrink-0 text-brand-teal-ink" aria-hidden="true" />
                       <span>
                         {plan.maxStorageMb === null
                           ? tPricing("limits.storageUnlimited")
@@ -404,7 +404,7 @@ export function BillingPlans({
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2">
                         <Check
-                          className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                          className="mt-0.5 size-4 shrink-0 text-brand-teal-ink"
                           aria-hidden="true"
                         />
                         <span className="leading-snug">{featureLabel(feature)}</span>

@@ -48,7 +48,7 @@ export function OnboardingProgress({ current, maxReachedIndex, onNavigate }: Onb
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold transition-colors",
                   complete
-                    ? "border-brand-teal bg-brand-teal text-white"
+                    ? "border-brand-teal-strong bg-brand-teal-strong text-white"
                     : active
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-surface text-muted-foreground",

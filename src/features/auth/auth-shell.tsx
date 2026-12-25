@@ -51,7 +51,7 @@ export async function AuthShell({ children }: { children: ReactNode }) {
 
         <div className="relative my-auto py-10">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-sidebar-foreground backdrop-blur-sm">
-            <ShieldCheck className="size-3.5 text-brand-teal" aria-hidden="true" />
+            <ShieldCheck className="size-3.5 text-sidebar-accent" aria-hidden="true" />
             {t("brandEyebrow")}
           </span>
           <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-white xl:text-[2.5rem]">
@@ -67,7 +67,7 @@ export async function AuthShell({ children }: { children: ReactNode }) {
               return (
                 <li key={point} className="flex items-start gap-3 text-sm text-sidebar-foreground">
                   <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md bg-white/10">
-                    <Icon className="size-3.5 text-brand-teal" aria-hidden="true" />
+                    <Icon className="size-3.5 text-sidebar-accent" aria-hidden="true" />
                   </span>
                   <span className="leading-relaxed">{point}</span>
                 </li>
@@ -76,7 +76,7 @@ export async function AuthShell({ children }: { children: ReactNode }) {
           </ul>
 
           <figure className="mt-10 max-w-md rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm">
-            <Quote className="size-5 text-brand-teal" aria-hidden="true" />
+            <Quote className="size-5 text-sidebar-accent" aria-hidden="true" />
             <blockquote className="mt-3 text-sm leading-relaxed text-sidebar-foreground">
               {t("quote")}
             </blockquote>

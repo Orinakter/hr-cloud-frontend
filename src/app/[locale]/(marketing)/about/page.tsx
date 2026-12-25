@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 
 const VALUE_CARDS = [
   { key: "value1", icon: Compass, tone: "bg-primary-soft text-primary" },
-  { key: "value2", icon: ShieldCheck, tone: "bg-brand-teal/12 text-brand-teal" },
+  { key: "value2", icon: ShieldCheck, tone: "bg-brand-teal/12 text-brand-teal-ink" },
   { key: "value3", icon: Sparkles, tone: "bg-chart-4/12 text-chart-4" },
 ] as const;
 
@@ -133,7 +133,7 @@ export default async function AboutPage({
                     className="flex items-start gap-3 rounded-xl border border-border bg-background/60 px-4 py-3.5 text-sm leading-relaxed text-foreground"
                   >
                     <CheckCircle2
-                      className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                      className="mt-0.5 size-4 shrink-0 text-brand-teal-ink"
                       aria-hidden="true"
                     />
                     <span>{point}</span>

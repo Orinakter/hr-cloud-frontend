@@ -30,6 +30,20 @@ describe("DataTable", () => {
     expect(getByText("Rohan Mehta")).toBeInTheDocument();
   });
 
+  it("exposes a labelled, keyboard-focusable scroll group when captioned", () => {
+    const { getByRole } = renderWithIntl(
+      <DataTable
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => row.id}
+        caption="Employee directory"
+      />,
+    );
+    const group = getByRole("group", { name: "Employee directory" });
+    expect(group).toHaveAttribute("tabindex", "0");
+    expect(group).toContainElement(getByRole("table"));
+  });
+
   it("renders loading skeleton rows instead of data", () => {
     const { getAllByRole, queryByText } = renderWithIntl(
       <DataTable columns={columns} rows={[]} getRowKey={(row) => row.id} isLoading loadingRows={3} />,

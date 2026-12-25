@@ -1802,6 +1802,7 @@
         "jobDescription": "Role, reporting line and employment dates."
       },
       "tabs": {
+        "label": "Employee detail sections",
         "profile": "Profile",
         "history": "History"
       }

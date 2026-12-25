@@ -15,7 +15,7 @@ export const badgeVariants = cva(
         danger: "bg-danger-subtle text-danger-strong",
         info: "bg-info-subtle text-info-strong",
         navy: "bg-brand-navy text-white dark:bg-white/10 dark:text-white",
-        teal: "bg-brand-teal/12 text-brand-teal dark:bg-brand-teal/20",
+        teal: "bg-brand-teal/12 text-brand-teal-ink dark:bg-brand-teal/20",
         muted: "bg-surface-secondary text-muted-foreground",
       },
       size: {

@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 
 const GROUPS = [
   { key: "people", icon: Users, tone: "bg-primary-soft text-primary" },
-  { key: "time", icon: Clock3, tone: "bg-brand-teal/12 text-brand-teal" },
+  { key: "time", icon: Clock3, tone: "bg-brand-teal/12 text-brand-teal-ink" },
   { key: "leave", icon: CalendarCheck2, tone: "bg-chart-4/12 text-chart-4" },
   { key: "payroll", icon: Wallet, tone: "bg-warning-subtle text-warning-strong" },
   { key: "hiring", icon: BriefcaseBusiness, tone: "bg-info-subtle text-info-strong" },
@@ -88,7 +88,7 @@ export default async function FeaturesPage({
                   {(["b1", "b2", "b3"] as const).map((bullet) => (
                     <li key={bullet} className="flex items-start gap-2.5 text-sm text-foreground">
                       <CheckCircle2
-                        className="mt-0.5 size-4 shrink-0 text-brand-teal"
+                        className="mt-0.5 size-4 shrink-0 text-brand-teal-ink"
                         aria-hidden="true"
                       />
                       <span className="leading-relaxed">{t(`groups.${key}.${bullet}`)}</span>

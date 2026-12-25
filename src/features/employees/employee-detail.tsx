@@ -229,7 +229,7 @@ function DetailContent({ employeeId }: { employeeId: string }) {
       />
 
       <Tabs defaultValue="profile">
-        <TabsList>
+        <TabsList aria-label={t("detail.tabs.label")}>
           <TabsTrigger value="profile">{t("detail.tabs.profile")}</TabsTrigger>
           <TabsTrigger value="history">
             {t("detail.tabs.history")}
